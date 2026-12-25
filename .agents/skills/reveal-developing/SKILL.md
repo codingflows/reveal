@@ -13,6 +13,13 @@ description: >-
 - 用户提出技术判断时，明确说明同意、部分同意或不同意，给出源码、复现步骤或实验结果。证据不足时指出缺口和验证方法，禁止无依据附和。
 - 遇到权限、环境或工具限制，或用户亲自操作明显更直接可靠时，立即说明限制、已完成的步骤和当前状态，给出一条适合用户当前终端、可直接执行的准确命令。不要反复尝试会改变原始语义的绕行方案。
 
+## Upstream documentation and Reveal conventions
+
+- Leave official OpenChamber documentation unchanged when customizing Reveal. This includes all README translations, package READMEs, `DOCUMENTATION.md`, the documentation site, guides and changelogs. Keep upstream documentation updates intact during sync. Before committing, check the diff for accidental documentation changes.
+- Record important Reveal decisions, compatibility constraints and recurring pitfalls in this skill. Keep task scope, implementation details and test results in the corresponding local `requirements/` directory.
+- Use Reveal for product labels and `reveal` in CLI examples. Keep `openchamber` as a compatible command for existing scripts, remote hosts and service restarts. Both commands use the same `@openchamber/web` CLI. Preserve upstream package names, configuration paths, app IDs and URL schemes.
+- The CLI updater still targets the upstream package. Installing an upstream build can replace Reveal customizations, including the `reveal` command. Test both commands from the locally built package after rebasing.
+
 ## 分支与上游同步
 
 Develop on `reveal`. Keep `main` tracking `upstream/main`. For read-only tasks stay on the current branch.
