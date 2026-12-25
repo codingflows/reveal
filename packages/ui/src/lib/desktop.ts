@@ -28,6 +28,7 @@ type DesktopClipboardBridge = {
 };
 
 type DesktopBridgeGlobal = {
+  menus?: import('./api/desktop-menus').DesktopMenusAPI;
   pickThemeFile?: () => Promise<unknown>;
   clipboard?: DesktopClipboardBridge;
   invoke?: (cmd: string, args?: Record<string, unknown>) => Promise<unknown>;
@@ -35,10 +36,7 @@ type DesktopBridgeGlobal = {
   grantFileAccess?: (path: string) => Promise<unknown>;
   openExternal?: (url: string) => Promise<unknown>;
   pathForFile?: (file: File) => string;
-  listen?: (
-    event: string,
-    handler: (evt: { payload?: unknown }) => void,
-  ) => Promise<() => void>;
+  listen?: (event: string, handler: (evt: { payload?: unknown }) => void) => Promise<() => void>;
 };
 
 export const getDesktopBridge = (): DesktopBridgeGlobal | null => {
