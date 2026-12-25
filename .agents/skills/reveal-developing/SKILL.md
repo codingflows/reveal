@@ -15,24 +15,11 @@ description: >-
 
 ## 分支与上游同步
 
-定制功能、缺陷修复、需求文档和本技能都维护在长期开发分支 `reveal`。`main` 仅用于跟踪 OpenChamber 官方主线，定期从上游快进更新后合入 `reveal`。只读分析不切分支。修改前遵守根目录及目标包适用的 `AGENTS.md` 与 `DOCUMENTATION.md`，检查 `git status --short --branch`、`git branch -avv` 和 `git remote -v`，保留用户已有改动，禁止在共享工作区执行 `git stash`。
+Develop on `reveal`. Keep `main` tracking `upstream/main`. For read-only tasks stay on the current branch.
 
-```mermaid
-flowchart LR
-    upstream["upstream/main · OpenChamber 官方"] -->|仅快进| main["main"]
-    main -->|合并| custom["reveal · 二次开发"]
-    main -.->|按需推送| forkMain["origin/main"]
-    custom -.->|按需推送| forkCustom["origin/reveal"]
-```
-
-日常开发使用 `git switch reveal`。若只有远端分支，使用 `git switch --track origin/reveal`。仅在确认本地和远端均无该分支且需要首次建立时，才从 `main` 执行 `git switch -c reveal main`。
-
-同步上游时按以下顺序操作。任一步失败就停止后续 Git 操作，报告当前分支和失败原因。
-
-1. 确认工作区适合切换和合并。`origin` 指向 `codingflows/reveal`，`upstream` 指向 `openchamber/openchamber`。首次同步若缺少 `upstream`，使用 `git remote add upstream https://github.com/openchamber/openchamber.git`。已有远端地址不符时先说明差异，避免覆盖配置。
-2. 执行 `git fetch upstream`，再用 `git rev-list --left-right --count main...upstream/main` 检查差异。左侧非零表示本地 `main` 有独有提交，此时停止同步并核实来源。即便上游没有新提交，也不能把本地领先误判为同步完成。
-3. 左侧为零时执行 `git switch main`，再执行 `git merge --ff-only upstream/main`。成功后执行 `git switch reveal`，再执行 `git merge main`。不要将 `reveal` 反向合入 `main`。
-4. 遇到冲突时逐处核对上游意图和定制行为，避免整文件选用一侧覆盖另一侧。合并完成后用 `git merge-base --is-ancestor main reveal` 确认已包含主线；若依赖锁文件、`packages/sdk`、`packages/account-core` 或内置扩展有更新，执行 `bun install` 重建产物，再验证受影响的上游和定制路径。仅在用户要求推送时更新 `origin`。
+1. Check `git status -sb`, `git branch -avv` and `git remote -v`. Preserve local edits without stashing. Verify `upstream` is `openchamber/openchamber` and `origin` is `codingflows/reveal`.
+2. Run `git fetch upstream main`. Stop if `git rev-list --left-right --count main...upstream/main` shows local-only commits. Otherwise run `git switch main` then `git merge --ff-only upstream/main`.
+3. Run `git switch reveal`, `git branch <unique-backup> reveal`, then `git rebase --no-autostash --no-update-refs main`. Resolve conflicts per commit and verify `git merge-base --is-ancestor main reveal`. Push only on request. Use `--force-with-lease` for rewritten `reveal` history.
 
 ## 按需求跟踪
 
@@ -50,7 +37,7 @@ flowchart LR
 
 1. 先沿调用链定位入口、分发点和实际拥有业务规则的模块，核对受影响的宿主运行时：Web、Desktop、VS Code、Mobile 和 CLI/Server。修复缺陷时先确认错误状态最早出现的位置。能通过内置扩展 `packages/extensions` 与 `packages/sdk`、`RuntimeAPIs` 适配层、已有配置注册表或业务模块处理函数完成的改动，优先在这些位置完成。
 2. **禁止污染公共入口。** 公共入口如服务路由挂载、窗口启动引导、全局命令面板和跨端桥接分发器只做通用接入、参数校验转换、调度和转发。具体业务的条件判断、分支和执行放在对应的业务模块或扩展实现中。例如，新增面板或状态栏能力优先走 `@openchamber/sdk` 扩展契约，跨端数据访问通过 `RuntimeAPIs` 按宿主实现，避免在共享 UI 组件里硬编码特定运行时分支或裸调 `fetch`。
-3. 集中维护定制逻辑，缩小与上游代码的交叉范围。必须修改共享代码时，只保留必要的通用接入点，遵守仓库 `tools/oxlint/openchamber` 与 `anti-slop` 规则及单源码文件 800 行上限，在 `design.md` 记录现有扩展点为何不足、涉及哪些调用方与运行时，以及合并上游后要复查的行为。避免无关重构、批量格式化和复制整段上游实现。
+3. 集中维护定制逻辑，缩小与上游代码的交叉范围。必须修改共享代码时，只保留必要的通用接入点，遵守仓库 `tools/oxlint/openchamber` 与 `anti-slop` 规则及单源码文件 800 行上限，在 `design.md` 记录现有扩展点为何不足、涉及哪些调用方与运行时，以及 rebase 后要复查的行为。避免无关重构、批量格式化和复制整段上游实现。
 
 ## 错误处理与验收
 
