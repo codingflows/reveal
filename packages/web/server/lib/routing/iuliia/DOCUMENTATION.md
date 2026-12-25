@@ -18,7 +18,7 @@ It does not own which classification provider answers, the merge rule, downloadi
 - A command of 20,000 characters or more gets no dictionary lines. They follow the command in the text, and a command that long fills the 1024 tokens by itself, so the model never saw them; finding them costs quadratic time on a long command without spaces (5.7 s at 160 KB), which would hold the helper past every waiting action's deadline.
 - One action at a time. The helper answers its requests in the order they came. A request carries a deadline, and one that waited past it is answered with an error without running, so a burst cannot make the helper work on answers nobody waits for.
 - Every failure is an error to the caller, never a score: missing or malformed model files, a runtime that is missing from the model folder or does not load (onnxruntime 1.31.1 has no build for Intel Macs), a helper that died, an answer later than the timeout. The caller turns an error into a card.
-- The runtime comes from the model folder only. The repository's own `node_modules` holds onnxruntime-node 1.14 for another package, and that version cannot open this model.
+- Load the runtime only from the model folder. Resolving it from the workspace can pick up an incompatible version. For example, onnxruntime-node 1.14 cannot open this model.
 - The helper holds the model only while it is used: it exits after five idle minutes and starts again on the next action. The first answer after a start took 1.8 s on an M5 (process, tokenizer and model), the following ones 5 to 30 ms.
 
 ## The model folder
