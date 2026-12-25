@@ -275,6 +275,15 @@ test('whole-message plain copy retains Mermaid source after rich normalization',
   expect(output && serializeRenderedMarkdown(output, 'plain')).toBe(source);
 });
 
+test('image export waits for a standalone Mermaid diagram without mounting viewer controls', async () => {
+  const { renderMarkdownForExport } = await import('./markdown/renderMarkdownForExport');
+  const content = '```mermaid\nmindmap\n  root((Delivery))\n    Review\n    Release\n```';
+  let output: HTMLElement | undefined;
+  await act(async () => { output = await renderMarkdownForExport(content, { purpose: 'image' }); });
+  expect(output?.querySelector('svg[data-mermaid-version]')?.textContent).toContain('Delivery');
+  expect(output?.querySelector('[data-oc-mermaid-viewer], button, pre')).toBeNull();
+});
+
 test('code rows and selection preserve intentional trailing blank lines', async () => {
   const { serializeRenderedMarkdown } = await import('./markdown/selectionMarkdown');
   await render('```text\nfirst\n\n\n```');
@@ -362,14 +371,23 @@ test('a streaming table is not measured until the reply settles', async () => {
   }
 });
 
+const finishDiagram = async (source: string) => {
+  const { renderMermaid } = await import('./markdown/mermaidRenderers');
+  await act(async () => {
+    await renderMermaid(source, state.mermaidRenderingMode === 'ascii' ? 'ascii' : 'svg', currentTheme.metadata.variant);
+  });
+};
+
 test('Mermaid preserves the view across themes and restores controls and ASCII copy', async () => {
-  const code = 'sequenceDiagram\n  Start->>End: Hello';
+  const code = 'sequenceDiagram\n  Start->>Finish: Hello';
   const content = `\`\`\`mermaid\n${code}\n\`\`\``;
   await render(content);
+  await finishDiagram(code);
   const svg = host.querySelector('[data-streamdown="mermaid"] svg');
   expect(svg).not.toBeNull();
-  const original = svg?.outerHTML;
-  expect(original).toContain('var(--surface-foreground)');
+  const original = svg?.querySelector('[data-mermaid-version]')?.getAttribute('style');
+  expect(original).toBeTruthy();
+  expect(svg?.textContent).toContain('Hello');
   const toolbar = host.querySelector('[data-streamdown="mermaid-toolbar"]');
   // A row of its own above the diagram, never inside the block it would cover.
   expect(toolbar?.closest('[data-streamdown="mermaid-block"]')).toBeNull();
@@ -383,7 +401,9 @@ test('Mermaid preserves the view across themes and restores controls and ASCII c
   await act(() => root.render(React.createElement(I18nProvider, null, React.createElement(Renderer.SimpleMarkdownRenderer, {
     content, enableFileReferences: false, className: 'theme-check',
   }))));
+  await finishDiagram(code);
   expect(host.querySelector('[data-streamdown="mermaid"] svg')).toBe(svg);
+  expect(svg?.querySelector('[data-mermaid-version]')?.getAttribute('style')).not.toBe(original);
   expect(svg?.getAttribute('viewBox')).toBe('1 2 30 40');
 
   const write = spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
@@ -391,8 +411,10 @@ test('Mermaid preserves the view across themes and restores controls and ASCII c
   try {
     await act(() => root.render(null));
     await render(content);
+    await finishDiagram(code);
     const ascii = host.querySelector('[data-streamdown="mermaid-scroll"] > pre');
     expect(ascii?.textContent).toContain('Start');
+    expect(ascii?.textContent).not.toContain('sequenceDiagram');
     const copy = host.querySelector<HTMLButtonElement>('[data-streamdown="mermaid-toolbar"] button');
     await act(async () => copy?.click());
     expect(write.mock.calls.at(-1)?.[0]).toBe(ascii?.textContent);
@@ -403,6 +425,48 @@ test('Mermaid preserves the view across themes and restores controls and ASCII c
     state.mermaidRenderingMode = 'svg';
     currentTheme = getDefaultTheme(false);
   }
+});
+
+test('Mermaid 13 renders front matter and duplicate pie charts with separate SVG ids', async () => {
+  const code = '---\ntitle: Time spent\n---\npie\n  "Review" : 4\n  "Publish" : 1';
+  const fence = `\`\`\`mermaid\n${code}\n\`\`\``;
+  await render(`${fence}\n\n${fence}`);
+  await finishDiagram(code);
+  const charts = host.querySelectorAll('svg[data-mermaid-version^="13."]');
+  expect(charts.length).toBe(2);
+  expect(charts[0]?.textContent).toContain('Review');
+  expect(charts[0]?.id).not.toBe(charts[1]?.id);
+  const bounds = charts[0]?.getAttribute('viewBox')?.split(' ');
+  expect(charts[0]?.getAttribute('width')).toBe(bounds?.[2]);
+  expect(charts[0]?.getAttribute('height')).toBe(bounds?.[3]);
+});
+
+test('Mermaid architecture diagrams render both bundled icon collections', async () => {
+  const code = 'architecture-beta\n  service gh(logos:github-icon)[GitHub]\n  service ai(simple-icons:anthropic)[Claude]\n  gh:R --> L:ai';
+  await render(`\`\`\`mermaid\n${code}\n\`\`\``);
+  await finishDiagram(code);
+  for (const id of ['gh', 'ai']) {
+    expect(host.querySelector(`[data-ast="service:${id}"] path`)).not.toBeNull();
+  }
+});
+
+test('Mermaid diagram configuration cannot enable external links or callbacks', async () => {
+  const code = '---\nconfig:\n  securityLevel: loose\n---\nflowchart LR\n  A[One] --> B[Two]\n  click A href "https://example.com/"\n  click B callback';
+  await render(`\`\`\`mermaid\n${code}\n\`\`\``);
+  await finishDiagram(code);
+  const diagram = host.querySelector('svg[data-mermaid-version]');
+  expect(diagram?.textContent).toContain('One');
+  expect(diagram?.querySelector('a, script, [onclick]')).toBeNull();
+  expect(diagram?.outerHTML).not.toContain('https://example.com/');
+});
+
+test('Mermaid reports syntax errors without losing the original source', async () => {
+  const code = 'sequenceDiagram\n  Start->>End: Hello';
+  await render(`\`\`\`mermaid\n${code}\n\`\`\``);
+  await finishDiagram(code);
+  expect(host.querySelector('[data-streamdown="mermaid-block"] [role="status"]')?.textContent).toContain('Unable to render');
+  expect(host.querySelector('[data-streamdown="mermaid-ascii"]')?.textContent).toBe(code);
+  expect(host.querySelector('[data-streamdown="mermaid"] svg')).toBeNull();
 });
 
 test('updates safe raw HTML with identical source and retains disclosure identity', async () => {

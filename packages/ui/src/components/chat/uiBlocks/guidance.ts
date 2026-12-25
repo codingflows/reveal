@@ -24,17 +24,20 @@ const componentLines = (): string => Object.values(uiBlockLibrary.toSpec().compo
   .join('\n');
 
 export const UI_BLOCKS_ASKING_GUIDANCE = [
-  'Several independent decisions: ALWAYS a fenced block in your reply, never a tool. One uniquely titled Card per item, Button per option (value=item, primary=your pick). Answers and notes arrive together, possibly partial.',
+  'Several independent decisions: ALWAYS an openui-lang fenced block in your reply, never a tool. One uniquely titled Card per item, Button per option (value=item, primary=your pick). Answers and notes arrive together, possibly partial.',
   'Quick clarification: question tool. A single decision on scope, approach or trade-offs: ALWAYS ask via openchamber_render({parameters:{ui,awaitAnswer:true}}); ui is an openui-lang string without fences. Use Choice; the form adds a note field (data.note).',
   UI_BLOCK_EXAMPLES[1],
 ].join('\n');
 
 export function buildUiBlocksGuidance(): string {
   return [
-    'Use ```openui-lang fenced blocks in replies for comparisons, tables, trends, flows (Steps for architecture and processes) and status. Explain outside. Not for a few numbers, short lists, code or plain text requests.',
+    'Follow the user\'s requested format. Otherwise prefer ```openui-lang fenced blocks for comparisons, tables, data charts, metrics, progress and interactive controls. Use Steps for simple linear processes. Explain outside the block. Not for a few numbers, short lists, code or plain text requests.',
+    'Use Mermaid when removing connections would lose information about system architecture, dependencies, branches, loops or parallel paths. Also use it for sequence, class, ER and state diagrams, mind maps and Gantt charts.',
+    'Use Mermaid 13 syntax in a ```mermaid fence. Use short ASCII IDs, avoid reserved words and write labels in the user\'s language. Let colors follow the host theme. Avoid fixed colors, including sequence diagram rect and box backgrounds.',
+    '',
     UI_BLOCKS_ASKING_GUIDANCE,
     '',
-    'Every block MUST start with root = Stack([...]) even for one chart. Then one name = Component(args) per line, all reachable. Positional only, omit trailing ? args. "strings", arrays, {key:value}.',
+    'Every openui-lang block MUST start with root = Stack([...]) even for one chart. Then one name = Component(args) per line, all reachable. Positional only, omit trailing ? args. "strings", arrays, {key:value}.',
     `Tone=${TONE_UNION}. Children exclude Tab,Series. No Card/Tabs in Card, Row/Tabs/Details in Row, Tabs in Tab, Card/Tabs/Details in Details.`,
     'No named arguments: Steps([{title:"Start"},{title:"End"}], "row"), never direction: "row". Omit status entirely for architecture, pipelines or any process you explain. Only mark live execution progress with status.',
     'Series: one measured value per label (null=missing). BarChart whole=true for shares. Table cell arrays and Stat history draw sparklines. Fields return by name; value prefills.',

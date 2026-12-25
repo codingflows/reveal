@@ -568,6 +568,10 @@ describe('when to draw a page', () => {
     expect(entries[CARDS]).toBe(directToolsGuidance(['openchamber_render']));
     expect(entries[RENDER]).toContain('Not for a few numbers');
     expect(entries[RENDER]).toContain('root = Stack([...])');
+    expect(entries[RENDER]).toMatch(/^Follow the user's requested format\. Otherwise prefer ```openui-lang .*Use Steps for simple linear processes\./);
+    expect(entries[RENDER]).toContain('Use Mermaid when removing connections would lose information');
+    expect(entries[RENDER]).toContain('Use Mermaid 13 syntax in a ```mermaid fence.');
+    expect(entries[RENDER]).not.toContain('Steps for architecture and processes');
   });
 
   test('is left out without the tool, or when the check fails', async () => {
