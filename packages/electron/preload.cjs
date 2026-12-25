@@ -279,6 +279,21 @@ const desktopBridge = {
 };
 
 if (isLocalPage) {
+  if (process.isMainFrame && (process.platform === 'win32' || process.platform === 'linux')) {
+    desktopBridge.menus = {
+      open: (locale) => ipcRenderer.invoke('openchamber:menu', 'open', locale),
+      finish: (id, command) => ipcRenderer.invoke('openchamber:menu', 'finish', id, command),
+      listen: (handler, onError) => {
+        const receive = (_event, popup) => handler(popup);
+        ipcRenderer.on('openchamber:context-menu', receive);
+        ipcRenderer.invoke('openchamber:menu', 'listen', true).catch(onError);
+        return () => {
+          ipcRenderer.removeListener('openchamber:context-menu', receive);
+          ipcRenderer.invoke('openchamber:menu', 'listen', false).catch(onError);
+        };
+      },
+    };
+  }
   desktopBridge.openExternal = (url) => ipcRenderer.invoke('openchamber:invoke', 'desktop_open_external_url', { url });
   desktopBridge.pickThemeFile = () => ipcRenderer.invoke('openchamber:invoke', 'desktop_pick_theme_file', {});
   desktopBridge.fileDownload = {

@@ -137,6 +137,7 @@ import {
 import { createContextMenuLabels, menuLabel, normalizeMenuLocale, roleMenuItem } from './menu-locales.mjs';
 import { menuAccelerator, normalizeMenuShortcuts } from './menu-shortcuts.mjs';
 import { contextMenuItems, createClipboardMenuHook } from './context-menu-clipboard.mjs';
+import { createRendererMenus } from './renderer-menus.mjs';
 import { cancelInterruptedDownloads } from './download-interrupt.mjs';
 import { createCopyMenuAction } from './menu-copy-action.mjs';
 import { createFileDownloadSink } from './file-download-sink.mjs';
@@ -4380,19 +4381,6 @@ const handleInvoke = async (browserWindow, command, args = {}, senderWebContents
       return null;
     }
 
-    case 'desktop_show_app_menu': {
-      if (!browserWindow || browserWindow.isDestroyed()) {
-        return null;
-      }
-
-      const locale = typeof args.locale === 'string' ? args.locale : 'en';
-      const menu = buildAutoHiddenMenu(locale);
-      const x = Number.isFinite(Number(args.x)) ? Math.max(0, Math.round(Number(args.x))) : undefined;
-      const y = Number.isFinite(Number(args.y)) ? Math.max(0, Math.round(Number(args.y))) : undefined;
-      menu.popup({ window: browserWindow, x, y });
-      return null;
-    }
-
     case 'desktop_ssh_instances_get':
       return sshManager.readInstances();
 
@@ -4542,128 +4530,133 @@ const buildMacMenu = (locale = 'en') => {
 
 const buildAutoHiddenMenu = (locale = 'en') => {
   const dispatchAction = (action) => dispatchMenuAction(action);
-  const t = (key) => menuLabel(locale, key);
-  const roleItem = (role, key) => roleMenuItem(locale, role, key);
+  const named = (id) => ({ id, label: menuLabel(locale, id) });
+  const roleItem = (role, id) => ({ id, ...roleMenuItem(locale, role, id) });
 
   return Menu.buildFromTemplate([
     {
-      label: t('app.name'),
+      ...named('app.name'),
       submenu: [
-        { label: t('about'), click: () => dispatchAction('about') },
+        { ...named('about'), click: () => dispatchAction('about') },
         {
-          label: t('checkForUpdates'),
+          ...named('checkForUpdates'),
           click: () => dispatchCheckForUpdates(),
         },
         { type: 'separator' },
-        { label: t('settings'), accelerator: 'Ctrl+,', click: () => dispatchAction('settings') },
-        { label: t('reloadWebview'), click: () => reloadMenuTargetWindow() },
-        { label: t('restart'), click: () => relaunchFromMenu() },
-        { label: t('commandPalette'), accelerator: 'Ctrl+P', click: () => dispatchAction('command-palette') },
+        { ...named('settings'), accelerator: 'Ctrl+,', click: () => dispatchAction('settings') },
+        { ...named('reloadWebview'), click: () => reloadMenuTargetWindow() },
+        { ...named('restart'), click: () => relaunchFromMenu() },
+        { ...named('commandPalette'), accelerator: 'Ctrl+P', click: () => dispatchAction('command-palette') },
         { type: 'separator' },
         roleItem('quit', 'quit'),
-        { label: serverServiceLabel(locale, 'quitAndStop'), visible: serverServiceEnabled(), click: quitAndStopServer },
+        { id: 'quitAndStop', label: serverServiceLabel(locale, 'quitAndStop'), visible: serverServiceEnabled(), click: quitAndStopServer },
       ],
     },
     {
-      label: t('file'),
+      ...named('file'),
       submenu: [
-        { label: t('newWindow'), accelerator: menuKey('new_window', 'Ctrl+Shift+Alt+N'), click: () => void handleInvoke(null, 'desktop_new_window') },
+        { ...named('newWindow'), accelerator: menuKey('new_window', 'Ctrl+Shift+Alt+N'), click: () => void handleInvoke(null, 'desktop_new_window') },
         { type: 'separator' },
-        { label: t('newSession'), accelerator: 'Ctrl+N', click: () => dispatchAction('new-session') },
-        { label: t('newWorktree'), accelerator: 'Ctrl+Shift+N', click: () => dispatchAction('new-worktree-session') },
+        { ...named('newSession'), accelerator: 'Ctrl+N', click: () => dispatchAction('new-session') },
+        { ...named('newWorktree'), accelerator: 'Ctrl+Shift+N', click: () => dispatchAction('new-worktree-session') },
         { type: 'separator' },
-        { label: t('addWorkspace'), click: () => dispatchAction('change-workspace') },
+        { ...named('addWorkspace'), click: () => dispatchAction('change-workspace') },
         { type: 'separator' },
         roleItem('quit', 'quit'),
-        { label: serverServiceLabel(locale, 'quitAndStop'), visible: serverServiceEnabled(), click: quitAndStopServer },
+        { id: 'quitAndStop', label: serverServiceLabel(locale, 'quitAndStop'), visible: serverServiceEnabled(), click: quitAndStopServer },
       ],
     },
     {
-      label: t('edit'),
+      ...named('edit'),
       submenu: [
         roleItem('undo', 'undo'),
         roleItem('redo', 'redo'),
         { type: 'separator' },
         roleItem('cut', 'cut'),
-        { label: t('copy'), accelerator: 'Ctrl+C', click: () => handleCopyAction() },
-        { label: t('addSelectionToChat'), accelerator: 'Ctrl+L', registerAccelerator: false, click: () => dispatchAddSelectionToChat() },
+        { ...named('copy'), accelerator: 'Ctrl+C', click: () => handleCopyAction() },
+        { ...named('addSelectionToChat'), accelerator: 'Ctrl+L', registerAccelerator: false, click: () => dispatchAddSelectionToChat() },
         roleItem('paste', 'paste'),
         roleItem('selectAll', 'selectAll'),
       ],
     },
     {
-      label: t('view'),
+      ...named('view'),
       submenu: [
         roleItem('reload', 'reload'),
         roleItem('forceReload', 'forceReload'),
-        { label: t('toggleDeveloperTools'), accelerator: menuKey('toggle_developer_tools', 'Ctrl+Alt+I'), click: () => openDevToolsForMenuTarget() },
+        { ...named('toggleDeveloperTools'), accelerator: menuKey('toggle_developer_tools', 'Ctrl+Alt+I'), click: () => openDevToolsForMenuTarget() },
         { type: 'separator' },
-        { label: t('toggleRightSidebar'), accelerator: 'Ctrl+B', click: () => dispatchAction('toggle-right-sidebar') },
-        { label: t('openGitSidebar'), accelerator: menuKey('open_git_panel', 'Ctrl+Shift+G'), click: () => dispatchAction('open-right-sidebar-git') },
-        { label: t('openFilesSidebar'), click: () => dispatchAction('open-right-sidebar-files') },
+        { ...named('toggleRightSidebar'), accelerator: 'Ctrl+B', click: () => dispatchAction('toggle-right-sidebar') },
+        { ...named('openGitSidebar'), accelerator: menuKey('open_git_panel', 'Ctrl+Shift+G'), click: () => dispatchAction('open-right-sidebar-git') },
+        { ...named('openFilesSidebar'), click: () => dispatchAction('open-right-sidebar-files') },
         { type: 'separator' },
-        { label: t('toggleTerminalDock'), accelerator: 'Ctrl+J', click: () => dispatchAction('toggle-terminal') },
-        { label: t('toggleContextPanelExpanded'), accelerator: 'Ctrl+Shift+F', click: () => dispatchAction('toggle-context-panel-expanded') },
+        { ...named('toggleTerminalDock'), accelerator: 'Ctrl+J', click: () => dispatchAction('toggle-terminal') },
+        { ...named('toggleContextPanelExpanded'), accelerator: 'Ctrl+Shift+F', click: () => dispatchAction('toggle-context-panel-expanded') },
         { type: 'separator' },
-        { label: t('lightTheme'), click: () => dispatchAction('theme-light') },
-        { label: t('darkTheme'), click: () => dispatchAction('theme-dark') },
-        { label: t('systemTheme'), click: () => dispatchAction('theme-system') },
+        { ...named('lightTheme'), click: () => dispatchAction('theme-light') },
+        { ...named('darkTheme'), click: () => dispatchAction('theme-dark') },
+        { ...named('systemTheme'), click: () => dispatchAction('theme-system') },
         { type: 'separator' },
-        { label: t('toggleSessionSidebar'), accelerator: 'Ctrl+Alt+L', click: () => dispatchAction('toggle-sidebar') },
-        { label: t('toggleMemoryDebug'), accelerator: menuKey('toggle_memory_debug', 'Ctrl+Shift+D'), click: () => dispatchAction('toggle-memory-debug') },
+        { ...named('toggleSessionSidebar'), accelerator: 'Ctrl+Alt+L', click: () => dispatchAction('toggle-sidebar') },
+        { ...named('toggleMemoryDebug'), accelerator: menuKey('toggle_memory_debug', 'Ctrl+Shift+D'), click: () => dispatchAction('toggle-memory-debug') },
         { type: 'separator' },
         roleItem('togglefullscreen', 'toggleFullScreen'),
       ],
     },
     {
-      label: t('go'),
+      ...named('go'),
       submenu: [
-        { label: t('back'), accelerator: 'Ctrl+[', click: () => dispatchAction('go-back') },
-        { label: t('forward'), accelerator: 'Ctrl+]', click: () => dispatchAction('go-forward') },
+        { ...named('back'), accelerator: 'Ctrl+[', click: () => dispatchAction('go-back') },
+        { ...named('forward'), accelerator: 'Ctrl+]', click: () => dispatchAction('go-forward') },
         { type: 'separator' },
-        { label: t('previousSession'), click: () => dispatchAction('previous-session') },
-        { label: t('nextSession'), click: () => dispatchAction('next-session') },
+        { ...named('previousSession'), click: () => dispatchAction('previous-session') },
+        { ...named('nextSession'), click: () => dispatchAction('next-session') },
         { type: 'separator' },
-        { label: t('previousProject'), accelerator: menuKey('previous_project', 'Ctrl+Alt+Up'), click: () => dispatchAction('previous-project') },
-        { label: t('nextProject'), accelerator: menuKey('next_project', 'Ctrl+Alt+Down'), click: () => dispatchAction('next-project') },
+        { ...named('previousProject'), accelerator: menuKey('previous_project', 'Ctrl+Alt+Up'), click: () => dispatchAction('previous-project') },
+        { ...named('nextProject'), accelerator: menuKey('next_project', 'Ctrl+Alt+Down'), click: () => dispatchAction('next-project') },
       ],
     },
     {
-      label: t('window'),
+      ...named('window'),
       submenu: [
         roleItem('minimize', 'minimize'),
-        { label: t('zoomIn'), accelerator: menuKey('zoom_in', 'Ctrl+='), click: () => dispatchAction('zoom-in') },
-        { label: t('zoomOut'), accelerator: menuKey('zoom_out', 'Ctrl+-'), click: () => dispatchAction('zoom-out') },
-        { label: t('resetZoom'), accelerator: menuKey('zoom_reset', 'Ctrl+0'), click: () => dispatchAction('zoom-reset') },
+        { ...named('zoomIn'), accelerator: menuKey('zoom_in', 'Ctrl+='), click: () => dispatchAction('zoom-in') },
+        { ...named('zoomOut'), accelerator: menuKey('zoom_out', 'Ctrl+-'), click: () => dispatchAction('zoom-out') },
+        { ...named('resetZoom'), accelerator: menuKey('zoom_reset', 'Ctrl+0'), click: () => dispatchAction('zoom-reset') },
         roleItem('togglefullscreen', 'toggleFullScreen'),
         { type: 'separator' },
-        { label: t('close'), accelerator: 'CmdOrCtrl+W', click: closeTabOrWindow },
+        { ...named('close'), accelerator: 'CmdOrCtrl+W', click: closeTabOrWindow },
       ],
     },
     {
-      label: t('help'),
+      ...named('help'),
       submenu: [
-        { label: t('keyboardShortcuts'), accelerator: 'Ctrl+.', click: () => dispatchAction('help-dialog') },
-        { label: t('showDiagnostics'), accelerator: menuKey('show_diagnostics', 'Ctrl+Shift+L'), click: () => dispatchAction('download-logs') },
+        { ...named('keyboardShortcuts'), accelerator: 'Ctrl+.', click: () => dispatchAction('help-dialog') },
+        { ...named('showDiagnostics'), accelerator: menuKey('show_diagnostics', 'Ctrl+Shift+L'), click: () => dispatchAction('download-logs') },
         { type: 'separator' },
-        { label: t('clearCache'), click: () => void handleInvoke(null, 'desktop_clear_cache') },
+        { ...named('clearCache'), click: () => void handleInvoke(null, 'desktop_clear_cache') },
         { type: 'separator' },
-        { label: t('reportABug'), click: () => shell.openExternal(GITHUB_BUG_REPORT_URL) },
-        { label: t('suggestFeature'), click: () => shell.openExternal(GITHUB_FEATURE_REQUEST_URL) },
+        { ...named('reportABug'), click: () => shell.openExternal(GITHUB_BUG_REPORT_URL) },
+        { ...named('suggestFeature'), click: () => shell.openExternal(GITHUB_FEATURE_REQUEST_URL) },
         { type: 'separator' },
-        { label: t('joinDiscord'), click: () => shell.openExternal(DISCORD_INVITE_URL) },
+        { ...named('joinDiscord'), click: () => shell.openExternal(DISCORD_INVITE_URL) },
       ],
     },
   ]);
 };
 
 const { labels: contextMenuLabels, apply: setContextMenuLocale } = createContextMenuLabels();
+const rendererMenus = createRendererMenus({
+  BrowserWindow, Menu, buildAppMenu: buildAutoHiddenMenu, isLocalSender: (contents) => isLocalSender(contents),
+});
+ipcMain.handle('openchamber:menu', rendererMenus.invoke);
 
 contextMenu({
   labels: contextMenuLabels,
   prepend: createClipboardMenuHook({ clipboard, ClipboardItem, log }),
   showInspectElement: isDev,
   ...contextMenuItems,
+  ...rendererMenus.contextHooks,
 });
 cancelInterruptedDownloads(app, session);
 

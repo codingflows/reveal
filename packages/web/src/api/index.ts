@@ -1,5 +1,6 @@
 import type { RuntimeAPIs } from '@openchamber/ui/lib/api/types';
-import { createDesktopClipboardAPI, createDesktopThemeFileAPI } from '@openchamber/ui/lib/desktop';
+import { createDesktopClipboardAPI, createDesktopThemeFileAPI, getDesktopBridge } from '@openchamber/ui/lib/desktop';
+import { createDesktopMenusAPI } from '@openchamber/ui/lib/api/desktop-menus';
 import {
   createRuntimeUrlResolver,
   getRuntimeUrlResolver,
@@ -40,6 +41,7 @@ export const createWebAPIs = (options: WebAPIsOptions = {}): RuntimeAPIs => {
 
   return {
     clipboard: createDesktopClipboardAPI(),
+    desktopMenus: createDesktopMenusAPI(getDesktopBridge()?.menus),
     themeFiles: createDesktopThemeFileAPI(),
   runtime: { platform: 'web', isDesktop: false, isVSCode: false, label: 'web' },
   terminal: createWebTerminalAPI(),

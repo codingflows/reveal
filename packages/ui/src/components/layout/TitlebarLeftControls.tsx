@@ -8,7 +8,8 @@ import { useSessionUIStore } from '@/sync/session-ui-store';
 import { getInlineStartSide, useI18n } from '@/lib/i18n';
 import { WindowsWindowControls } from '@/components/desktop/WindowsWindowControls';
 import { formatShortcutForDisplay, getEffectiveShortcutCombo } from '@/lib/shortcuts';
-import { invokeDesktop } from '@/lib/desktop';
+import { DesktopAppMenu } from '@/components/desktop/DesktopMenus';
+import { RuntimeAPIContext } from '@/contexts/runtimeAPIContext';
 import { useDesktopWindowControlsLayout } from '@/hooks/useDesktopWindowControlsLayout';
 import { useTrafficLightHeaderHeight } from '@/hooks/useTrafficLightHeaderHeight';
 import { publishTitlebarControlsWidth } from './titlebarControlsWidth';
@@ -20,7 +21,8 @@ const ICON_BUTTON_CLASS =
 const hasHeaderPublishedHeight = () => document.documentElement.style.getPropertyValue('--oc-header-height') !== '';
 
 export const TitlebarLeftControls: React.FC = () => {
-  const { t, locale, direction } = useI18n();
+  const { t, direction } = useI18n();
+  const menus = React.useContext(RuntimeAPIContext)?.desktopMenus;
   const toggleSidebar = useUIStore((state) => state.toggleSidebar);
   const isSidebarOpen = useUIStore((state) => state.isSidebarOpen);
   const shortcutOverrides = useUIStore((state) => state.shortcutOverrides);
@@ -37,17 +39,6 @@ export const TitlebarLeftControls: React.FC = () => {
   }, []);
   const tabsShown = useUIStore((state) => state.sessionTabsEnabled && !isChatCoveredByPage(state));
   const { usesFramelessChrome, side: windowControlsSide } = useDesktopWindowControlsLayout();
-
-  const handleOpenWindowsAppMenu = React.useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    void invokeDesktop('desktop_show_app_menu', {
-      x: rect.left,
-      y: rect.bottom,
-      locale,
-    }).catch((error) => {
-      console.warn('[titlebar] failed to open app menu', error);
-    });
-  }, [locale]);
 
   React.useEffect(() => {
     if (typeof document === 'undefined') {
@@ -91,22 +82,8 @@ export const TitlebarLeftControls: React.FC = () => {
           <WindowsWindowControls visible position={windowControlsSide} />
         ) : null}
 
-        {usesFramelessChrome ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="button"
-                onClick={handleOpenWindowsAppMenu}
-                aria-label={t('header.actions.openAppMenuAria')}
-                className={cn(ICON_BUTTON_CLASS, 'shrink-0')}
-              >
-                <Icon name="menu-2" className="h-4 w-4" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p>{t('header.actions.openAppMenu')}</p>
-            </TooltipContent>
-          </Tooltip>
+        {usesFramelessChrome && menus ? (
+          <DesktopAppMenu menus={menus} className={cn(ICON_BUTTON_CLASS, 'shrink-0')} />
         ) : null}
 
         <Tooltip>

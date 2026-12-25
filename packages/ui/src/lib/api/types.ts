@@ -1671,10 +1671,9 @@ export interface ClipboardAPI {
 }
 
 export interface RuntimeAPIs {
-  themeFiles?: {
-    pick(): Promise<{ status: 'unsupported' } | { status: 'picked'; file: { name: string; size: number; text?: string; bytes?: Uint8Array } | null }>;
-  };
+  themeFiles?: { pick(): Promise<{ status: 'unsupported' } | { status: 'picked'; file: { name: string; size: number; text?: string; bytes?: Uint8Array } | null }> };
   clipboard?: ClipboardAPI;
+  desktopMenus?: import('./desktop-menus').DesktopMenusAPI;
   runtime: RuntimeDescriptor;
   terminal: TerminalAPI;
   git: GitAPI;
