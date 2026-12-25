@@ -128,7 +128,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
           stopSpinner();
           if (progress.match) {
             logStatus('info', `Pick ${progress.match.slice(0, 3)} ${progress.match.slice(3)} on the other device.`);
-            if (!canPrompt(options)) logStatus('info', `Then confirm it here: open this machine's Reveal › Settings › Account and choose "I picked this code there", or run \`openchamber host\` in an interactive terminal to confirm in the terminal.`);
+            if (!canPrompt(options)) logStatus('info', `Then confirm it here: open this machine's Reveal › Settings › Account and choose "I picked this code there", or run \`reveal host\` in an interactive terminal to confirm in the terminal.`);
           } else if (invite) {
             logStatus('info', 'Asked to join with the invitation; the device that made it approves on its own.');
           } else {
@@ -224,7 +224,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
       return { port: existing.port, started: false, startup: 'off', startupMessage: startupTip() };
     }
     await checkOpenCode().catch(() => {
-      throw new TunnelCliError('OpenCode is required on this machine. Install it and run `openchamber host` again; if it is installed, set OPENCODE_BINARY to its full path.', EXIT_CODE.GENERAL_ERROR);
+      throw new TunnelCliError('OpenCode is required on this machine. Install it and run `reveal host` again; if it is installed, set OPENCODE_BINARY to its full path.', EXIT_CODE.GENERAL_ERROR);
     });
     if (options.startup !== false) {
       try {
@@ -255,7 +255,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
       suppressQuietOutput: true,
     });
     if (!await waitForServerHealth(port, { timeoutMs: 60_000 })) {
-      throw new TunnelCliError(`Reveal did not answer on port ${port}. See \`openchamber logs\`.`, EXIT_CODE.GENERAL_ERROR);
+      throw new TunnelCliError(`Reveal did not answer on port ${port}. See \`reveal logs\`.`, EXIT_CODE.GENERAL_ERROR);
     }
     return { port, started: true, startup: 'off', startupMessage: options.startup === false ? null : startupTip() };
   }
@@ -263,7 +263,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
   function startupTip() {
     try {
       const status = startupStatus();
-      return status.supported && !status.enabled ? 'Run `openchamber startup enable` so this machine comes back after a restart.' : null;
+      return status.supported && !status.enabled ? 'Run `reveal startup enable` so this machine comes back after a restart.' : null;
     } catch {
       return null;
     }

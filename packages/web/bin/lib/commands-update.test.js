@@ -218,7 +218,7 @@ describe('update command', () => {
       for (const state of ['busy', 'unknown']) {
         it(`keeps the service on its own files after a late ${state} state, then restarts without reinstalling`, async () => {
           const held = await update({ readServiceShells: shells('idle', state) });
-          expect(held.error?.message).toMatch(/Update installed.*openchamber@wsl\.service.*openchamber update/);
+          expect(held.error?.message).toMatch(/Update installed.*openchamber@wsl\.service.*reveal update/);
           expect(held.calls).toEqual(['install']);
           expect(live()).toBe('old');
 
@@ -377,7 +377,7 @@ describe('update command', () => {
     it('fails when the service does not come back on the new version', async () => {
       const { error } = await runUpdate({ serviceVersionReached: false });
 
-      expect(error?.message).toMatch(/not running 9\.9\.9.*openchamber startup enable/);
+      expect(error?.message).toMatch(/not running 9\.9\.9.*reveal startup enable/);
     });
 
     it('fails when the service restart fails', async () => {
@@ -511,7 +511,7 @@ describe('update command', () => {
         installResult: { success: false, exitCode: 1, error: 'Package manager exited with code 1' },
       });
 
-      expect(error?.message).toBe('Package manager exited with code 1. Reveal 1.0.0 is still installed, but did not start again on port 1. Run openchamber serve to start it.');
+      expect(error?.message).toBe('Package manager exited with code 1. Reveal 1.0.0 is still installed, but did not start again on port 1. Run reveal serve to start it.');
       expect(serveCommand).toHaveBeenCalledTimes(2);
     });
 

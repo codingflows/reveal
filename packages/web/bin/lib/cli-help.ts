@@ -5,7 +5,7 @@ export function showStartupHelp() {
  Reveal Startup Commands
 
 USAGE:
-  openchamber startup <SUBCOMMAND> [OPTIONS]
+  reveal startup <SUBCOMMAND> [OPTIONS]
 
 SUBCOMMANDS:
   status      Show startup integration status
@@ -22,10 +22,10 @@ OPTIONS:
   -q, --quiet             Suppress non-essential output
 
 EXAMPLES:
-  openchamber startup enable
-  openchamber startup enable --port 3000
-  openchamber startup enable --port 3000 --api-only --host 0.0.0.0
-  openchamber startup status --json
+  reveal startup enable
+  reveal startup enable --port 3000
+  reveal startup enable --port 3000 --api-only --host 0.0.0.0
+  reveal startup status --json
 `);
 }
 
@@ -39,7 +39,7 @@ to your account storage, and syncs your settings, library and keys. Logins
 that are not copied between machines are listed at the end.
 
 USAGE:
-  openchamber host [OPTIONS]
+  reveal host [OPTIONS]
 
 OPTIONS:
   -p, --port <port>          Port for Reveal here (default: ${DEFAULT_PORT})
@@ -56,7 +56,7 @@ export function showConnectUrlHelp() {
  Reveal Connect URL
 
 USAGE:
-  openchamber connect-url [OPTIONS]
+  reveal connect-url [OPTIONS]
 
 DESCRIPTION:
   Generate an openchamber:// connection link for adding this server to another
@@ -85,9 +85,9 @@ OPTIONS:
   -h, --help              Show this help
 
 EXAMPLES:
-  openchamber connect-url --port 3000 --qr
-  openchamber connect-url --port 3000 --api-only --lan --server http://workstation.local:3000 --qr
-  openchamber connect-url --server https://openchamber.example.com --name Workstation
-  openchamber connect-url --relay --name "My laptop"
+  reveal connect-url --port 3000 --qr
+  reveal connect-url --port 3000 --api-only --lan --server http://workstation.local:3000 --qr
+  reveal connect-url --server https://openchamber.example.com --name Workstation
+  reveal connect-url --relay --name "My laptop"
 `);
 }

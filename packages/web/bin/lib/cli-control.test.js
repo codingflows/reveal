@@ -8,6 +8,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('requestControlAction', () => {
   it('shows the retained worktree and a retry command without claiming a session exists', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' });
     const directory = "/fixture/someone's worktree";
     vi.mocked(requestJson).mockResolvedValueOnce({
       response: { ok: false, status: 503 },
@@ -17,7 +18,7 @@ describe('requestControlAction', () => {
       worktree: { name: 'task' }, prompt: 'Review this', agent: 'plan', model: 'example/model', variant: 'high',
     }).catch((error) => error);
     expect(error.message).toContain(`A worktree remains at ${directory}.`);
-    expect(error.message).toContain(`openchamber session create --directory '/fixture/someone'"'"'s worktree'`);
+    expect(error.message).toContain(`reveal session create --directory '/fixture/someone'"'"'s worktree'`);
     expect(error.message).toContain(`--port 3000 --prompt 'Review this' --model example/model --agent plan --variant high`);
     expect(error.message).toContain('without --worktree');
     expect(error.message).not.toMatch(/(?:Created|Forked) session/);
@@ -30,7 +31,7 @@ describe('requestControlAction', () => {
       body: { error: 'Not ready', partial: true, partialAction: 'worktree-created', directory: "C:/someone's checkout" },
     });
     const error = await requestControlAction(3000, 'session.create', { prompt: "Review someone's code" }).catch((error) => error);
-    expect(error.message).toContain("--directory 'C:/someone''s checkout'");
+    expect(error.message).toContain("reveal session create --directory 'C:/someone''s checkout'");
     expect(error.message).toContain("--prompt 'Review someone''s code'");
     expect(error.message).not.toContain(`'"'"'`);
   });

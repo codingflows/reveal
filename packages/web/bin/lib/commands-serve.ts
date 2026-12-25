@@ -128,7 +128,7 @@ async function serveCommand(options: ServeOptions) {
       if (existingInstance) {
         const pidSuffix = Number.isFinite(existingInstance.pid) ? ` (PID: ${existingInstance.pid})` : '';
         if (existingInstance.source === 'probe') {
-          throw new Error(`Reveal is already running on port ${targetPort}. Use \`openchamber status\` or \`openchamber stop --port ${targetPort}\`.`);
+          throw new Error(`Reveal is already running on port ${targetPort}. Use \`reveal status\` or \`reveal stop --port ${targetPort}\`.`);
         }
         throw new Error(`Reveal is already running on port ${targetPort}${pidSuffix}`);
       }
@@ -142,7 +142,7 @@ async function serveCommand(options: ServeOptions) {
         }
         const systemInfoRuntimeMatchesPort = systemInfo?.runtime !== 'desktop' || isDesktopRuntimeForPort(systemInfo, targetPort);
         if (systemInfo?.runtime && systemInfoRuntimeMatchesPort) {
-          throw new Error(`Reveal is already running on port ${targetPort}. Use \`openchamber status\` or \`openchamber stop --port ${targetPort}\`.`);
+          throw new Error(`Reveal is already running on port ${targetPort}. Use \`reveal status\` or \`reveal stop --port ${targetPort}\`.`);
         }
         throw new Error(`Port ${targetPort} is already in use by another process.`);
       }
@@ -413,7 +413,7 @@ async function serveCommand(options: ServeOptions) {
       port: resolvedPort,
       pid: child.pid,
       url: buildLocalUrl(resolvedPort, '/'),
-      logs: `openchamber logs -p ${resolvedPort}`,
+      logs: `reveal logs -p ${resolvedPort}`,
       launchMode: 'daemon',
     };
 

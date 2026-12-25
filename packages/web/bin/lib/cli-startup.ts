@@ -610,7 +610,7 @@ function findWindowsTaskInstance<Instance extends Pick<StartupInstance, 'pid'>>(
 }
 
 function windowsTaskOwnershipError<Detail>(detail: Detail) {
-  return new Error(`Could not tell which running server belongs to the startup task: ${detail}. Nothing was stopped or installed. Run \`openchamber startup disable\`, update, then run \`openchamber startup enable\`.`);
+  return new Error(`Could not tell which running server belongs to the startup task: ${detail}. Nothing was stopped or installed. Run \`reveal startup disable\`, update, then run \`reveal startup enable\`.`);
 }
 
 function findStartupServiceInstance<Instance extends Pick<StartupInstance, 'pid'>>(instances: Instance[], {

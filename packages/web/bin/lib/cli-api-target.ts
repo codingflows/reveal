@@ -88,7 +88,7 @@ async function resolveTargetPort(options: TargetOptions = {}, deps: TargetDepend
   }
 
   throw new TunnelCliError(
-    'No running Reveal server found. Start one with `openchamber serve`, or pass --port <port>.',
+    'No running Reveal server found. Start one with `reveal serve`, or pass --port <port>.',
     EXIT_CODE.GENERAL_ERROR,
   );
 }

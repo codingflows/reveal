@@ -1023,7 +1023,7 @@ describe('tunnel commands', () => {
   });
 
   it.each([
-    ['a port the desktop app uses', () => startMockOpenChamberServer({ runtime: 'desktop' }), (port) => `Port ${port} is used by Reveal Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`],
+    ['a port the desktop app uses', () => startMockOpenChamberServer({ runtime: 'desktop' }), (port) => `Port ${port} is used by Reveal Desktop app. Tunnel attach requires a CLI instance from \`reveal serve\`.`],
     ['a port another program holds', async () => {
       const listener = net.createServer((socket) => socket.destroy());
       await new Promise((resolve) => listener.listen(0, '127.0.0.1', resolve));

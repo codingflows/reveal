@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
+import { isModuleCliExecution } from '../cli-entry.js';
 import { getRunDir } from './cli-paths.js';
 import type { JsonValue } from '../../server/lib/shared/json-values.js';
 import type { LaunchEnv } from './cli-launch-env.js';
@@ -185,7 +186,9 @@ function isOpenchamberCmdline(cmdline: string | null) {
   if (!isProcessText(cmdline) || cmdline.length === 0) {
     return false;
   }
-  return cmdline.toLowerCase().includes('openchamber');
+  if (cmdline.toLowerCase().includes('openchamber')) return true;
+  const entry = /^(?:\S*\/)?(?:node|bun) (\/.*?\/reveal)(?: |$)/.exec(cmdline)?.[1];
+  return entry !== undefined && isModuleCliExecution(entry, new URL('../cli.js', import.meta.url).href);
 }
 
 function isOpenchamberProcessRunning(pid: number) {

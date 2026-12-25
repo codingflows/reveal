@@ -32,7 +32,7 @@ async function startupCommand(options: Partial<CliOptions>, action: string | nul
   const normalized = isStartupAction(action) ? action.trim().toLowerCase() : 'status';
   if (!['status', 'enable', 'disable'].includes(normalized)) {
     throw new TunnelCliError(
-      `Unknown startup subcommand '${action}'. Use 'openchamber startup --help'.`,
+      `Unknown startup subcommand '${action}'. Use 'reveal startup --help'.`,
       EXIT_CODE.USAGE_ERROR
     );
   }
@@ -92,7 +92,7 @@ async function startupCommand(options: Partial<CliOptions>, action: string | nul
     logStatus(result.active ? 'success' : result.activeState === 'failed' ? 'error' : 'warning', `service ${result.activeState}`);
   }
   if (normalized === 'enable') {
-    logStatus('info', 'service command', 'openchamber serve --foreground');
+    logStatus('info', 'service command', 'reveal serve --foreground');
   }
   if (result.platform === 'linux') {
     if (result.lingerEnabled === true) {

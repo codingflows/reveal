@@ -314,7 +314,7 @@ function createUpdateCommand({
       }
       const reason = result.error || `Update failed with exit code ${result.exitCode}`;
       if (notStarted.length > 0) {
-        throw new Error(`${reason}. Reveal ${currentVersion} is still installed, but did not start again on port ${notStarted.join(', ')}. Run openchamber serve to start it.`);
+        throw new Error(`${reason}. Reveal ${currentVersion} is still installed, but did not start again on port ${notStarted.join(', ')}. Run reveal serve to start it.`);
       }
       throw new Error(runningInstances.length > 0
         ? `${reason}. Reveal ${currentVersion} is still running.`
@@ -338,8 +338,8 @@ function createUpdateCommand({
         if (state === 'idle') return;
         const name = unit ?? 'openchamber.service';
         throw new Error(state === 'busy'
-          ? `Update installed. A shell command is running in ${name}. Once it finishes, run \`openchamber update\` again to restart the service.`
-          : `Update installed. Could not check ${name} for running shell commands. Run \`openchamber update\` again to restart the service.`);
+          ? `Update installed. A shell command is running in ${name}. Once it finishes, run \`reveal update\` again to restart the service.`
+          : `Update installed. Could not check ${name} for running shell commands. Run \`reveal update\` again to restart the service.`);
       };
       let activated = false;
       try {
@@ -369,7 +369,7 @@ function createUpdateCommand({
         if (showOutput) {
           clackOutro('update failed');
         }
-        throw new Error(`The startup service is not running ${updateInfo.version || 'the new version'}. Run \`openchamber startup enable\` to point it at the new install.`);
+        throw new Error(`The startup service is not running ${updateInfo.version || 'the new version'}. Run \`reveal startup enable\` to point it at the new install.`);
       }
       release?.discardPrevious();
     }

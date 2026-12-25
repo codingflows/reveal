@@ -144,7 +144,7 @@ function generateUiPassword(length = 16) {
 function resolveTunnelAutoStartPassword(hasUiPassword: boolean) {
   if (process.env.OPENCHAMBER_UI_PASSWORD_FILE !== undefined) {
     throw new TunnelCliError(
-      'Tunnel start cannot auto-start a server with OPENCHAMBER_UI_PASSWORD_FILE. Run `openchamber serve`, sign in, and start the tunnel from the UI.',
+      'Tunnel start cannot auto-start a server with OPENCHAMBER_UI_PASSWORD_FILE. Run `reveal serve`, sign in, and start the tunnel from the UI.',
       EXIT_CODE.AUTH_CONFIG_ERROR,
     );
   }

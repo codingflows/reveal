@@ -48,7 +48,8 @@ describe('buildSystemdUserService', () => {
     try {
       process.argv[1] = '';
       const unit = buildSystemdUserService({ port: 3002 });
-      expect(unit).toContain(`"${fileURLToPath(new URL('../cli.js', import.meta.url))}" "serve"`);
+      const entry = fileURLToPath(new URL('../cli.js', import.meta.url));
+      expect(unit).toContain(`${JSON.stringify(entry)} "serve"`);
     } finally {
       process.argv[1] = previousEntry;
     }
@@ -72,13 +73,13 @@ describe('buildSystemdUserService', () => {
     try {
       fs.mkdirSync(path.dirname(join(globalDir, '3e0-install', packageEntry)), { recursive: true });
       fs.writeFileSync(join(globalDir, '3e0-install', packageEntry), '');
-      fs.symlinkSync('3e0-install', join(globalDir, '16cc9c3f'));
+      fs.symlinkSync(join(globalDir, '3e0-install'), join(globalDir, '16cc9c3f'), process.platform === 'win32' ? 'junction' : 'dir');
       // pnpm's shim runs `node "$basedir/../global/v11/<link>/node_modules/..."`.
       process.argv[1] = join(pnpmHome, 'bin', '..', 'global', 'v11', '16cc9c3f', packageEntry);
 
       const unit = buildSystemdUserService({ port: 3000 });
 
-      expect(unit).toContain(`"${join(globalDir, '16cc9c3f', packageEntry)}" "serve"`);
+      expect(unit).toContain(`${JSON.stringify(join(globalDir, '16cc9c3f', packageEntry))} "serve"`);
       expect(unit).not.toContain('3e0-install');
     } finally {
       process.argv[1] = previousEntry;
@@ -187,7 +188,7 @@ describe('findStartupServiceInstance', () => {
     it('fails when the task cannot be read', () => {
       expect(() => find([foreground], () => {
         throw new Error('Access is denied');
-      })).toThrow(/Access is denied.*openchamber startup disable/);
+      })).toThrow(/Access is denied.*reveal startup disable/);
     });
 
     it.each([

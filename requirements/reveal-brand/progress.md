@@ -10,6 +10,12 @@ Updated shared labels, host resources, packaging and the CLI. Added regression c
 - The startup test launcher passes a Windows drive path to Node's `--import`. Running its three scenarios directly with a file URL passed.
 - `bun --conditions=openchamber-source packages/web/bin/cli.js --help` showed Reveal and the existing command. Checked dependency fields and package IDs against HEAD, lockfile and artwork diffs, VS Code locale keys, mobile XML and plists, and parsed all five changed workflow files.
 
+## CLI compatibility
+
+- Built the CLI with `node packages/web/scripts/build-server.mjs`. Tested the compiled entry through npm and Bun launchers created from local package metadata in temporary directories, with network installs disabled. Both names returned the same version, help, JSON status and Bash, Zsh and Fish completion scripts. Git Bash registered both commands and completed a tunnel command.
+- Ran the ten targeted CLI suites with Vitest. 280 tests passed, 4 skipped and 8 failed. The same 8 failures occurred before adding the alias on Windows, in PID handling and Linux service update tests. Three other baseline failures passed after making the test fixtures explicit about shell quoting, path escaping and directory links.
+- The fast changed-file check and the skill validator passed. No global CLI was installed. Zsh and Fish completions were checked as generated output only.
+
 ## Remaining verification
 
 The Electron check exercised the window and HTML bootstrap in isolation. A full connected app session, signed releases, native mobile builds and the VS Code extension host were outside this local check. Recheck native packaging on the corresponding platforms before distribution.

@@ -41,7 +41,7 @@ async function logsCommand(options: Partial<CliOptions>) {
 
   if (isJsonMode(options)) {
     if (options.follow) {
-      throw new Error('`openchamber logs --json` requires `--no-follow` for deterministic JSON output.');
+      throw new Error('`reveal logs --json` requires `--no-follow` for deterministic JSON output.');
     }
     const entries = targets.map((target) => {
       const logPath = getLogFilePath(target.port);

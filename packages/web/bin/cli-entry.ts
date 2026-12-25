@@ -25,7 +25,7 @@ function isModuleCliExecution(
   entryPath: string | undefined = process.argv[1],
   moduleUrl?: string,
   realpath: Realpath = fs.realpathSync,
-  expectedBinName?: string,
+  ...expectedBinNames: string[]
 ) {
   if (!hasEntryPath(entryPath)) {
     return false;
@@ -44,12 +44,8 @@ function isModuleCliExecution(
       return true;
     }
 
-    if (hasEntryPath(expectedBinName)) {
-      const parsedEntryName = path.parse(normalizedEntryPath).name.toLowerCase();
-      return parsedEntryName === expectedBinName.trim().toLowerCase();
-    }
-
-    return false;
+    const entryName = path.parse(normalizedEntryPath).name.toLowerCase();
+    return expectedBinNames.some((name) => hasEntryPath(name) && entryName === name.trim().toLowerCase());
   } catch {
     return false;
   }
