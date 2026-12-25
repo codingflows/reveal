@@ -2732,7 +2732,7 @@ diffs-container {
   background: transparent;
 }
 
-[data-streamdown="mermaid-block"] [data-streamdown="mermaid"] svg {
+[data-streamdown="mermaid-block"] [data-streamdown="mermaid"] > svg {
   width: 100% !important;
   height: 100% !important;
   min-width: 0;
@@ -2805,7 +2805,7 @@ diffs-container {
   min-height: 100%;
 }
 
-.markdown-mermaid-fullscreen [data-streamdown="mermaid-block"] [data-streamdown="mermaid"] svg {
+.markdown-mermaid-fullscreen [data-streamdown="mermaid-block"] [data-streamdown="mermaid"] > svg {
   max-height: none !important;
   min-width: 100%;
   background: transparent;

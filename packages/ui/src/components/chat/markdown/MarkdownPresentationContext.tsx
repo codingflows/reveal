@@ -3,6 +3,7 @@ import type { HighlightResult } from 'streamdown';
 import type { Theme } from '@/types/theme';
 import type { ToolPopupContent } from '../message/types';
 import type { MarkdownCodePlugin } from './streamdownCode';
+import type { MermaidMode, MermaidPalette, MermaidResult } from './mermaidRenderers';
 import type { GuestLinkRule } from '@/lib/guests/links';
 import type { GuestInlineWidgetRule } from '@/lib/guests/inline-widgets';
 
@@ -40,6 +41,11 @@ export interface MarkdownPresentation {
 }
 
 export const MarkdownSvgFailureContext = React.createContext<(() => void) | null>(null);
+
+export const MermaidExportContext = React.createContext<{
+  collect?: (source: string, mode: MermaidMode, palette: MermaidPalette) => void;
+  results?: ReadonlyMap<string, MermaidResult>;
+} | null>(null);
 
 export const MarkdownPresentationContext = React.createContext<MarkdownPresentation | null>(null);
 export function useMarkdownPresentation(): MarkdownPresentation {
