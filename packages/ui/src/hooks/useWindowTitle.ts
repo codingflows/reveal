@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React from 'react';
 import { useOpenProjectLabel } from '@/components/session/useOpenProjectLabel';
 import { isDesktopShell } from '@/lib/desktop';
@@ -9,10 +10,8 @@ import { useI18n } from '@/lib/i18n';
 import { isContextWindow } from '@/lib/contextWindow/role';
 import { isMiniChatWindow } from '@/lib/miniChatWindow';
 
-const APP_TITLE = 'OpenChamber';
-
 const buildWindowTitle = (projectLabel: string | null, windowLabel: string | null, instanceLabel: string | null): string => {
-  const parts = [projectLabel, windowLabel, instanceLabel, APP_TITLE].filter((part): part is string => typeof part === 'string' && part.trim().length > 0);
+  const parts = [projectLabel, windowLabel, instanceLabel, PRODUCT_NAME].filter((part): part is string => typeof part === 'string' && part.trim().length > 0);
   return parts.join(' | ');
 };
 

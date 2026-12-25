@@ -45,7 +45,7 @@ const hasSessionData = (value: JsonValue | undefined): value is { data?: JsonVal
 const isFiniteNumber = (value: JsonValue | undefined): value is number =>
   typeof value === 'number' && Number.isFinite(value);
 
-const DEFAULT_PWA_APP_NAME = 'OpenChamber';
+const DEFAULT_PWA_APP_NAME = 'Reveal';
 const mapPwaOrientationToManifest = (value: string) => {
   if (value === 'portrait') {
     return 'portrait-primary';

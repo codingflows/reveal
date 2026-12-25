@@ -41,7 +41,7 @@ const buildMacNotifier = () => {
   const plist = {
     CFBundleIdentifier: `${packageJson.build.appId}.notifications`,
     CFBundleName: 'OpenChamber Notifications',
-    CFBundleDisplayName: 'OpenChamber',
+    CFBundleDisplayName: 'Reveal',
     CFBundleExecutable: 'OpenChamber Notifications',
     CFBundleIconFile: 'icon.icns',
     CFBundlePackageType: 'APPL',

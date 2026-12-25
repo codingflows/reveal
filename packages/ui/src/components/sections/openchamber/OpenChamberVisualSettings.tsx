@@ -1,3 +1,4 @@
+import { DEFAULT_PWA_INSTALL_NAME } from '@/lib/brand';
 import React from 'react';
 import { ThemeAppearancePicker } from './ThemeAppearancePicker';
 import { WindowAppearanceSettings, WindowControls } from './WindowAppearanceSettings';
@@ -55,7 +56,6 @@ interface Option<T extends string> {
     labelKey: I18nKey;
 }
 
-const DEFAULT_PWA_INSTALL_NAME = 'OpenChamber - AI Coding Assistant';
 const PWA_ORIENTATION_OPTIONS: Option<'system' | 'portrait' | 'landscape'>[] = [
     {
         id: 'system',

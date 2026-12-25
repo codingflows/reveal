@@ -263,7 +263,7 @@ export async function createWorktreeSessionForNewBranch(
       ? { id: createProjectIdFromPath(projectDirectory), path: projectDirectory }
       : resolveProjectRef(projectDirectory);
     if (!projectRef) {
-      throw new Error('Project is not registered in OpenChamber');
+      throw new Error('Project is not registered in Reveal');
     }
 
     if (!await isGitRepository(projectRef.path)) return null;

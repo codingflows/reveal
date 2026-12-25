@@ -85,10 +85,10 @@ export const createIdleUpdateQueue = ({
 
   const beginInstall = () => {
     if (installPromise) return installPromise;
-    if (stopped) return Promise.reject(new Error('OpenChamber is quitting'));
+    if (stopped) return Promise.reject(new Error('Reveal is quitting'));
     transition('installing');
     installPromise = Promise.resolve().then(() => {
-      if (stopped) throw new Error('OpenChamber is quitting');
+      if (stopped) throw new Error('Reveal is quitting');
       return install();
     }).catch((error) => {
       reason = 'install-failed';

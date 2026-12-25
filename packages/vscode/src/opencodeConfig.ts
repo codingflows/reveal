@@ -1382,7 +1382,7 @@ export const deletePluginEntry = (id: string, workingDirectory?: string): void =
 
 const recordPluginSwitch = (resource: string, enabled: boolean, workingDirectory: string | undefined, switchDirectory: string) => {
   if (!enabled && isPluginDenialOverridden(resource, configsAheadOfManagedLayer(workingDirectory))) {
-    throw codedError('A rule in the OpenCode config allows this plugin, so OpenChamber cannot switch it off', 'SWITCH_OVERRIDDEN');
+    throw codedError('A rule in the OpenCode config allows this plugin, so Reveal cannot switch it off', 'SWITCH_OVERRIDDEN');
   }
   return { enabled, resource, ...setPluginSwitch(switchDirectory, resource, enabled) };
 };
@@ -1394,7 +1394,7 @@ export const setPluginEntryEnabled = (
   switchDirectory?: string,
 ) => {
   if (!switchDirectory) {
-    throw codedError('Plugin switches apply only to the OpenCode OpenChamber starts', 'SWITCH_UNAVAILABLE');
+    throw codedError('Plugin switches apply only to the OpenCode Reveal starts', 'SWITCH_UNAVAILABLE');
   }
   const target = getPluginTarget(id, workingDirectory);
   if (!target) throw codedError('Plugin entry not found', 'NOT_FOUND');
@@ -1411,7 +1411,7 @@ export const setPluginFileEnabled = (
   switchDirectory?: string,
 ) => {
   if (!switchDirectory) {
-    throw codedError('Plugin switches apply only to the OpenCode OpenChamber starts', 'SWITCH_UNAVAILABLE');
+    throw codedError('Plugin switches apply only to the OpenCode Reveal starts', 'SWITCH_UNAVAILABLE');
   }
   const target = getPluginFileTarget(id, workingDirectory);
   return recordPluginSwitch(`plugin:${target.filePath}`, enabled, workingDirectory, switchDirectory);

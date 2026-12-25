@@ -86,7 +86,7 @@ async function startupCommand(options: Partial<CliOptions>, action: string | nul
     return;
   }
 
-  clackIntro('OpenChamber Startup');
+  clackIntro('Reveal Startup');
   logStatus(result.enabled ? 'success' : 'info', `startup ${result.enabled ? 'enabled' : 'disabled'}`, result.servicePath || undefined);
   if (result.activeState !== undefined) {
     logStatus(result.active ? 'success' : result.activeState === 'failed' ? 'error' : 'warning', `service ${result.activeState}`);

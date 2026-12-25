@@ -121,7 +121,7 @@ test('adds a secret by name and a masked value', async () => {
 
 test('over a connection that isn\'t secure, shows the note in place of every value field and still removes', async () => {
   const calls = await render(['API_TOKEN'], false);
-  expect(host.textContent).toContain('This window reaches OpenChamber over plain HTTP');
+  expect(host.textContent).toContain('This window reaches Reveal over plain HTTP');
   expect(host.querySelectorAll('input')).toHaveLength(0);
   expect(byLabel('Replace the value of API_TOKEN')).toBeNull();
 

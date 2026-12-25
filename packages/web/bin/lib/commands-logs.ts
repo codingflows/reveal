@@ -20,18 +20,18 @@ async function logsCommand(options: Partial<CliOptions>) {
   if (options.all) {
     targets = running;
     if (targets.length === 0) {
-      throw new Error('No running OpenChamber instance found.');
+      throw new Error('No running Reveal instance found.');
     }
   } else if (options.explicitPort) {
     const found = running.find((entry) => entry.port === options.port);
     if (!found) {
-      throw new Error(`No running OpenChamber instance found on port ${options.port}.`);
+      throw new Error(`No running Reveal instance found on port ${options.port}.`);
     }
     targets = [found];
   } else {
     const latest = getLatestInstance(running);
     if (!latest) {
-      throw new Error('No running OpenChamber instance found.');
+      throw new Error('No running Reveal instance found.');
     }
     targets = [latest];
     if (shouldRenderHumanOutput(options)) {
@@ -56,7 +56,7 @@ async function logsCommand(options: Partial<CliOptions>) {
   }
 
   if (showFrames) {
-    clackIntro('OpenChamber Logs');
+    clackIntro('Reveal Logs');
   }
 
   for (const target of targets) {

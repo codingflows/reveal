@@ -113,7 +113,7 @@ async function detectLanIPv4Address() {
 
 
 function formatUnsafePortWarning(port: number | undefined) {
-  return `Port ${port} is browser-unsafe (ERR_UNSAFE_PORT) and is not supported for OpenChamber UI at ${buildLocalUrl(port, '/')}.`;
+  return `Port ${port} is browser-unsafe (ERR_UNSAFE_PORT) and is not supported for Reveal UI at ${buildLocalUrl(port, '/')}.`;
 }
 
 function assertSafeBrowserPort(port: number | undefined, { context = 'This action' } = {}) {

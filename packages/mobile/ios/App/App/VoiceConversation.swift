@@ -219,7 +219,7 @@ public final class VoiceConversationPlugin: CAPPlugin, CAPBridgedPlugin, AVAudio
             commands.append((command, token, enabled))
         }
         MPNowPlayingInfoCenter.default().nowPlayingInfo = [
-            MPMediaItemPropertyTitle: "OpenChamber",
+            MPMediaItemPropertyTitle: "Reveal",
             MPNowPlayingInfoPropertyIsLiveStream: true,
             MPNowPlayingInfoPropertyPlaybackRate: 1.0
         ]

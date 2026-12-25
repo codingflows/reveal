@@ -64,6 +64,8 @@ describe('PWA manifest route', () => {
       await handler({ query: {} }, res);
 
       const manifest = JSON.parse(res.body);
+      expect(manifest.name).toBe('Reveal');
+      expect(manifest.short_name).toBe('Reveal');
       expect(fetchCalls).toHaveLength(2);
       expect(manifest.shortcuts).toEqual([
         {
@@ -163,9 +165,10 @@ describe('PWA manifest route', () => {
 
       const handler = routes.get('/manifest.webmanifest');
       const res = createResponse();
-      await handler({ query: { directory: '/etc' } }, res);
+      await handler({ query: { directory: '/etc', appName: 'OpenChamber project' } }, res);
 
       const manifest = JSON.parse(res.body);
+      expect(manifest.name).toBe('OpenChamber project');
       expect(fetchCalls).toEqual([]);
       expect(resolvedFrom).toEqual([]);
       expect(manifest.shortcuts.map((shortcut) => shortcut.url)).toEqual(['/?settings=appearance']);

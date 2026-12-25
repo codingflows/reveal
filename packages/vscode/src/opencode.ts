@@ -201,7 +201,7 @@ function spawnManagedOpenCodeServer(
     port, timeoutMs, signal, sourceBinary: binary,
     stdinLeaseGraceMs: stdinLease ? WINDOWS_OPENCODE_STDIN_SHUTDOWN_GRACE_MS : undefined,
     appBundleHint: isMacOpenCodeAppBundlePath(binary)
-      ? ' The configured binary points at the macOS desktop app bundle; OpenChamber needs the standalone opencode CLI.'
+      ? ' The configured binary points at the macOS desktop app bundle; Reveal needs the standalone opencode CLI.'
       : '',
   });
 }
@@ -323,7 +323,7 @@ export function createOpenCodeManager(
         sharedConnection = null;
         detectedPort = null;
         version = null;
-        setStatus('error', lastError ?? t('OpenChamber: OpenCode is not ready'));
+        setStatus('error', lastError ?? t('Reveal: OpenCode is not ready'));
         return false;
       }
       version = next.version;
@@ -371,7 +371,7 @@ export function createOpenCodeManager(
         if (controller.signal.aborted || server !== running || running?.exited) return false;
         version = detectedVersion;
         if (detectedVersion && isSupportedOpenCodeVersion(detectedVersion)) setStatus('connected');
-        else setStatus('error', detectedVersion ? t('OpenChamber: OpenCode is not ready') : undefined);
+        else setStatus('error', detectedVersion ? t('Reveal: OpenCode is not ready') : undefined);
         return detectedVersion !== null;
       });
     const result = probe.finally(() => {
@@ -665,7 +665,7 @@ export function createOpenCodeManager(
     },
     upgradeCli: () => enqueueOperation(async () => {
       if (mode !== 'managed') {
-        throw new Error('This OpenCode runtime cannot be upgraded by OpenChamber.');
+        throw new Error('This OpenCode runtime cannot be upgraded by Reveal.');
       }
       const binary = cliPath || resolveOpencodeCliPath();
       if (!binary) throw new Error('OpenCode CLI could not be found.');

@@ -28,11 +28,11 @@ export const registerAddLineCommentCommand = (threads: InlineCommentThreads): vs
     vscode.commands.registerCommand('openchamber.addLineComment', async (argument?: LineCommentArgument) => {
         const target = await commentTargetOf(argument);
         if (!target) {
-            vscode.window.showWarningMessage(t('OpenChamber [Add Comment]: No active editor'));
+            vscode.window.showWarningMessage(t('Reveal [Add Comment]: No active editor'));
             return;
         }
         if (!threads.canCommentOn(target.uri)) {
-            vscode.window.showWarningMessage(t('OpenChamber [Add Comment]: File is outside the workspace'));
+            vscode.window.showWarningMessage(t('Reveal [Add Comment]: File is outside the workspace'));
             return;
         }
         if (writesInChatComposer()) await threads.composeInChat(target.uri, target.range);

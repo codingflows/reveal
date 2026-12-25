@@ -297,18 +297,18 @@ fi
 
 if has_graphical_session && command -v zenity >/dev/null 2>&1; then
   if [[ "$HIDDEN_INPUT" == "true" ]]; then
-    zenity --entry --title="OpenChamber SSH" --text="$PROMPT" --hide-text
+    zenity --entry --title="Reveal SSH" --text="$PROMPT" --hide-text
   else
-    zenity --entry --title="OpenChamber SSH" --text="$PROMPT" --entry-text="$DEFAULT_ANSWER"
+    zenity --entry --title="Reveal SSH" --text="$PROMPT" --entry-text="$DEFAULT_ANSWER"
   fi
   exit $?
 fi
 
 if has_graphical_session && command -v kdialog >/dev/null 2>&1; then
   if [[ "$HIDDEN_INPUT" == "true" ]]; then
-    kdialog --title "OpenChamber SSH" --password "$PROMPT"
+    kdialog --title "Reveal SSH" --password "$PROMPT"
   else
-    kdialog --title "OpenChamber SSH" --inputbox "$PROMPT" "$DEFAULT_ANSWER"
+    kdialog --title "Reveal SSH" --inputbox "$PROMPT" "$DEFAULT_ANSWER"
   fi
   exit $?
 fi
@@ -851,11 +851,11 @@ export class ElectronSshManager {
         password,
         trustDevice: true,
         issueClientToken: true,
-        clientLabel: 'OpenChamber Desktop SSH',
+        clientLabel: 'Reveal Desktop SSH',
       }),
     });
     if (!loginResponse.ok) {
-      throw new Error(`Configured OpenChamber UI password was rejected by forwarded server (status ${loginResponse.status})`);
+      throw new Error(`Configured Reveal UI password was rejected by forwarded server (status ${loginResponse.status})`);
     }
 
     const payload = await loginResponse.json().catch(() => null);
@@ -873,7 +873,7 @@ export class ElectronSshManager {
         'Content-Type': 'application/json',
         Cookie: cookie,
       },
-      body: JSON.stringify({ label: 'OpenChamber Desktop SSH' }),
+      body: JSON.stringify({ label: 'Reveal Desktop SSH' }),
     });
     if (!tokenResponse.ok) return { token: '' };
     const tokenPayload = await tokenResponse.json().catch(() => null);
@@ -1006,15 +1006,15 @@ export class ElectronSshManager {
     if (isLivenessHttpStatus(infoStatus)) {
       if (isAuthHttpStatus(infoStatus)) {
         if (openchamberPassword && authStatus !== 200) {
-          throw new Error(`Remote OpenChamber requires UI authentication and configured password was rejected (auth status ${authStatus})`);
+          throw new Error(`Remote Reveal requires UI authentication and configured password was rejected (auth status ${authStatus})`);
         }
         if (isLivenessHttpStatus(healthStatus)) return { info: {}, passwordAccepted, authStatus };
-        throw new Error('Remote OpenChamber requires UI authentication on /api/system/info; configure OpenChamber UI password');
+        throw new Error('Remote Reveal requires UI authentication on /api/system/info; configure Reveal UI password');
       }
     } else if (isLivenessHttpStatus(healthStatus)) {
       return { info: {}, passwordAccepted, authStatus };
     } else {
-      throw new Error(`Remote OpenChamber probe failed (info status ${infoStatus}, health status ${healthStatus})`);
+      throw new Error(`Remote Reveal probe failed (info status ${infoStatus}, health status ${healthStatus})`);
     }
 
     try {
@@ -1174,15 +1174,15 @@ export class ElectronSshManager {
   async ensureRemoteServer(instance, parsed, controlPath, signal) {
     if (instance.remoteOpenchamber.mode === 'external') {
       if (!instance.remoteOpenchamber.preferredPort) {
-        throw new Error('External mode requires a preferred remote OpenChamber port');
+        throw new Error('External mode requires a preferred remote Reveal port');
       }
       const port = instance.remoteOpenchamber.preferredPort;
-      this.setStatus(instance.id, 'server_detecting', 'Probing external OpenChamber server', null, null, port, false, 0, false);
+      this.setStatus(instance.id, 'server_detecting', 'Probing external Reveal server', null, null, port, false, 0, false);
       await this.probeRemoteSystemInfo(parsed, controlPath, port, this.configuredOpenChamberPassword(instance));
       return { remotePort: port, startedByUs: false, ownsRemoteServer: false, remoteBinPath: null };
     }
 
-    this.setStatus(instance.id, 'remote_probe', 'Checking remote OpenChamber installation');
+    this.setStatus(instance.id, 'remote_probe', 'Checking remote Reveal installation');
     const installed = await this.remoteOpenChamberCandidates(parsed, controlPath, signal);
     let binary = installed.find((candidate) => candidate.version === this.appVersion) || null;
     signal?.throwIfAborted();
@@ -1190,9 +1190,9 @@ export class ElectronSshManager {
     if (!binary) {
       const existing = installed[0] || null;
       if (existing) {
-        this.setStatus(instance.id, 'updating', `Updating remote OpenChamber from ${existing.version || 'unknown'} to ${this.appVersion}`);
+        this.setStatus(instance.id, 'updating', `Updating remote Reveal from ${existing.version || 'unknown'} to ${this.appVersion}`);
       } else {
-        this.setStatus(instance.id, 'installing', 'Installing OpenChamber on remote host');
+        this.setStatus(instance.id, 'installing', 'Installing Reveal on remote host');
       }
       await this.installOpenChamberManaged(parsed, controlPath, this.appVersion, instance.remoteOpenchamber.installMethod, signal);
 
@@ -1200,24 +1200,24 @@ export class ElectronSshManager {
       signal?.throwIfAborted();
       binary = afterInstall.find((candidate) => candidate.version === this.appVersion) || afterInstall[0] || existing;
       if (!binary) {
-        throw new Error('OpenChamber was installed on the remote host but no openchamber binary could be found');
+        throw new Error('Reveal was installed on the remote host but no openchamber binary could be found');
       }
     }
 
-    this.setStatus(instance.id, 'server_detecting', 'Detecting managed OpenChamber server');
+    this.setStatus(instance.id, 'server_detecting', 'Detecting managed Reveal server');
     const adopted = await this.adoptRunningRemoteServer(instance, parsed, controlPath, binary.binPath, signal);
     signal?.throwIfAborted();
     let remotePort = adopted?.port || null;
     let startedByUs = false;
     if (!remotePort) {
-      this.setStatus(instance.id, 'server_starting', 'Starting managed OpenChamber server');
+      this.setStatus(instance.id, 'server_starting', 'Starting managed Reveal server');
       const desiredPort = instance.remoteOpenchamber.preferredPort || randomPortCandidate(instance.id);
       remotePort = await this.startRemoteServerManaged(parsed, controlPath, instance, desiredPort, binary.binPath, signal);
       signal?.throwIfAborted();
       startedByUs = true;
     }
     if (!(await this.remoteServerRunning(parsed, controlPath, remotePort, this.configuredOpenChamberPassword(instance), signal))) {
-      throw new Error('Managed OpenChamber server failed to become reachable');
+      throw new Error('Managed Reveal server failed to become reachable');
     }
     return { remotePort, startedByUs, ownsRemoteServer: startedByUs || adopted?.daemon === true, remoteBinPath: binary.binPath };
   }
@@ -1430,7 +1430,7 @@ export class ElectronSshManager {
       }
 
       if (!droppedReason && await serverStopped(session)) {
-        droppedReason = 'Remote OpenChamber server stopped';
+        droppedReason = 'Remote Reveal server stopped';
       }
 
       if (this.sessions.get(id) !== session) return;

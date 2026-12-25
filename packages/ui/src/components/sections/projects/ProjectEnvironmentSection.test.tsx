@@ -234,7 +234,7 @@ test('after the window reconnects to the same server over plain HTTP, an open Re
   holdReads = false;
   for (const { request, release } of held.splice(0)) if (request.method === 'GET') release(Response.json(environmentOf('path_a')));
   await settle();
-  expect(host.textContent).toContain('This window reaches OpenChamber over plain HTTP');
+  expect(host.textContent).toContain('This window reaches Reveal over plain HTTP');
   expect(byLabel('Replace the value of A_TOKEN')).toBeNull();
   expect(sent.some((request) => request.body.includes(FAKE_VALUE))).toBe(false);
 });
@@ -250,7 +250,7 @@ test('shows neither value fields nor the plain-HTTP note until the server has an
   for (const { release } of held.splice(0)) release(Response.json(environmentOf('path_a')));
   await settle();
   expect(byLabel('Secret value')).toBeNull();
-  expect(host.textContent).toContain('This window reaches OpenChamber over plain HTTP');
+  expect(host.textContent).toContain('This window reaches Reveal over plain HTTP');
 });
 
 const reconnect = async (apiBaseUrl: string) => {
@@ -570,7 +570,7 @@ test('a server that does not say whether it can save secrets gets its own note, 
   oldServer = true;
   await show('path_a');
   await settle();
-  expect(host.textContent).toContain('older OpenChamber');
+  expect(host.textContent).toContain('older Reveal');
   expect(host.textContent).not.toContain('plain HTTP');
   expect(byLabel('Secret value')).toBeNull();
   expect(byLabel('Replace the value of A_TOKEN')).toBeNull();

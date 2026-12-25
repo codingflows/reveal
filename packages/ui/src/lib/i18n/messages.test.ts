@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 
+import { getBootstrapMessages } from './bootstrap';
+import { LOCALES } from './runtime';
+import { formatMessage } from './store';
 import { dict as enDict } from './messages/en';
 import { getCustomizableShortcutActions } from '@/lib/shortcuts';
 import { dict as esDict } from './messages/es';
@@ -40,6 +43,19 @@ const localeDictionaries = {
 } as const;
 
 describe('i18n dictionaries', () => {
+  test('uses the product name in every locale and during startup', () => {
+    for (const locale of LOCALES) {
+      expect(formatMessage(localeDictionaries[locale], 'openChamberLogo.aria.logo')).toContain('Reveal');
+      expect(getBootstrapMessages(locale).startupLoadFailed).toContain('Reveal');
+    }
+  });
+
+  test('keeps inserted text and the extension publisher intact', () => {
+    expect(formatMessage(enDict, 'aboutDialog.openChamberVersionLabel', { version: 'OpenChamber' })).toBe('Reveal version OpenChamber');
+    expect(formatMessage(enDict, 'onboarding.remoteConnection.description')).toContain('a Reveal server');
+    expect(formatMessage(enDict, 'settings.integrations.extensionCatalog.info')).toContain('OpenChamber team');
+  });
+
   test('composer agent status is translated and keeps its agent placeholder', () => {
     const keys = [
       'chat.chatInput.agentStatus.nextMessage',

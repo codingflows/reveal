@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import type { IconName } from '@/components/icon/icons';
 import { LEAD_BOT_ICONS, LEAD_BOT_KEYS } from '@/lib/leadAvatar';
 
@@ -9,7 +10,7 @@ export type LeadIconPack = { id: string; name: string; tint: boolean; icons: Rea
 
 export const builtInLeadIconPack: LeadIconPack = {
   id: 'openchamber',
-  name: 'OpenChamber',
+  name: PRODUCT_NAME,
   tint: true,
   icons: new Map(LEAD_BOT_KEYS.map((key) => [key, { kind: 'sprite', name: LEAD_BOT_ICONS[key] }])),
 };

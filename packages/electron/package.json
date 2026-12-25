@@ -2,7 +2,7 @@
   "name": "@openchamber/electron",
   "version": "2.12.1",
   "private": true,
-  "description": "Electron desktop runtime for OpenChamber",
+  "description": "Electron desktop runtime for Reveal",
   "author": "OpenChamber",
   "homepage": "https://openchamber.dev",
   "type": "module",
@@ -63,7 +63,7 @@
   },
   "build": {
     "appId": "dev.openchamber.desktop",
-    "productName": "OpenChamber",
+    "productName": "Reveal",
     "asarUnpack": [
       "node_modules/7zip-bin/win/**/*",
       "node_modules/@openchamber/web/build/server/lib/terminal/conpty/**/*.node",
@@ -161,14 +161,14 @@
       "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
       "extendInfo": {
         "CFBundleIconName": "AppIcon",
-        "NSLocalNetworkUsageDescription": "OpenChamber needs access to devices and services on your local network.",
-        "NSAppleEventsUsageDescription": "Lets commands that you or an agent run in OpenChamber control other apps.",
-        "NSCalendarsUsageDescription": "Lets commands that you or an agent run in OpenChamber use your calendars.",
-        "NSCalendarsFullAccessUsageDescription": "Lets commands that you or an agent run in OpenChamber use your calendars.",
-        "NSCalendarsWriteOnlyAccessUsageDescription": "Lets commands that you or an agent run in OpenChamber add events to your calendars.",
-        "NSRemindersUsageDescription": "Lets commands that you or an agent run in OpenChamber use your reminders.",
-        "NSRemindersFullAccessUsageDescription": "Lets commands that you or an agent run in OpenChamber use your reminders.",
-        "NSCameraUsageDescription": "Lets commands that you or an agent run in OpenChamber use your camera."
+        "NSLocalNetworkUsageDescription": "Reveal needs access to devices and services on your local network.",
+        "NSAppleEventsUsageDescription": "Lets commands that you or an agent run in Reveal control other apps.",
+        "NSCalendarsUsageDescription": "Lets commands that you or an agent run in Reveal use your calendars.",
+        "NSCalendarsFullAccessUsageDescription": "Lets commands that you or an agent run in Reveal use your calendars.",
+        "NSCalendarsWriteOnlyAccessUsageDescription": "Lets commands that you or an agent run in Reveal add events to your calendars.",
+        "NSRemindersUsageDescription": "Lets commands that you or an agent run in Reveal use your reminders.",
+        "NSRemindersFullAccessUsageDescription": "Lets commands that you or an agent run in Reveal use your reminders.",
+        "NSCameraUsageDescription": "Lets commands that you or an agent run in Reveal use your camera."
       },
       "hardenedRuntime": true,
       "gatekeeperAssess": false,
@@ -203,14 +203,14 @@
       "category": "Development",
       "maintainer": "OpenChamber <security@openchamber.dev>",
       "vendor": "OpenChamber",
-      "synopsis": "Desktop runtime for OpenChamber",
+      "synopsis": "Desktop runtime for Reveal",
       "icon": "resources/icons/app-icon.png",
       "executableName": "openchamber",
       "artifactName": "${productName}-${version}-linux-${arch}.${ext}",
       "desktop": {
         "entry": {
-          "Name": "OpenChamber",
-          "Comment": "Desktop runtime for OpenChamber",
+          "Name": "Reveal",
+          "Comment": "Desktop runtime for Reveal",
           "Icon": "openchamber",
           "StartupWMClass": "openchamber"
         }

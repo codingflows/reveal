@@ -32,7 +32,7 @@ export class SessionEditorTabs {
     const provider: vscode.CustomReadonlyEditorProvider<TabDocument> = {
       openCustomDocument: (uri) => {
         const state = this.read(uri);
-        if (!state) throw new Error('Missing OpenChamber session tab state');
+        if (!state) throw new Error('Missing Reveal session tab state');
         return { uri, state, dispose() {} };
       },
       resolveCustomEditor: (document, panel) => resolve(document.uri, document.state, panel),

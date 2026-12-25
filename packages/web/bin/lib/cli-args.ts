@@ -598,7 +598,7 @@ function parseArgs(argv: string[] = process.argv.slice(2)) {
         const { value, nextIndex } = consumeValue(i, inlineValue);
         i = nextIndex;
         if (value !== 'hub') {
-          throw new TunnelCliError('Invalid kind. The one kind is hub: a link for another OpenChamber.', EXIT_CODE.USAGE_ERROR);
+          throw new TunnelCliError('Invalid kind. The one kind is hub: a link for another Reveal.', EXIT_CODE.USAGE_ERROR);
         }
         options.kind = value;
         break;
@@ -712,7 +712,7 @@ function parseArgs(argv: string[] = process.argv.slice(2)) {
 
 function showHelp() {
   console.log(`
- OpenChamber - Run coding agents on your own machine
+ Reveal - Run coding agents on your own machine
 
 USAGE:
   openchamber [COMMAND] [OPTIONS]
@@ -723,13 +723,13 @@ COMMANDS:
   restart        Stop and start the server
   status         Show server status
   schedule       Manage scheduled tasks
-  session        Create, inspect, and read OpenChamber sessions
+  session        Create, inspect, and read Reveal sessions
   models         Show default and favorite models
   projects       Show configured projects and IDs
-  control        Show OpenChamber control-plane commands
+  control        Show Reveal control-plane commands
   tunnel         Tunnel lifecycle commands
   startup        Manage launch at system startup
-  logs           Tail OpenChamber logs
+  logs           Tail Reveal logs
   connect-url    Generate URL/QR for connecting another client
 ${hostHelpLine()}  update         Check for and install updates
 
@@ -754,7 +754,7 @@ ENVIRONMENT:
   OPENCHAMBER_UI_SESSION_TTL_HOURS        Browser sign-in lifetime in hours (default: 12)
   OPENCHAMBER_UI_TRUSTED_SESSION_TTL_DAYS Sign-in lifetime on a trusted device in days (default: 7)
   OPENCHAMBER_API_ONLY         Set to true/1 to start API routes only
-  OPENCHAMBER_DATA_DIR         Override OpenChamber data directory
+  OPENCHAMBER_DATA_DIR         Override Reveal data directory
   OPENCODE_HOST               External OpenCode server base URL, e.g. http://hostname:4096
   OPENCODE_PORT               Port of external OpenCode server to connect to
   OPENCODE_SKIP_START          Skip starting OpenCode, use external server
@@ -768,7 +768,7 @@ EXAMPLES:
   openchamber connect-url --port 3000 --qr
   openchamber connect-url --server https://openchamber.example.com
   openchamber control           # Show control-plane commands for agents/scripts
-  openchamber startup enable     # Start OpenChamber at user login
+  openchamber startup enable     # Start Reveal at user login
   openchamber tunnel help        # Show tunnel lifecycle help
   openchamber logs               # Follow logs for latest running instance
 `);
@@ -776,13 +776,13 @@ EXAMPLES:
 
 function showControlHelp() {
   console.log(`
- OpenChamber Control Commands
+ Reveal Control Commands
 
 USAGE:
   openchamber <COMMAND> [OPTIONS]
 
 COMMANDS:
-  status                         Show running OpenChamber runtimes
+  status                         Show running Reveal runtimes
   session                        Create, inspect, and read sessions
   models                         Show default and favorite models
   projects                       Show configured projects and IDs
@@ -801,7 +801,7 @@ DETAILED HELP:
 COMMON OPTIONS:
   --json                         Output machine-readable JSON
   -q, --quiet                    Print minimal output
-  -p, --port <port>              Target a specific OpenChamber runtime
+  -p, --port <port>              Target a specific Reveal runtime
   --ui-password <password>       Authenticate to a password-protected runtime
 
 EXAMPLES:
@@ -831,7 +831,7 @@ SUBCOMMANDS:
   profile     Manage saved managed-remote profiles
 
 COMMON OPTIONS:
-  -p, --port              Target OpenChamber instance port
+  -p, --port              Target Reveal instance port
   --host                  Bind address when auto-starting an instance
   --lan                   Bind to 0.0.0.0 when auto-starting an instance
   --ui-password [password] Protect browser UI when auto-starting an instance (generates one when omitted)
@@ -862,7 +862,7 @@ OUTPUT OPTIONS:
   --json                  Output machine-readable JSON
 
 BEHAVIOR NOTES:
-  - One active tunnel per OpenChamber instance.
+  - One active tunnel per Reveal instance.
   - Starting a different mode/provider replaces the current tunnel and revokes old connect links/sessions.
   - Connect links are one-time; generating a new link revokes the previous unused link.
 
@@ -964,7 +964,7 @@ _openchamber() {
     'models:Show default and favorite models'
     'projects:Show configured projects and IDs'
     'tunnel:Tunnel lifecycle commands'
-    'logs:Tail OpenChamber logs'
+    'logs:Tail Reveal logs'
     'update:Check for and install updates'
   )
 

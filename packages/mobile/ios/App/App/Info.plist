@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>OpenChamber</string>
+	<string>Reveal</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -49,15 +49,15 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>OpenChamber uses the camera to scan pairing QR codes and take photos to attach to chats.</string>
+	<string>Reveal uses the camera to scan pairing QR codes and take photos to attach to chats.</string>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>OpenChamber connects to OpenChamber servers on your local network.</string>
+	<string>Reveal connects to Reveal servers on your local network.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>OpenChamber uses the microphone for dictation and voice conversations. Conversations continue when you lock the screen.</string>
+	<string>Reveal uses the microphone for dictation and voice conversations. Conversations continue when you lock the screen.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>OpenChamber saves images you choose to keep to your photo library.</string>
+	<string>Reveal saves images you choose to keep to your photo library.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

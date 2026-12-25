@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React from 'react';
 import { useMobileAppActions } from '@/apps/mobileAppContext';
 import { isVSCodeRuntime } from '@/lib/desktop';
@@ -32,7 +33,7 @@ export function AboutHeader({ native }: { native: boolean }) {
     <div className="flex items-center gap-4">
       <AboutLogo size={48} />
       <div className="min-w-0 space-y-1">
-        <h2 className={SETTINGS_BRAND_TITLE_CLASS}>OpenChamber</h2>
+        <h2 className={SETTINGS_BRAND_TITLE_CLASS}>{PRODUCT_NAME}</h2>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {links.map((link) => (
             <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"

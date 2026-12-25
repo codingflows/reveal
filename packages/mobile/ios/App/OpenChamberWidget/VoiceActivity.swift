@@ -33,7 +33,7 @@ struct EndVoiceConversation: LiveActivityIntent {
 struct VoiceActivityWidget: Widget {
     private func controls(_ token: String) -> some View {
         HStack {
-            Label("OpenChamber", systemImage: "mic.fill").font(.headline)
+            Label("Reveal", systemImage: "mic.fill").font(.headline)
             Spacer()
             Button(role: .destructive, intent: EndVoiceConversation(token)) {
                 Image(systemName: "phone.down.fill").frame(minWidth: 44, minHeight: 36)

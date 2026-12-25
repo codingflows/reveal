@@ -14,7 +14,7 @@ export const accountDeviceInfo = ({ appVersion, env = process.env, hostname = os
   hostname?: string;
   platform?: NodeJS.Platform;
 }): Omit<DeviceInfo, 'installId'> => ({
-  deviceName: hostname.replace(/\.local$/i, '').slice(0, 80) || 'OpenChamber',
+  deviceName: hostname.replace(/\.local$/i, '').slice(0, 80) || 'Reveal',
   kind: env.OPENCHAMBER_RUNTIME === 'desktop' ? 'desktop' : 'server',
   platform: platformName(platform),
   appVersion: appVersion.slice(0, 40),

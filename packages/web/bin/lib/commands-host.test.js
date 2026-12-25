@@ -18,7 +18,7 @@ describe('host command', () => {
     const host = createHostCommand({ serveCommand, startupStatus });
 
     await expect(host({ json: true })).rejects.toMatchObject({
-      message: expect.stringContaining("organization's policy turns off OpenChamber accounts"),
+      message: expect.stringContaining("organization's policy turns off Reveal accounts"),
       exitCode: 2,
     });
     expect(serveCommand).not.toHaveBeenCalled();

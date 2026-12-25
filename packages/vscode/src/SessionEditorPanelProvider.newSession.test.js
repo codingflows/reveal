@@ -340,7 +340,7 @@ describe('VS Code session tabs', () => {
 
     const open = editorGroups[0].tabs[0];
     expect((await nativeEditor.openCustomDocument(open.input.uri)).state.sessionId).toBe('session-open');
-    expect(() => nativeEditor.openCustomDocument(closedTabs[0].input.uri)).toThrow('Missing OpenChamber session tab state');
+    expect(() => nativeEditor.openCustomDocument(closedTabs[0].input.uri)).toThrow('Missing Reveal session tab state');
     for (const tab of closedTabs.slice(1)) expect((await nativeEditor.openCustomDocument(tab.input.uri)).state.kind).toBe('session');
   });
 

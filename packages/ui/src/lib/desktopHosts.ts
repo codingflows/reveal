@@ -207,14 +207,14 @@ const desktopRedeemDevice = async (clientLabel: string): Promise<DesktopRedeemBo
   return {
     clientLabel,
     clientKind: 'desktop',
-    deviceName: 'OpenChamber Desktop',
+    deviceName: 'Reveal Desktop',
     devicePlatform: desktopPlatformName(),
     dedupeKey: installId ? `desktop:${installId}` : undefined,
   };
 };
 
 export const desktopPairingRedeemRequest = async (payload: PairingConnectionPayload): Promise<RequestInit> => redeemRequest(
-  { ...await desktopRedeemDevice(payload.label || 'OpenChamber Desktop'), pairingId: payload.pairingId, secret: payload.secret },
+  { ...await desktopRedeemDevice(payload.label || 'Reveal Desktop'), pairingId: payload.pairingId, secret: payload.secret },
   payload.headers,
 );
 
@@ -287,7 +287,7 @@ export const importDesktopHostPairing = async (
     .map((candidate): DesktopRedeemCandidate => (candidate.type === 'relay'
       ? { kind: 'relay', relay: { relayUrl: candidate.relayUrl, serverId: candidate.serverId, hostEncPubJwk: candidate.hostEncPubJwk }, grant: candidate.grant }
       : { kind: 'direct', url: candidate.url, requestHeaders: payload.headers, serverId: linkedServerId(payload) }));
-  const body = { ...await desktopRedeemDevice(payload.label || 'OpenChamber Desktop'), pairingId: payload.pairingId, secret: payload.secret };
+  const body = { ...await desktopRedeemDevice(payload.label || 'Reveal Desktop'), pairingId: payload.pairingId, secret: payload.secret };
   const redeemed = await redeemDesktopHostToken(candidates, '/api/client-auth/pairing/redeem', body, expectedServerId, current);
   if (redeemed.status !== 'ok') {
     if (expectedServerId && !redeemed.answeredStatuses.length) throw new Error('connection-failed');
@@ -353,7 +353,7 @@ export const importDesktopHostFromAccount = async (
 ): Promise<DesktopHostImport> => {
   const candidates = accountMachineRedeemCandidates(machine);
   const usesRelay = candidates.some((candidate) => candidate.kind === 'relay');
-  const body = { ...await desktopRedeemDevice('OpenChamber Desktop'), grant, proof, usesRelay };
+  const body = { ...await desktopRedeemDevice('Reveal Desktop'), grant, proof, usesRelay };
   const redeemed = await redeemDesktopHostToken(candidates.filter((candidate) => candidate.kind === 'relay'), '/api/client-auth/account-grant/redeem', body, machine.serverId, current);
   if (redeemed.status !== 'ok') {
     if (redeemed.refusal) throw new Error(redeemed.refusal);

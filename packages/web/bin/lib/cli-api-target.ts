@@ -78,7 +78,7 @@ async function resolveTargetPort(options: TargetOptions = {}, deps: TargetDepend
       return DEFAULT_PORT;
     }
     throw new TunnelCliError(
-      `Multiple OpenChamber instances are running (ports: ${ports.join(', ')}). Choose one with --port <port>.`,
+      `Multiple Reveal instances are running (ports: ${ports.join(', ')}). Choose one with --port <port>.`,
       EXIT_CODE.USAGE_ERROR,
     );
   }
@@ -88,7 +88,7 @@ async function resolveTargetPort(options: TargetOptions = {}, deps: TargetDepend
   }
 
   throw new TunnelCliError(
-    'No running OpenChamber server found. Start one with `openchamber serve`, or pass --port <port>.',
+    'No running Reveal server found. Start one with `openchamber serve`, or pass --port <port>.',
     EXIT_CODE.GENERAL_ERROR,
   );
 }

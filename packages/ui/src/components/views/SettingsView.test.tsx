@@ -163,7 +163,7 @@ describe('SettingsView voice search availability', () => {
       expect(useMcpConfigStore.getState().mcpDraft).toBeNull();
       expect(useMcpConfigStore.getState().selectedMcpName).toBeNull();
       const row = host.querySelector('[data-settings-item="mcp.switchRuntimeOnly"]');
-      expect(row?.textContent).toContain('everywhere in this OpenChamber');
+      expect(row?.textContent).toContain('everywhere in this Reveal');
     } finally {
       useMcpConfigStore.setState(previous);
     }

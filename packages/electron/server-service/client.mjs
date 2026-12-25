@@ -140,7 +140,7 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
   });
 
   const request = (method, params, options) => {
-    if (!session) return Promise.reject(new Error('the OpenChamber server is not connected'));
+    if (!session) return Promise.reject(new Error('the Reveal server is not connected'));
     return session.request(method, params, options);
   };
 
@@ -154,7 +154,7 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
     if (isAlive(pid)) {
       log.warn(`[service] the server did not stop in time; killing pid ${pid}`);
       killServiceTree(pid);
-      throw new Error('the OpenChamber server did not stop in time');
+      throw new Error('the Reveal server did not stop in time');
     }
   };
 
@@ -188,8 +188,8 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
     await launch();
     for (;;) {
       if (await tryAttach()) return;
-      if (spawnError) throw new Error(`could not start the OpenChamber server: ${spawnError.message}`);
-      if (Date.now() > deadline) throw new Error('the OpenChamber server did not start in time');
+      if (spawnError) throw new Error(`could not start the Reveal server: ${spawnError.message}`);
+      if (Date.now() > deadline) throw new Error('the Reveal server did not start in time');
       if (exited) await launch();
       await delay(CONNECT_POLL_MS);
     }
@@ -204,12 +204,12 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
       const started = !(await tryAttach());
       if (started) await startAndAttach(deadline);
       if (info.state !== 'ready' && info.state !== 'starting' || isReplaceable()) {
-        if (Date.now() > deadline) throw new Error('the OpenChamber server did not start in time');
+        if (Date.now() > deadline) throw new Error('the Reveal server did not start in time');
       }
       if (info.state === 'stopping') {
         await waitUntilGone(deadline);
       } else if (isReplaceable()) {
-        if (++replacements > MAX_REPLACEMENTS) throw new Error(`the OpenChamber server keeps coming back as another build (${info.buildId})`);
+        if (++replacements > MAX_REPLACEMENTS) throw new Error(`the Reveal server keeps coming back as another build (${info.buildId})`);
         log.warn(`[service] the running server (${info.buildId}) is not this app's (${buildId}); replacing it`);
         await stop().catch((error) => log.warn('[service] could not stop the old server:', error?.message || error));
         await waitUntilGone(deadline);
@@ -220,7 +220,7 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
     }
     while (session && info.state === 'starting' && Date.now() < deadline) await waitForChange(deadline);
     if (!session || info.state !== 'ready' || !info.port) {
-      throw new Error(`the OpenChamber server did not start: ${info?.error || (session ? info?.state : 'it closed the control channel')}`);
+      throw new Error(`the Reveal server did not start: ${info?.error || (session ? info?.state : 'it closed the control channel')}`);
     }
     return info;
   };
@@ -248,7 +248,7 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
         attached = await tryAttach();
       }
       if (!attached) {
-        throw new Error('an OpenChamber server owns this profile but does not answer; quit it from Activity Monitor or Task Manager and open the app again');
+        throw new Error('a Reveal server owns this profile but does not answer; quit it from Activity Monitor or Task Manager and open the app again');
       }
       log.info(`[service] stopping the running server (pid ${info.pid}) before the app runs its own`);
       if (info.state !== 'stopping') await stop().catch((error) => log.warn('[service] could not stop the running server:', error?.message || error));
@@ -256,7 +256,7 @@ export const createServiceConnection = ({ userDataDir, buildId, launchKey, spawn
       if (session || await tryAttach()) {
         session?.socket.destroy();
         session = null;
-        throw new Error('the running OpenChamber server did not stop; it still owns this profile');
+        throw new Error('the running Reveal server did not stop; it still owns this profile');
       }
       return true;
     },

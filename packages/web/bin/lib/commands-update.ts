@@ -152,7 +152,7 @@ function createUpdateCommand({
     const currentVersion = getCurrentVersion();
 
     if (showOutput) {
-      clackIntro('OpenChamber Update');
+      clackIntro('Reveal Update');
     }
 
     if (showOutput && !updateSpin) {
@@ -213,7 +213,7 @@ function createUpdateCommand({
     try {
       serviceInstance = startupService.findInstance(runningInstances);
       if (!serviceInstance && startupService.isUnanswered?.()) {
-        throw new Error('The OpenChamber service is running from this installation, but its shell commands could not be checked. Retry the update in a moment. If the service uses another OPENCHAMBER_DATA_DIR, run the update with the same value.');
+        throw new Error('The Reveal service is running from this installation, but its shell commands could not be checked. Retry the update in a moment. If the service uses another OPENCHAMBER_DATA_DIR, run the update with the same value.');
       }
       for (const instance of runningInstances) {
         if (instance !== serviceInstance && instance.launchMode !== 'foreground') continue;
@@ -314,11 +314,11 @@ function createUpdateCommand({
       }
       const reason = result.error || `Update failed with exit code ${result.exitCode}`;
       if (notStarted.length > 0) {
-        throw new Error(`${reason}. OpenChamber ${currentVersion} is still installed, but did not start again on port ${notStarted.join(', ')}. Run openchamber serve to start it.`);
+        throw new Error(`${reason}. Reveal ${currentVersion} is still installed, but did not start again on port ${notStarted.join(', ')}. Run openchamber serve to start it.`);
       }
       throw new Error(runningInstances.length > 0
-        ? `${reason}. OpenChamber ${currentVersion} is still running.`
-        : `${reason}. OpenChamber ${currentVersion} is still installed.`);
+        ? `${reason}. Reveal ${currentVersion} is still running.`
+        : `${reason}. Reveal ${currentVersion} is still installed.`);
     }
 
     if (runningInstances.length > 0) {

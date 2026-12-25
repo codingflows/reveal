@@ -24,5 +24,5 @@ const findScopeArgs = async (env, timeoutMs) => {
 export const wrapInOwnScope = async ({ command, args, env }, platform = process.platform, probeTimeoutMs = PROBE_TIMEOUT_MS) => {
   const scopeArgs = platform === 'linux' ? await findScopeArgs(env, probeTimeoutMs) : null;
   if (!scopeArgs) return { command, args };
-  return { command: SYSTEMD_RUN, args: [...scopeArgs, '--description=OpenChamber server', '--', command, ...args] };
+  return { command: SYSTEMD_RUN, args: [...scopeArgs, '--description=Reveal server', '--', command, ...args] };
 };

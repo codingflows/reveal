@@ -811,7 +811,7 @@ describe('cli API target resolution', () => {
       discoverDesktopInstance: async () => null,
       discoverLifecycleInstances: async () => [{ port: 3001 }, { port: 3002 }],
       isServerHealthReady: async () => false,
-    })).rejects.toThrow('Multiple OpenChamber instances are running');
+    })).rejects.toThrow('Multiple Reveal instances are running');
   });
 });
 
@@ -1023,7 +1023,7 @@ describe('tunnel commands', () => {
   });
 
   it.each([
-    ['a port the desktop app uses', () => startMockOpenChamberServer({ runtime: 'desktop' }), (port) => `Port ${port} is used by OpenChamber Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`],
+    ['a port the desktop app uses', () => startMockOpenChamberServer({ runtime: 'desktop' }), (port) => `Port ${port} is used by Reveal Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`],
     ['a port another program holds', async () => {
       const listener = net.createServer((socket) => socket.destroy());
       await new Promise((resolve) => listener.listen(0, '127.0.0.1', resolve));
@@ -1059,9 +1059,9 @@ describe('tunnel dry runs and the data folder', () => {
     const portFlags = ['--port', String(port), '--json', '--dry-run'];
     const start = await runTunnelCommand(['start', ...portFlags]);
     await runTunnelCommand(['start', '--json', '--dry-run']).catch(() => undefined);
-    await expect(runTunnelCommand(['stop', ...portFlags])).rejects.toThrow(`No running OpenChamber instance found on port ${port}.`);
-    await expect(runTunnelCommand(['stop', '--all', '--json', '--dry-run'])).rejects.toThrow('No running OpenChamber instance found.');
-    await expect(runTunnelCommand(['status', ...portFlags])).rejects.toThrow('No running OpenChamber instance found');
+    await expect(runTunnelCommand(['stop', ...portFlags])).rejects.toThrow(`No running Reveal instance found on port ${port}.`);
+    await expect(runTunnelCommand(['stop', '--all', '--json', '--dry-run'])).rejects.toThrow('No running Reveal instance found.');
+    await expect(runTunnelCommand(['status', ...portFlags])).rejects.toThrow('No running Reveal instance found');
     await runTunnelCommand(['providers', ...portFlags]);
     await runTunnelCommand(['doctor', ...portFlags]);
     expect(JSON.parse(start)).toMatchObject({ status: 'ok', ok: true, dryRun: true });
@@ -2254,7 +2254,7 @@ describe('the CLI entrypoint', () => {
         ]);
 
         expect([stop, unmanagedStop].map((result) => JSON.parse(result.stdout))).toMatchObject([{ status: 'error', stoppedCount: 0 }, { status: 'error', stoppedCount: 0 }]);
-        expect(JSON.parse(restart.stdout)).toEqual({ status: 'error', error: { message: `Could not stop OpenChamber on port ${registered.port}.` } });
+        expect(JSON.parse(restart.stdout)).toEqual({ status: 'error', error: { message: `Could not stop Reveal on port ${registered.port}.` } });
         expect([stop.code, unmanagedStop.code, restart.code]).toEqual([EXIT_CODE.GENERAL_ERROR, EXIT_CODE.GENERAL_ERROR, EXIT_CODE.GENERAL_ERROR]);
       } finally {
         await registered.close();

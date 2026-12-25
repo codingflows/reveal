@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OpenChamber local development helper.
+ * Reveal local development helper.
  *
  * This script owns the interactive `bun run oc-dev` menu and the equivalent
  * non-interactive commands for common local workflows: web deploys, mobile
@@ -63,7 +63,7 @@ Actions:
   start-electron-app               Start Electron app in dev mode
   prepare-opencode-server          Bundle the OpenCode server for Electron
   build-electron-app               Build Electron app artifacts
-  install-electron-app             macOS: build the app and replace /Applications/OpenChamber.app
+  install-electron-app             macOS: build the app and replace /Applications/Reveal.app
                                    (asks first when the server restarts with sessions running;
                                    --now skips the question, without a terminal it waits for them)
   start-vscode-extension           Build + launch VS Code extension host
@@ -327,7 +327,7 @@ function stopInstalledInstance(directory, port) {
 
 function startInstalledInstance(directory, port) {
   const cliPath = installedWebCli(directory);
-  if (!cliPath) throw new Error(`OpenChamber CLI was not installed in ${directory}`);
+  if (!cliPath) throw new Error(`Reveal CLI was not installed in ${directory}`);
   run('node', [cliPath, '--port', port], {
     cwd: directory,
     env: {
@@ -437,7 +437,7 @@ async function deployWeb(options, config) {
   });
   step(`Starting global instance on ${GLOBAL_PORT}`, () => {
     const cliPath = installedGlobalWebCli();
-    if (!cliPath) throw new Error('Global OpenChamber CLI was not installed by bun add -g');
+    if (!cliPath) throw new Error('Global Reveal CLI was not installed by bun add -g');
     run('node', [cliPath, '--port', GLOBAL_PORT], { env: { OPENCHAMBER_UI_PASSWORD: process.env.OPENCHAMBER_PASSWORD || '', OPENCHAMBER_HOST: '0.0.0.0' } });
   });
 }
@@ -515,7 +515,7 @@ async function mobileTools(options, config) {
 
 /**
  * Environment for a started dev app. `OPENCODE_CONFIG_DIR` reaches the
- * OpenChamber server and the managed OpenCode it spawns, so one machine can
+ * Reveal server and the managed OpenCode it spawns, so one machine can
  * run a v2 checkout and a v1 install side by side: they share the sessions
  * database (separate tables) but not the config file, which v1 rejects once
  * v2 has written to it.
@@ -573,12 +573,12 @@ function buildElectronApp() {
   if (artifact) run('open', [artifact]);
 }
 
-const INSTALLED_APP = '/Applications/OpenChamber.app';
+const INSTALLED_APP = '/Applications/Reveal.app';
 
 /**
  * Builds the app folder only (no installer), then a detached helper waits for
- * the running app to quit, swaps /Applications/OpenChamber.app and opens it.
- * The helper is detached because a project action runs inside OpenChamber's
+ * the running app to quit, swaps /Applications/Reveal.app and opens it.
+ * The helper is detached because a project action runs inside Reveal's
  * own server: with "Keep working after you quit" off, quitting the app stops
  * that server and everything it started. The background server needs no
  * step here: the new app keeps it when the server code is unchanged (a UI-only
@@ -604,7 +604,7 @@ async function confirmServerReplacement(options) {
     probe,
     newBuildId,
     wait: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
-    onStill: (count) => log.step(count === null ? 'Waiting: OpenChamber cannot tell right now whether sessions are running.' : `Waiting for ${count} running session${count === 1 ? '' : 's'} to finish.`),
+    onStill: (count) => log.step(count === null ? 'Waiting: Reveal cannot tell right now whether sessions are running.' : `Waiting for ${count} running session${count === 1 ? '' : 's'} to finish.`),
   });
   log.warn(rebuildServerWarning(verdict));
   if (!isTty) {
@@ -627,16 +627,16 @@ async function confirmServerReplacement(options) {
 }
 
 async function installElectronApp(options) {
-  if (!isMac) throw new Error('install-electron-app replaces /Applications/OpenChamber.app and runs on macOS only.');
+  if (!isMac) throw new Error('install-electron-app replaces /Applications/Reveal.app and runs on macOS only.');
   prepareOpenCodeServer();
   run('bun', ['run', 'electron:build', '--', '--dir']);
   const distDir = path.join(repoRoot, 'packages/electron/dist');
   const built = readdirSync(distDir)
     .filter((name) => name.startsWith('mac'))
-    .map((name) => path.join(distDir, name, 'OpenChamber.app'))
+    .map((name) => path.join(distDir, name, 'Reveal.app'))
     .filter((candidate) => existsSync(candidate))
     .sort((left, right) => statSync(right).mtimeMs - statSync(left).mtimeMs)[0];
-  if (!built) throw new Error(`No OpenChamber.app under ${distDir}`);
+  if (!built) throw new Error(`No Reveal.app under ${distDir}`);
   log.success(`Built ${built}`);
   if (!await confirmServerReplacement(options)) {
     log.info('Not installed. Run Rebuild desktop app again when the sessions are done.');
@@ -655,7 +655,7 @@ async function installElectronApp(options) {
   const helper = spawn('/bin/sh', ['-c', script], { detached: true, stdio: ['ignore', logFd, logFd] });
   closeSync(logFd);
   helper.unref();
-  log.info(`OpenChamber quits now, the new build replaces /Applications/OpenChamber.app and opens. The background server restarts only if its code changed. Log: ${INSTALL_LOG}`);
+  log.info(`Reveal quits now, the new build replaces /Applications/Reveal.app and opens. The background server restarts only if its code changed. Log: ${INSTALL_LOG}`);
 }
 
 function startVsCodeExtension() {
@@ -722,7 +722,7 @@ async function chooseAction(config) {
     { value: 'mobile-tools', label: 'Mobile tools' },
     { value: 'start-electron-app', label: 'Start Electron app' },
     { value: 'prepare-opencode-server', label: 'Prepare bundled OpenCode server' },
-    ...(isMac ? [{ value: 'install-electron-app', label: 'Rebuild desktop app', hint: 'replaces /Applications/OpenChamber.app and reopens it' }] : []),
+    ...(isMac ? [{ value: 'install-electron-app', label: 'Rebuild desktop app', hint: 'replaces /Applications/Reveal.app and reopens it' }] : []),
     { value: 'build-electron-app', label: 'Build Electron app' },
     { value: 'start-vscode-extension', label: 'Start VS Code extension' },
     { value: 'install-vscode-extension-local', label: 'Install VS Code extension locally' },
@@ -734,7 +734,7 @@ async function chooseAction(config) {
   if (config.remoteDeployments.length > 0) {
     options.splice(1, 0, { value: 'remote-deploy-web', label: 'Deploy configured remote web' });
   }
-  const action = await chooseValue('', options, 'Select OpenChamber dev action');
+  const action = await chooseValue('', options, 'Select Reveal dev action');
   return action;
 }
 
@@ -747,7 +747,7 @@ async function main() {
 
   const config = loadConfig();
   const interactive = !options.action;
-  if (interactive) intro('OpenChamber dev');
+  if (interactive) intro('Reveal dev');
   let action = normalizeAction(options.action || await chooseAction(config));
 
   switch (action) {

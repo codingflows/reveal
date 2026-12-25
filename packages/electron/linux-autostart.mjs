@@ -38,7 +38,7 @@ const quoteDesktopExecArg = (value) => (EXEC_RESERVED.test(value)
   : value.replace(/%/g, '%%'));
 
 export const buildLinuxAutostartDesktopEntry = ({
-  appName = 'OpenChamber',
+  appName = 'Reveal',
   executable,
   backgroundArg,
   env = process.env,
@@ -73,7 +73,7 @@ export const readLinuxAutostartEnabled = async (options = {}) => {
 
 export const setLinuxAutostartEnabled = async ({
   enabled,
-  appName = 'OpenChamber',
+  appName = 'Reveal',
   backgroundArg,
   env = process.env,
   execPath = process.execPath,

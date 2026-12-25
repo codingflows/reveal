@@ -88,7 +88,7 @@ async function stopCommand(options: StopOptions) {
     };
 
     if (showOutput) {
-      clackIntro('OpenChamber Stop');
+      clackIntro('Reveal Stop');
     }
 
     let runningInstances = await discoverLifecycleInstances(options);
@@ -107,7 +107,7 @@ async function stopCommand(options: StopOptions) {
           printJson({ stoppedCount: 0, results: jsonResults });
         }
         if (showOutput) {
-          logStatus('info', `no OpenChamber instance found on port ${options.port}`);
+          logStatus('info', `no Reveal instance found on port ${options.port}`);
           finish('nothing to stop');
         }
         printQuietStopResults();
@@ -119,10 +119,10 @@ async function stopCommand(options: StopOptions) {
       if (explicitInstance.runtime === 'desktop') {
         jsonResults.push({ port: options.port, runtime: 'desktop', stopped: false, reason: 'desktop-managed' });
         if (isJsonMode(options)) {
-          printJson({ stoppedCount: 0, results: jsonResults, messages: [{ level: 'warning', code: 'DESKTOP_MANAGED_PORT', message: `Port ${options.port} is managed by OpenChamber Desktop and cannot be stopped with this command.` }] });
+          printJson({ stoppedCount: 0, results: jsonResults, messages: [{ level: 'warning', code: 'DESKTOP_MANAGED_PORT', message: `Port ${options.port} is managed by Reveal Desktop and cannot be stopped with this command.` }] });
         }
         if (showOutput) {
-          logStatus('warning', `port ${options.port} is managed by OpenChamber Desktop`, 'cannot be stopped with this command');
+          logStatus('warning', `port ${options.port} is managed by Reveal Desktop`, 'cannot be stopped with this command');
           finish('no changes applied');
         }
         printQuietStopResults();
@@ -132,9 +132,9 @@ async function stopCommand(options: StopOptions) {
       if (explicitInstance.source === 'probe') {
         const unmanagedStopSpin = showOutput ? createSpinner(options) : null;
         if (showOutput && !unmanagedStopSpin) {
-          logStatus('info', `found unmanaged OpenChamber instance on port ${options.port}`, 'attempting shutdown');
+          logStatus('info', `found unmanaged Reveal instance on port ${options.port}`, 'attempting shutdown');
         }
-        unmanagedStopSpin?.start(`Stopping unmanaged OpenChamber on port ${options.port}...`);
+        unmanagedStopSpin?.start(`Stopping unmanaged Reveal on port ${options.port}...`);
         const requested = await requestServerShutdown(requestedPort, options.host);
 
         if (isFinitePid(explicitInstance.pid) && isProcessRunning(explicitInstance.pid)) {
@@ -147,13 +147,13 @@ async function stopCommand(options: StopOptions) {
 
         const stopped = await isPortAvailable(options.port, options.host);
         if (stopped) {
-          unmanagedStopSpin?.stop(`Stopped unmanaged OpenChamber on port ${options.port}`);
+          unmanagedStopSpin?.stop(`Stopped unmanaged Reveal on port ${options.port}`);
           jsonResults.push({ port: options.port, runtime: 'unmanaged', stopped: true });
           if (isJsonMode(options)) {
             printJson({ stoppedCount: 1, results: jsonResults });
           }
           if (showOutput && !unmanagedStopSpin) {
-            logStatus('success', `stopped OpenChamber on port ${options.port}`);
+            logStatus('success', `stopped Reveal on port ${options.port}`);
             finish('stop complete');
           }
           printQuietStopResults();
@@ -174,18 +174,18 @@ async function stopCommand(options: StopOptions) {
           }
           printQuietStopResults();
         } else {
-          unmanagedStopSpin?.error(`Could not stop OpenChamber on port ${options.port}`);
+          unmanagedStopSpin?.error(`Could not stop Reveal on port ${options.port}`);
           jsonResults.push({ port: options.port, runtime: 'unmanaged', stopped: false, reason: 'stop-failed' });
           if (isJsonMode(options)) {
             printJson({
               status: 'error',
               stoppedCount: 0,
               results: jsonResults,
-              messages: [{ level: 'error', code: 'STOP_FAILED', message: `Could not stop OpenChamber on port ${options.port}.` }],
+              messages: [{ level: 'error', code: 'STOP_FAILED', message: `Could not stop Reveal on port ${options.port}.` }],
             });
           }
           if (showOutput && !unmanagedStopSpin) {
-            logStatus('error', `could not stop OpenChamber on port ${options.port}`);
+            logStatus('error', `could not stop Reveal on port ${options.port}`);
             finish('failed');
           }
           printQuietStopResults();
@@ -196,9 +196,9 @@ async function stopCommand(options: StopOptions) {
       if (explicitInstance.source === 'registry-unconfirmed') {
         const unconfirmedStopSpin = showOutput ? createSpinner(options) : null;
         if (showOutput && !unconfirmedStopSpin) {
-          logStatus('info', `found unconfirmed OpenChamber pid ${explicitInstance.pid} on port ${options.port}`, 'HTTP shutdown endpoint is unreachable; stopping by PID');
+          logStatus('info', `found unconfirmed Reveal pid ${explicitInstance.pid} on port ${options.port}`, 'HTTP shutdown endpoint is unreachable; stopping by PID');
         }
-        unconfirmedStopSpin?.start(`Stopping unconfirmed OpenChamber on port ${options.port}...`);
+        unconfirmedStopSpin?.start(`Stopping unconfirmed Reveal on port ${options.port}...`);
         const stopped = await stopInstanceProcess(explicitInstance.pid, {
           shutdownWaitMs: 0,
           gracefulTimeoutMs: 2500,
@@ -208,7 +208,7 @@ async function stopCommand(options: StopOptions) {
         if (stopped || !isProcessRunning(explicitInstance.pid)) {
           removePidFile(explicitInstance.pidFilePath);
           removeInstanceFile(explicitInstance.instanceFilePath);
-          unconfirmedStopSpin?.stop(`Stopped OpenChamber PID ${explicitInstance.pid}`);
+          unconfirmedStopSpin?.stop(`Stopped Reveal PID ${explicitInstance.pid}`);
           jsonResults.push({ port: options.port, pid: explicitInstance.pid, runtime: 'unconfirmed', stopped: true });
           if (isJsonMode(options)) {
             printJson({ stoppedCount: 1, results: jsonResults });
@@ -221,14 +221,14 @@ async function stopCommand(options: StopOptions) {
           return true;
         }
 
-        unconfirmedStopSpin?.error(`Could not stop OpenChamber PID ${explicitInstance.pid}`);
+        unconfirmedStopSpin?.error(`Could not stop Reveal PID ${explicitInstance.pid}`);
         jsonResults.push({ port: options.port, pid: explicitInstance.pid, runtime: 'unconfirmed', stopped: false, reason: 'stop-failed' });
         if (isJsonMode(options)) {
           printJson({
             status: 'error',
             stoppedCount: 0,
             results: jsonResults,
-            messages: [{ level: 'error', code: 'STOP_FAILED', message: `Could not stop OpenChamber PID ${explicitInstance.pid}.` }],
+            messages: [{ level: 'error', code: 'STOP_FAILED', message: `Could not stop Reveal PID ${explicitInstance.pid}.` }],
           });
         }
         if (showOutput && !unconfirmedStopSpin) {
@@ -243,7 +243,7 @@ async function stopCommand(options: StopOptions) {
         printJson({ stoppedCount: 0, results: jsonResults });
       }
       if (showOutput) {
-        logStatus('info', 'No running OpenChamber instances found');
+        logStatus('info', 'No running Reveal instances found');
         finish('nothing to stop');
       }
       printQuietStopResults();
@@ -255,7 +255,7 @@ async function stopCommand(options: StopOptions) {
       if (showOutput && !stopSpin) {
         logStatus('info', `stopping port ${instance.port} (PID: ${instance.pid})`);
       }
-      stopSpin?.start(`Stopping OpenChamber on port ${instance.port}...`);
+      stopSpin?.start(`Stopping Reveal on port ${instance.port}...`);
       try {
         const requested = await requestServerShutdown(instance.port, instance.host || options.host);
         const stopped = await stopInstanceProcess(instance.pid, {
@@ -268,13 +268,13 @@ async function stopCommand(options: StopOptions) {
         }
         removePidFile(instance.pidFilePath);
         removeInstanceFile(instance.instanceFilePath);
-        stopSpin?.stop(`Stopped OpenChamber on port ${instance.port}`);
+        stopSpin?.stop(`Stopped Reveal on port ${instance.port}`);
         jsonResults.push({ port: instance.port, pid: instance.pid, stopped: true });
         if (showOutput && !stopSpin) {
           logStatus('success', `stopped port ${instance.port}`);
         }
       } catch (error) {
-        stopSpin?.error(`Failed to stop OpenChamber on port ${instance.port}`);
+        stopSpin?.error(`Failed to stop Reveal on port ${instance.port}`);
         jsonResults.push({ port: instance.port, pid: instance.pid, stopped: false, reason: error instanceof Error ? error.message : String(error) });
         if (showOutput) {
           assertLifecycleFailure(error);
@@ -312,7 +312,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
     const restarted: RestartResult[] = [];
 
     if (showOutput) {
-      clackIntro('OpenChamber Restart');
+      clackIntro('Reveal Restart');
     }
 
     const runningInstances = await discoverLifecycleInstances(options);
@@ -321,7 +321,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
         printJson({ restartedCount: 0, results: restarted });
       }
       if (showOutput) {
-        logStatus('info', 'No running OpenChamber instances to restart');
+        logStatus('info', 'No running Reveal instances to restart');
         clackOutro('nothing to restart');
       } else if (isQuietMode(options)) {
         process.stdout.write('restarted 0\n');
@@ -331,7 +331,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
 
     for (const instance of runningInstances) {
       if (instance.runtime === 'desktop') {
-        const message = `Port ${instance.port} is managed by OpenChamber Desktop and cannot be restarted with this command.`;
+        const message = `Port ${instance.port} is managed by Reveal Desktop and cannot be restarted with this command.`;
         if (isJsonMode(options)) {
           printJson({
             status: 'warning',
@@ -342,7 +342,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
           return;
         }
         if (showOutput) {
-          logStatus('warning', `port ${instance.port} is managed by OpenChamber Desktop`, 'cannot be restarted with this command');
+          logStatus('warning', `port ${instance.port} is managed by Reveal Desktop`, 'cannot be restarted with this command');
           clackOutro('no changes applied');
         } else if (isQuietMode(options)) {
           process.stdout.write('restarted 0\n');
@@ -364,7 +364,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
       if (showOutput && !restartSpin) {
         logStatus('info', `restarting port ${instance.port}`, `mode: ${launchMode}`);
       }
-      restartSpin?.start(`Restarting OpenChamber on port ${instance.port}...`);
+      restartSpin?.start(`Restarting Reveal on port ${instance.port}...`);
       try {
         const stopped = await runStop({
           explicitPort: true,
@@ -375,7 +375,7 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
         });
 
         if (isForeground) {
-          if (!stopped) throw new Error(`Could not stop OpenChamber on port ${instance.port}.`);
+          if (!stopped) throw new Error(`Could not stop Reveal on port ${instance.port}.`);
           restarted.push({ fromPort: instance.port, toPort: restartPort, launchMode, ok: true });
           restartSpin?.stop(`Stopped foreground instance on port ${instance.port} (process manager will restart)`);
           if (showOutput && !restartSpin) {
@@ -398,13 +398,13 @@ async function restartCommand(this: RestartContext, options: RestartOptions, ser
           suppressQuietOutput: true,
         }));
         restarted.push({ fromPort: instance.port, toPort: restartedPort, launchMode, ok: true });
-        restartSpin?.stop(`Restarted OpenChamber on port ${restartedPort}`);
+        restartSpin?.stop(`Restarted Reveal on port ${restartedPort}`);
         if (showOutput && !restartSpin) {
           logStatus('success', `port ${restartedPort} restarted`, `mode: ${launchMode}`);
         }
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        restartSpin?.error(`Failed to restart OpenChamber on port ${instance.port}`);
+        restartSpin?.error(`Failed to restart Reveal on port ${instance.port}`);
         if (showOutput && !restartSpin) {
           logStatus('error', `failed to restart port ${instance.port}`, message);
         }

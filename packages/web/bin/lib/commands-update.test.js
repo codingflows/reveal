@@ -491,7 +491,7 @@ describe('update command', () => {
         installResult: { success: false, exitCode: 1, error: 'Package manager exited with code 1' },
       });
 
-      expect(error?.message).toBe('Package manager exited with code 1. OpenChamber 1.0.0 is still running.');
+      expect(error?.message).toBe('Package manager exited with code 1. Reveal 1.0.0 is still running.');
       expect(serveCommand).toHaveBeenCalledTimes(1);
       expect(serveCommand.mock.calls[0][0]).toMatchObject({ port: 1, explicitPort: true });
       // The service was never stopped, so it is not restarted either.
@@ -511,7 +511,7 @@ describe('update command', () => {
         installResult: { success: false, exitCode: 1, error: 'Package manager exited with code 1' },
       });
 
-      expect(error?.message).toBe('Package manager exited with code 1. OpenChamber 1.0.0 is still installed, but did not start again on port 1. Run openchamber serve to start it.');
+      expect(error?.message).toBe('Package manager exited with code 1. Reveal 1.0.0 is still installed, but did not start again on port 1. Run openchamber serve to start it.');
       expect(serveCommand).toHaveBeenCalledTimes(2);
     });
 

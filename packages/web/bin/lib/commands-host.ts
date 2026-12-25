@@ -62,7 +62,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
       throw new TunnelCliError("Unknown command 'host'.", EXIT_CODE.USAGE_ERROR);
     }
     if (isEnterpriseMode()) {
-      throw new TunnelCliError("Your organization's policy turns off OpenChamber accounts on this computer, so it can't join an account as a machine.", EXIT_CODE.USAGE_ERROR);
+      throw new TunnelCliError("Your organization's policy turns off Reveal accounts on this computer, so it can't join an account as a machine.", EXIT_CODE.USAGE_ERROR);
     }
     const invite = inviteCodeOf(options.invite);
     const firstSync = options.firstSync ?? 'account';
@@ -71,13 +71,13 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
       if (isJsonMode(options)) process.stdout.write(`${JSON.stringify(event)}\n`);
     };
 
-    if (human) clackIntro('OpenChamber host');
+    if (human) clackIntro('Reveal host');
     const server = await ensureServer(options);
     emit({ event: 'server', port: server.port, started: server.started, startup: server.startup });
     if (human) {
-      if (server.startup === 'enabled') logStatus('success', `OpenChamber runs on port ${server.port} and starts with this computer`);
-      else if (server.started) logStatus('success', `Started OpenChamber on port ${server.port}`);
-      else logStatus('info', `Using the OpenChamber already running on port ${server.port}`);
+      if (server.startup === 'enabled') logStatus('success', `Reveal runs on port ${server.port} and starts with this computer`);
+      else if (server.started) logStatus('success', `Started Reveal on port ${server.port}`);
+      else logStatus('info', `Using the Reveal already running on port ${server.port}`);
       if (server.startupMessage) logStatus('warning', '[STARTUP]', server.startupMessage);
     } else if (isQuietMode(options)) {
       process.stdout.write(`port ${server.port}\n`);
@@ -128,14 +128,14 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
           stopSpinner();
           if (progress.match) {
             logStatus('info', `Pick ${progress.match.slice(0, 3)} ${progress.match.slice(3)} on the other device.`);
-            if (!canPrompt(options)) logStatus('info', `Then confirm it here: open this machine's OpenChamber › Settings › Account and choose "I picked this code there", or run \`openchamber host\` in an interactive terminal to confirm in the terminal.`);
+            if (!canPrompt(options)) logStatus('info', `Then confirm it here: open this machine's Reveal › Settings › Account and choose "I picked this code there", or run \`openchamber host\` in an interactive terminal to confirm in the terminal.`);
           } else if (invite) {
             logStatus('info', 'Asked to join with the invitation; the device that made it approves on its own.');
           } else {
             note([
               'Approve it on a device already in your account:',
               `  on a computer, paste ${progress.code} into its request in Settings › Account;`,
-              '  on a phone, scan the code below with the camera or the OpenChamber app.',
+              '  on a phone, scan the code below with the camera or the Reveal app.',
               ...(progress.check ? [`A phone that opens the scan shows ${progress.check.slice(0, 3)} ${progress.check.slice(3)}, the same as here.`] : []),
             ].join('\n'), "Give this machine access to your account's synced data");
             void showQr(progress.link);
@@ -199,11 +199,11 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
         note([
           'These logins are not copied between machines. Sign in to them here too:',
           ...result.logins.map((login) => `  ${LOGIN_NAMES.get(login.provider) ?? login.provider}: ${login.label}`),
-          `Open this machine's OpenChamber › Settings, or use My machines on another device.`,
+          `Open this machine's Reveal › Settings, or use My machines on another device.`,
         ].join('\n'), 'Sign in here too');
       }
       clackOutro(server.startup === 'off' && server.started
-        ? 'Ready. This machine shows in My machines on your other devices. OpenChamber is running now but won\'t start by itself after a restart.'
+        ? 'Ready. This machine shows in My machines on your other devices. Reveal is running now but won\'t start by itself after a restart.'
         : 'Ready. This machine shows in My machines on your other devices.');
     } catch (error) {
       stopSpinner();
@@ -240,7 +240,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
         }
       } catch (error) {
         if (!isJsonMode(options) && !isQuietMode(options)) {
-          clackLog.warn(`OpenChamber could not be set to start with this machine, so it runs now but won't come back after a restart (${error instanceof Error ? error.message : String(error)}).`);
+          clackLog.warn(`Reveal could not be set to start with this machine, so it runs now but won't come back after a restart (${error instanceof Error ? error.message : String(error)}).`);
         }
       }
     }
@@ -255,7 +255,7 @@ export function createHostCommand({ serveCommand, startupStatus = getStartupStat
       suppressQuietOutput: true,
     });
     if (!await waitForServerHealth(port, { timeoutMs: 60_000 })) {
-      throw new TunnelCliError(`OpenChamber did not answer on port ${port}. See \`openchamber logs\`.`, EXIT_CODE.GENERAL_ERROR);
+      throw new TunnelCliError(`Reveal did not answer on port ${port}. See \`openchamber logs\`.`, EXIT_CODE.GENERAL_ERROR);
     }
     return { port, started: true, startup: 'off', startupMessage: options.startup === false ? null : startupTip() };
   }

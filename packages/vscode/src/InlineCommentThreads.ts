@@ -71,7 +71,7 @@ export class InlineCommentThreads implements vscode.Disposable {
         this.options = options;
         this.controller = vscode.comments.createCommentController(
             INLINE_COMMENT_CONTROLLER_ID,
-            'OpenChamber',
+            'Reveal',
         );
         this.assignCommentingRanges();
         this.placementListener = vscode.workspace.onDidChangeConfiguration((event) => {

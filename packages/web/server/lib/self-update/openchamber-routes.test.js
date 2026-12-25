@@ -420,7 +420,7 @@ describe('OpenChamber desktop host update route', () => {
 
     await request(app).post('/api/openchamber/update-install').expect(409, {
       code: 'DESKTOP_UPDATE_LOCAL_ONLY',
-      error: 'Update OpenChamber on the computer it runs on.',
+      error: 'Update Reveal on the computer it runs on.',
     });
     await new Promise((resolve) => setImmediate(resolve));
 
@@ -603,7 +603,7 @@ describe('OpenChamber foreground update route', () => {
       .post('/api/openchamber/update-install')
       .expect(200, {
         success: true,
-        message: 'Update queued; OpenChamber will restart after installation completes',
+        message: 'Update queued; Reveal will restart after installation completes',
         version: '1.17.1',
         packageManager: 'npm',
         autoRestart: true,
@@ -664,7 +664,7 @@ describe('OpenChamber foreground update route', () => {
 
     expect(response.body).toEqual({
       code: 'SYSTEM_UNIT_UPDATE_MANUAL',
-      error: "OpenChamber runs as a system service (openchamber.service) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart openchamber.service.",
+      error: "Reveal runs as a system service (openchamber.service) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart openchamber.service.",
     });
     expect(childProcess.spawnSync).not.toHaveBeenCalled();
     expect(childProcess.spawn).not.toHaveBeenCalled();
@@ -1185,7 +1185,7 @@ describe('OpenChamber update that needs a newer OpenCode', () => {
 
     await request(app).post('/api/openchamber/update-install').expect(409, {
       code: 'OPENCODE_TOO_OLD',
-      error: 'OpenChamber 1.17.1 needs OpenCode 2.3.0. This server has 2.2.6. Update OpenCode first.',
+      error: 'Reveal 1.17.1 needs OpenCode 2.3.0. This server has 2.2.6. Update OpenCode first.',
       requiredOpenCodeVersion: '2.3.0',
       openCodeVersion: '2.2.6',
     });

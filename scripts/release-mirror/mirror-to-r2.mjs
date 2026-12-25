@@ -48,7 +48,7 @@ const PARALLEL_UPLOADS = 4;
 
 const BUCKET = 'openchamber-releases';
 const MANIFEST_PATTERN = /^latest.*\.yml$/;
-const RELEASE_FILE_PATTERN = /^OpenChamber-(\d+\.\d+\.\d+(?:-canary\.\d+\.\d+)?)-/;
+const RELEASE_FILE_PATTERN = /^(?:Reveal|OpenChamber)-(\d+\.\d+\.\d+(?:-canary\.\d+\.\d+)?)-/;
 
 const CHANNELS = {
   stable: {
@@ -64,7 +64,7 @@ const CHANNELS = {
     prefix: 'desktop/canary/',
     version: /^\d+\.\d+\.\d+-canary\.\d+\.\d+$/,
     // Replaced every night under the same name.
-    fixedNames: ['OpenChamber-canary-android.apk', 'canary-notes.json'],
+    fixedNames: ['Reveal-canary-android.apk', 'OpenChamber-canary-android.apk', 'canary-notes.json'],
     // The website reaches Canary through the API, which reads files.json.
     buildsKept: 1,
     blockmapBuildsKept: NIGHTS_KEPT,

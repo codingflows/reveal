@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React from 'react';
 import {
   Dialog,
@@ -159,7 +160,7 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({
           <AboutLogo />
 
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">OpenChamber</h2>
+            <h2 className="text-lg font-semibold">{PRODUCT_NAME}</h2>
             <div className="space-y-0.5 typography-meta text-muted-foreground">
               {renderVersionRow('aboutDialog.openChamberVersionLabel', version)}
               {renderVersionRow('aboutDialog.openCodeVersionLabel', openCodeVersion)}

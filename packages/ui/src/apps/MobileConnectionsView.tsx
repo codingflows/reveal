@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React from 'react';
 
 import { Icon } from '@/components/icon/Icon';
@@ -611,7 +612,7 @@ export const MobileConnectionsView: React.FC<Props> = (props) => {
               style={{ paddingLeft: 'max(0.25rem, calc(var(--oc-window-controls-left, 0px) - max(1rem, (100vw - 380px) / 2)))' }}
             >
               {logo(24)}
-              <span className="typography-ui-label font-semibold">OpenChamber</span>
+              <span className="typography-ui-label font-semibold">{PRODUCT_NAME}</span>
             </header>
           ) : null}
           {body}

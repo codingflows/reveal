@@ -68,7 +68,7 @@ export const waitLocalForwardReady = async (localPort, signal) => {
     await abortableDelay(pollMs, signal);
     pollMs = Math.min(pollMs * 2, 2000);
   }
-  throw new Error('Timed out waiting for forwarded OpenChamber health');
+  throw new Error('Timed out waiting for forwarded Reveal health');
 };
 
 export const reconnectAfterDrop = async (manager, id, droppedReason) => {

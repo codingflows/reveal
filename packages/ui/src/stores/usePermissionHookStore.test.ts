@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { permissionModesLockLabelKey, permissionModesLockOf, selectPermissionModesLock } from './usePermissionHookStore';
 import { getRuntimeKey } from '@/lib/runtime-switch';
-import { routingI18n } from '@/lib/i18n/messages/routing.i18n';
+import { formatMessage } from '@/lib/i18n/store';
+import { dict as enDict } from '@/lib/i18n/messages/en';
 
 describe('whether OpenCode applies the permission modes', () => {
   test('an OpenCode OpenChamber starts always has the hook', () => {
@@ -32,7 +33,7 @@ describe('whether OpenCode applies the permission modes', () => {
   });
 
   test('the locked shield names what the user can do in each case', () => {
-    expect(routingI18n.en[permissionModesLockLabelKey('pluginMissing')]).toBe('Permissions: ask every time. Safety net and Accept everything need the OpenChamber plugin: Settings → General → OpenCode Server.');
-    expect(routingI18n.en[permissionModesLockLabelKey('remoteOpenCode')]).toBe('Permissions: ask every time. Safety net and Accept everything need OpenCode on this computer.');
+    expect(formatMessage(enDict, permissionModesLockLabelKey('pluginMissing'))).toBe('Permissions: ask every time. Safety net and Accept everything need the Reveal plugin: Settings → General → OpenCode Server.');
+    expect(formatMessage(enDict, permissionModesLockLabelKey('remoteOpenCode'))).toBe('Permissions: ask every time. Safety net and Accept everything need OpenCode on this computer.');
   });
 });

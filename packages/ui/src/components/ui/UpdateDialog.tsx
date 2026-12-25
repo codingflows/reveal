@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import {
   Dialog,
@@ -336,7 +337,7 @@ export const UpdateDialog: React.FC<UpdateDialogProps> = ({
       <DialogContent className={cn('@container max-w-[720px] gap-0 p-0', changelog?.kind === 'sections' && 'h-[660px]')} showCloseButton={!isWebUpdating}>
         <div className={cn('relative shrink-0 px-5 pt-5 pb-4', art ? 'min-h-28 pe-[112px] @min-[361px]:pe-[148px] @min-[461px]:pe-[210px]' : 'pe-12')}>
           {art && <ReleaseIllustration presentation={art} className="pointer-events-none absolute end-0 top-[31px] w-[115px] @min-[361px]:top-5 @min-[361px]:w-[155px] @min-[461px]:end-3 @min-[461px]:top-0 @min-[461px]:w-[220px]" />}
-          <p className="typography-meta text-muted-foreground">{runtimeType === 'desktop' ? 'OpenChamber Desktop' : isWebRuntime ? 'OpenChamber Server' : 'OpenChamber'}</p>
+          <p className="typography-meta text-muted-foreground">{runtimeType === 'desktop' ? `${PRODUCT_NAME} Desktop` : isWebRuntime ? `${PRODUCT_NAME} Server` : PRODUCT_NAME}</p>
           <DialogTitle className="mt-1 text-[21px] font-semibold leading-tight text-foreground">
               {isWebUpdating
                 ? t('updateDialog.header.updating')

@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '@/lib/brand';
 import React, { useEffect } from 'react';
 import { formatShortcutForDisplay, getEffectiveShortcutCombo } from '@/lib/shortcuts';
 import { TooltipLabelWithShortcut } from '@/components/ui/action-toolbar';
@@ -324,9 +325,7 @@ export const Header: React.FC = () => {
 
 
   const currentSessionTitle = React.useMemo(() => {
-    if (!currentSessionId) {
-      return activeProjectLabel ?? 'OpenChamber';
-    }
+    if (!currentSessionId) return activeProjectLabel ?? PRODUCT_NAME;
     const trimmedTitle = currentSession?.title?.trim();
     return trimmedTitle && trimmedTitle.length > 0 ? trimmedTitle : 'Untitled Session';
   }, [activeProjectLabel, currentSession?.title, currentSessionId]);

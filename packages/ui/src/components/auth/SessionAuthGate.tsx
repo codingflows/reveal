@@ -551,7 +551,7 @@ export const SessionAuthGate: React.FC<SessionAuthGateProps> = ({
     try {
       const payload: LoginAnswer | null = await authenticateWithPasskey(trustDevice, {
         issueClientToken: shouldIssueDesktopClientToken(),
-        clientLabel: 'OpenChamber Desktop',
+        clientLabel: 'Reveal Desktop',
         ...desktopClientAuthMetadata(),
       });
       const issued = shouldIssueDesktopClientToken() ? readIssuedClientToken(payload) : null;

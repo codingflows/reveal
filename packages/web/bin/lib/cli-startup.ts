@@ -403,7 +403,7 @@ function buildSystemdUserService(options: StartupOptions = {}) {
   const args = buildStartupArgs(options).map((arg) => `"${systemdEscapeArg(arg)}"`).join(' ');
   const envFilePath = getStartupEnvFilePath();
   return `[Unit]
-Description=OpenChamber web server
+Description=Reveal web server
 After=network-online.target
 
 [Service]

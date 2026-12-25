@@ -6,7 +6,7 @@
 #
 # Writes into <output dir>, owned by the user who ran sudo:
 #   lo0.txt       packet headers and request lines (method, path, user agent)
-#                 on loopback to the OpenChamber server and to its OpenCode,
+#                 on loopback to the Reveal server and to its OpenCode,
 #                 which is where server-to-OpenCode traffic becomes visible.
 #                 Every other header line, auth included, is dropped before it
 #                 reaches the disk, and token-like query values are redacted;
@@ -26,9 +26,9 @@ mkdir -p "$OUT"
 chown "$OWNER" "$OUT"
 umask 077
 
-APP_PID=$(ps -axo pid=,command= | awk '$2 ~ /\/Contents\/MacOS\/OpenChamber$/ {print $1; exit}')
+APP_PID=$(ps -axo pid=,command= | awk '$2 ~ /\/Contents\/MacOS\/Reveal$/ {print $1; exit}')
 if [ -z "$APP_PID" ]; then
-  echo "OpenChamber is not running" >&2
+  echo "Reveal is not running" >&2
   exit 1
 fi
 OPENCODE_PID=$(ps -axo pid=,ppid=,command= | awk -v app="$APP_PID" '$2 == app && /opencode serve/ {print $1; exit}')

@@ -163,13 +163,13 @@ export async function activate(context: vscode.ExtensionContext) {
         await vscode.commands.executeCommand('openchamber.chatView.focus');
       } catch (e) {
         outputChannel?.appendLine(`[OpenChamber] openchamber.chatView.focus failed: ${e}`);
-        vscode.window.showErrorMessage(t('OpenChamber: Failed to open sidebar - {0}', String(e)));
+        vscode.window.showErrorMessage(t('Reveal: Failed to open sidebar - {0}', String(e)));
         return false;
       }
 
       if (!chatViewProvider?.hasResolvedView()) {
         outputChannel?.appendLine('[OpenChamber] Chat sidebar focus completed before the webview was resolved');
-        vscode.window.showWarningMessage(t('OpenChamber: Chat sidebar is not ready'));
+        vscode.window.showWarningMessage(t('Reveal: Chat sidebar is not ready'));
         return false;
       }
 
@@ -186,7 +186,7 @@ export async function activate(context: vscode.ExtensionContext) {
     await waitForChatViewBootstrap();
     if (!chatViewProvider?.hasResolvedView()) {
       outputChannel?.appendLine('[OpenChamber] Chat sidebar webview was disposed before payload delivery');
-      vscode.window.showWarningMessage(t('OpenChamber: Chat sidebar is not ready'));
+      vscode.window.showWarningMessage(t('Reveal: Chat sidebar is not ready'));
       return false;
     }
 
@@ -278,7 +278,7 @@ export async function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     vscode.commands.registerCommand('openchamber.openActiveSessionInEditor', () => {
       if (!activeSessionId) {
-        vscode.window.showInformationMessage(t('OpenChamber: No active session'));
+        vscode.window.showInformationMessage(t('Reveal: No active session'));
         return;
       }
       return sessionEditorProvider?.createOrShow(activeSessionId, activeSessionTitle ?? undefined);
@@ -325,12 +325,12 @@ export async function activate(context: vscode.ExtensionContext) {
           return;
         }
         if (!await openCodeManager?.restart()) {
-          vscode.window.showErrorMessage(t('OpenChamber: OpenCode is not ready'));
+          vscode.window.showErrorMessage(t('Reveal: OpenCode is not ready'));
           return;
         }
-        vscode.window.showInformationMessage(t('OpenChamber: API connection restarted'));
+        vscode.window.showInformationMessage(t('Reveal: API connection restarted'));
       } catch (e) {
-        vscode.window.showErrorMessage(t('OpenChamber: Failed to restart API - {0}', String(e)));
+        vscode.window.showErrorMessage(t('Reveal: Failed to restart API - {0}', String(e)));
       }
     })
   );
@@ -339,7 +339,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('openchamber.addToContext', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
-        vscode.window.showWarningMessage(t('OpenChamber [Add to Context]: No active editor'));
+        vscode.window.showWarningMessage(t('Reveal [Add to Context]: No active editor'));
         return;
       }
 
@@ -347,7 +347,7 @@ export async function activate(context: vscode.ExtensionContext) {
       const selectedText = editor.document.getText(selection);
 
       if (!selectedText) {
-        vscode.window.showWarningMessage(t('OpenChamber [Add to Context]: No text selected'));
+        vscode.window.showWarningMessage(t('Reveal [Add to Context]: No text selected'));
         return;
       }
 
@@ -426,7 +426,7 @@ export async function activate(context: vscode.ExtensionContext) {
       }
 
       if (attachedFiles.length === 0) {
-        vscode.window.showWarningMessage(t('OpenChamber: No file selected to mention'));
+        vscode.window.showWarningMessage(t('Reveal: No file selected to mention'));
         return;
       }
 
@@ -438,7 +438,7 @@ export async function activate(context: vscode.ExtensionContext) {
       }
 
       if (skippedEntries.length > 0) {
-        vscode.window.showInformationMessage(t('OpenChamber: Some selected entries were skipped (folders or unsupported resources)'));
+        vscode.window.showInformationMessage(t('Reveal: Some selected entries were skipped (folders or unsupported resources)'));
       }
     })
   );
@@ -447,7 +447,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('openchamber.explain', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
-        vscode.window.showWarningMessage(t('OpenChamber [Explain]: No active editor'));
+        vscode.window.showWarningMessage(t('Reveal [Explain]: No active editor'));
         return;
       }
 
@@ -480,7 +480,7 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.commands.registerCommand('openchamber.improveCode', async () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) {
-        vscode.window.showWarningMessage(t('OpenChamber [Improve Code]: No active editor'));
+        vscode.window.showWarningMessage(t('Reveal [Improve Code]: No active editor'));
         return;
       }
 
@@ -488,7 +488,7 @@ export async function activate(context: vscode.ExtensionContext) {
       const selectedText = editor.document.getText(selection);
 
       if (!selectedText) {
-        vscode.window.showWarningMessage(t('OpenChamber [Improve Code]: No text selected'));
+        vscode.window.showWarningMessage(t('Reveal [Improve Code]: No text selected'));
         return;
       }
 
@@ -519,7 +519,7 @@ export async function activate(context: vscode.ExtensionContext) {
         return null;
       }
       if (!chatViewProvider) {
-        vscode.window.showWarningMessage(t('OpenChamber: Chat sidebar is not ready'));
+        vscode.window.showWarningMessage(t('Reveal: Chat sidebar is not ready'));
         return null;
       }
       chatViewProvider.addLineComment(payload);
@@ -530,14 +530,14 @@ export async function activate(context: vscode.ExtensionContext) {
       chatViewProvider?.removeLineComment(draftId);
     },
     reportUndelivered: () => {
-      vscode.window.showWarningMessage(t('OpenChamber [Add Comment]: The comment never reached the chat and was discarded'));
+      vscode.window.showWarningMessage(t('Reveal [Add Comment]: The comment never reached the chat and was discarded'));
     },
     avatar: vscode.Uri.joinPath(context.extensionUri, 'assets', 'app-icon.png'),
     strings: {
       threadLabel: ({ startLine, endLine }) => (startLine === endLine
         ? t('Comment on line {0}', String(startLine))
         : t('Comment on lines {0}-{1}', String(startLine), String(endLine))),
-      author: t('OpenChamber'),
+      author: t('Reveal'),
       notSent: t('Not sent yet'),
     },
   });
@@ -637,7 +637,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
       const lines = [
         `Time: ${new Date().toISOString()}`,
-        `OpenChamber version: ${extensionVersion || '(unknown)'}`,
+        `Reveal version: ${extensionVersion || '(unknown)'}`,
         `OpenCode Version: ${debug?.version ?? '(unknown)'}`,
         `VS Code version: ${vscode.version}`,
         `Platform: ${process.platform} ${process.arch}`,

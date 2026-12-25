@@ -157,7 +157,7 @@ export const observeGuestWorkflowRuns = (sessionId: string, listener: Listener):
 
 const requireWorkflowsPanel = () => {
   if (isMiniChatWindow() || !workflowsAvailable()) {
-    throw new HostRequestError('UNSUPPORTED', 'This OpenChamber surface has no Workflows panel.');
+    throw new HostRequestError('UNSUPPORTED', 'This Reveal surface has no Workflows panel.');
   }
 };
 

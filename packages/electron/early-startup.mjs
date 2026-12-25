@@ -358,7 +358,7 @@ export const buildMainWindowOptions = ({ bounds, backgroundColor, additionalArgu
   const supportsGlass = process.platform === 'darwin' || acrylic || supportsLinuxBlur;
   const glass = supportsGlass && (!supportsLinuxBlur || linuxBlur) && prefersWindowTransparency();
   const options = {
-    title: 'OpenChamber',
+    title: 'Reveal',
     width: bounds?.width ?? DEFAULT_WINDOW_WIDTH,
     height: bounds?.height ?? DEFAULT_WINDOW_HEIGHT,
     minWidth: MIN_WINDOW_WIDTH,

@@ -1,3 +1,4 @@
+import { productMessage } from '../brand';
 import { DEFAULT_LOCALE, readStoredLocale, type Locale } from './runtime';
 
 type BootstrapMessages = {
@@ -127,7 +128,8 @@ const GL_MESSAGES: BootstrapMessages = {
 };
 
 export const getBootstrapMessages = (locale: Locale): BootstrapMessages => {
-  return BOOTSTRAP_MESSAGES[locale];
+  const messages = BOOTSTRAP_MESSAGES[locale];
+  return { ...messages, startupLoadFailed: productMessage(messages.startupLoadFailed) };
 };
 
 const BOOTSTRAP_MESSAGES: Record<Locale, BootstrapMessages> = {

@@ -150,7 +150,7 @@ function normalizeArch(value: string | undefined) {
 
 const CANARY_MIRROR_URL = 'https://downloads.openchamber.dev/desktop/canary/';
 
-const CANARY_ANDROID_APK_RE = /^OpenChamber-(\d+\.\d+\.\d+-canary\.\d+\.\d+)-\d+-android\.apk$/;
+const CANARY_ANDROID_APK_RE = /^(?:Reveal|OpenChamber)-(\d+\.\d+\.\d+-canary\.\d+\.\d+)-\d+-android\.apk$/;
 
 async function fetchCanaryAndroidApk() {
   try {

@@ -3,7 +3,7 @@ import { create } from 'zustand';
 import { captureRuntimeInstance } from '../runtime-switch';
 import { dict as enDict, type I18nKey } from './messages/en';
 import { DEFAULT_LOCALE, detectInitialLocale, type Locale, writeStoredLocale } from './runtime';
-import { formatTemplate, type I18nParams } from './format';
+import { formatCatalogMessage, type I18nParams } from './format';
 
 export type I18nDictionary = Record<I18nKey, string>;
 
@@ -175,7 +175,7 @@ export function initializeLocale(): void {
 }
 
 export function formatMessage(dictionary: I18nDictionary, key: I18nKey, params?: I18nParams): string {
-  return formatTemplate(dictionary[key] ?? enDict[key] ?? key, params);
+  return formatCatalogMessage(key, dictionary[key] ?? enDict[key] ?? key, params);
 }
 
 export type { I18nKey, I18nParams, Locale };

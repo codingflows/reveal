@@ -56,7 +56,7 @@ function renderLinearOAuthCallbackPage({ title, message, desktopReturn }: Callba
     trustedCss: `  a.return { display: inline-block; margin-top: 1.5rem; padding: 0.5rem 1.25rem; border-radius: 0.5rem;
              border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); color: inherit; text-decoration: none; }
 `,
-    trustedHtml: desktopReturn ? `<a class="return" href="openchamber://focus/linear-auth">Return to OpenChamber</a>
+    trustedHtml: desktopReturn ? `<a class="return" href="openchamber://focus/linear-auth">Return to Reveal</a>
 <script>window.location.href = 'openchamber://focus/linear-auth';</script>
 ` : '',
   });
@@ -94,7 +94,7 @@ export function registerLinearRoutes(
 
       return finish(200, {
         title: 'Authorization Complete',
-        message: 'You can close this tab and return to OpenChamber.',
+        message: 'You can close this tab and return to Reveal.',
         desktopReturn: result.origin === 'desktop',
       });
     } catch (error) {
@@ -104,7 +104,7 @@ export function registerLinearRoutes(
         : 502;
       return finish(status, {
         title: 'Authorization Failed',
-        message: error instanceof Error ? error.message : 'Linear authorization failed. Return to OpenChamber and click Connect again.',
+        message: error instanceof Error ? error.message : 'Linear authorization failed. Return to Reveal and click Connect again.',
         desktopReturn: canReadRouteError(error) && error.origin === 'desktop',
       });
     }

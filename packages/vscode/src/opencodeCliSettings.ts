@@ -48,7 +48,7 @@ function normalizeConfiguredOpencodeBinary(raw: unknown): string | null {
 }
 
 function createConfiguredOpencodeBinaryError(raw: string, normalized: string): Error {
-  const messageSuffix = 'OpenChamber needs the standalone opencode CLI. Install it and set openchamber.opencodeBinary to the CLI path, for example ~/.opencode/bin/opencode, or leave the setting empty to use PATH lookup.';
+  const messageSuffix = 'Reveal needs the standalone opencode CLI. Install it and set openchamber.opencodeBinary to the CLI path, for example ~/.opencode/bin/opencode, or leave the setting empty to use PATH lookup.';
   if (isKnownOpenCodeDesktopAppPath(raw) || isKnownOpenCodeDesktopAppPath(normalized)) {
     const platformName = process.platform === 'win32' ? 'Windows desktop app install' : 'macOS desktop app bundle';
     return new Error(`Configured OpenCode binary points at the ${platformName}, not the CLI: ${normalized}. ${messageSuffix}`);
@@ -91,7 +91,7 @@ export function validateConfiguredOpencodeBinaryForManagedStart(): string | null
       return pinned.binary;
     }
     throw new Error(
-      `The OpenCode CLI pinned by your administrator (opencodeBinary in the OpenChamber policy file) is missing or not executable: ${pinned.raw}. `
+      `The OpenCode CLI pinned by your administrator (opencodeBinary in the Reveal policy file) is missing or not executable: ${pinned.raw}. `
       + 'Ask your administrator to install the standalone opencode CLI at that path or update the policy.'
     );
   }

@@ -21,8 +21,8 @@ export const quoteExecArgument = (value) => `"${value.replace(/(["`$\\])/g, '\\$
 export const buildAppImageDesktopEntry = ({ appImagePath, iconPath }) => [
   '[Desktop Entry]',
   'Type=Application',
-  'Name=OpenChamber',
-  'Comment=Desktop runtime for OpenChamber',
+  'Name=Reveal',
+  'Comment=Desktop runtime for Reveal',
   `Exec=${escapeDesktopString(quoteExecArgument(appImagePath))} %U`,
   `TryExec=${escapeDesktopString(appImagePath)}`,
   `Icon=${escapeDesktopString(iconPath)}`,

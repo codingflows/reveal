@@ -56,7 +56,7 @@ public class SealedPushMessagingService extends MessagingService {
             return;
         }
 
-        String title = data.containsKey("title") ? data.get("title") : "OpenChamber";
+        String title = data.containsKey("title") ? data.get("title") : "Reveal";
         String body = "";
         String url = null;
         Map<String, String> shown = data;

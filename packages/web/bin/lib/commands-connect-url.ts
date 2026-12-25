@@ -237,7 +237,7 @@ function getOpenChamberDataDir() {
 
 function createConnectUrlCommand({ serveCommand }: ConnectUrlDependencies) {
   return async function connectUrlCommand(options: ConnectUrlOptions = {}) {
-    assertSafeBrowserPort(options.port, { context: 'OpenChamber connect-url' });
+    assertSafeBrowserPort(options.port, { context: 'Reveal connect-url' });
     const explicitServerUrl = options.server ? normalizeServerUrlForConnection(options.server) : null;
     if (options.server && !explicitServerUrl) {
       throw new TunnelCliError('Invalid --server URL. Use an http:// or https:// URL.', EXIT_CODE.USAGE_ERROR);
@@ -250,7 +250,7 @@ function createConnectUrlCommand({ serveCommand }: ConnectUrlDependencies) {
       ? await fetch(`http://127.0.0.1:${options.port}/health`, { signal: AbortSignal.timeout(5_000) }).then((answer) => answer.ok, () => false)
       : running.some((entry) => entry.port === options.port);
     if (options.kind === 'hub' && !isRunning) {
-      throw new TunnelCliError(`No OpenChamber runs on port ${options.port}. A link for another OpenChamber points at a running instance.`, EXIT_CODE.USAGE_ERROR);
+      throw new TunnelCliError(`No Reveal runs on port ${options.port}. A link for another Reveal points at a running instance.`, EXIT_CODE.USAGE_ERROR);
     }
     const serverState = isRunning
       ? { port: options.port, autoStarted: false }
@@ -304,9 +304,9 @@ function createConnectUrlCommand({ serveCommand }: ConnectUrlDependencies) {
       return;
     }
 
-    clackIntro('OpenChamber pairing link');
+    clackIntro('Reveal pairing link');
     if (serverState.autoStarted) {
-      logStatus('success', `started OpenChamber on port ${options.port}`);
+      logStatus('success', `started Reveal on port ${options.port}`);
     }
     logStatus('success', connectUrl);
     clackLog.info(`Server URL: ${serverUrl}`);
@@ -320,13 +320,13 @@ function createConnectUrlCommand({ serveCommand }: ConnectUrlDependencies) {
       clackLog.info(`Fingerprint: ${pairing.fingerprint}`);
     }
     if (resolvedServerUrl.source === 'lan-detected') {
-      clackLog.info('Detected a LAN address because OpenChamber is bound to all interfaces. Use --server to override it.');
+      clackLog.info('Detected a LAN address because Reveal is bound to all interfaces. Use --server to override it.');
     } else if (resolvedServerUrl.source === 'loopback-fallback') {
-      clackLog.warn('OpenChamber is bound to all interfaces, but no LAN address was detected. Use --server to provide a reachable URL.');
+      clackLog.warn('Reveal is bound to all interfaces, but no LAN address was detected. Use --server to provide a reachable URL.');
     } else if (isLoopbackServerUrl(serverUrl)) {
       logStatus('info', '[LOOPBACK_URL]', 'This link uses localhost for direct connections. For another device, use --server with a reachable address or include --relay.');
     }
-    clackLog.info('Scan or paste this link into another OpenChamber client. It is single-use and expires.');
+    clackLog.info('Scan or paste this link into another Reveal client. It is single-use and expires.');
     if (options.qr === true) {
       await displayTunnelQrCode(connectUrl);
     }

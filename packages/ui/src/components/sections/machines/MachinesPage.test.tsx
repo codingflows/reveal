@@ -155,7 +155,7 @@ test('shows machine status and enrollment errors, and only requests SSH installa
     expect(fields()).not.toContain('url');
     expect(fields()).not.toContain('link');
     const destination = dialog()?.querySelector<HTMLInputElement>('input[name="destination"]');
-    const install = dialog()?.querySelector<HTMLElement>('[role="checkbox"][aria-label="Install OpenChamber there if needed"]');
+    const install = dialog()?.querySelector<HTMLElement>('[role="checkbox"][aria-label="Install Reveal there if needed"]');
     const installHint = browser.document.querySelector('[role="dialog"] button[aria-label="More information"]');
     if (!destination || !install || !installHint) throw new Error('Missing SSH options');
     await act(async () => installHint.dispatchEvent(new browser.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })));
@@ -166,7 +166,7 @@ test('shows machine status and enrollment errors, and only requests SSH installa
     command.value = 'custom-openchamber';
     await click('Add');
     expect(sshRequests).toEqual([{ method: 'ssh', destination: 'user@workshop', port: 3000, command: 'custom-openchamber' }]);
-    expect(dialogStatus()?.textContent).toContain("Couldn't find the OpenChamber command");
+    expect(dialogStatus()?.textContent).toContain("Couldn't find the Reveal command");
     expect(dialogStatus()?.querySelector('.text-muted-foreground')?.textContent).toBe('sh: custom-openchamber: not found');
 
     await act(async () => install.click());

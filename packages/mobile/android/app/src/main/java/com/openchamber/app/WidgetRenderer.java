@@ -140,7 +140,7 @@ final class WidgetRenderer {
             }
             return prefs.getBoolean("refresh_client_available", false)
                 ? labels.get("refreshing", "Refreshing…")
-                : labels.get("queued", "Open OpenChamber to refresh");
+                : labels.get("queued", "Open Reveal to refresh");
         }
         String updated = clean(data.optString("updated"), 40);
         return updated.isEmpty() ? context.getString(R.string.widget_open_to_sync)
@@ -151,7 +151,7 @@ final class WidgetRenderer {
 
     private static void renderSessions(Context context, RemoteViews view, JSONObject data,
                                        Palette palette, Labels labels, int widgetId) {
-        view.setTextViewText(R.id.widget_title, labels.get("sessionsTitle", "OpenChamber"));
+        view.setTextViewText(R.id.widget_title, labels.get("sessionsTitle", "Reveal"));
         int attention = data.optInt("attentionCount", 0);
         view.setViewVisibility(R.id.widget_attention, attention > 0 ? View.VISIBLE : View.GONE);
         view.setTextViewText(R.id.widget_attention, String.valueOf(attention));
@@ -236,7 +236,7 @@ final class WidgetRenderer {
 
     private static void renderUsage(Context context, RemoteViews view, JSONObject data,
                                     Palette palette, Labels labels, int widgetId) {
-        view.setTextViewText(R.id.widget_title, labels.get("usageTitle", "OpenChamber"));
+        view.setTextViewText(R.id.widget_title, labels.get("usageTitle", "Reveal"));
         view.setTextColor(R.id.widget_subtitle, palette.muted);
         boolean known = data.has("providers");
         view.setTextViewText(R.id.widget_subtitle, !known ? "" : "used".equals(data.optString("mode"))

@@ -88,7 +88,7 @@ export const createServerStartupRuntime = (dependencies: ServerStartupDependenci
           const send = process.send;
           if (isIpcSend(send)) {
             if (!process.connected) {
-              throw new Error('OpenChamber startup IPC channel disconnected before ready notification');
+              throw new Error('Reveal startup IPC channel disconnected before ready notification');
             }
 
             await new Promise<void>((resolveReadyNotification, rejectReadyNotification) => {
@@ -110,11 +110,11 @@ export const createServerStartupRuntime = (dependencies: ServerStartupDependenci
           const displayHost = (bindHost === '0.0.0.0' || bindHost === '::' || bindHost === '[::]')
             ? 'localhost'
             : (bindHost.includes(':') ? `[${bindHost}]` : bindHost);
-          console.log(`OpenChamber server listening on ${bindHost}:${activePort}`);
+          console.log(`Reveal server listening on ${bindHost}:${activePort}`);
           if (unauthenticatedLan) {
             console.warn(
-              `OpenChamber is listening on ${bindHost} without UI authentication (OPENCHAMBER_ALLOW_UNAUTHENTICATED_LAN=true). `
-              + 'Anyone who can reach the server can access OpenChamber without a UI password.',
+              `Reveal is listening on ${bindHost} without UI authentication (OPENCHAMBER_ALLOW_UNAUTHENTICATED_LAN=true). `
+              + 'Anyone who can reach the server can access Reveal without a UI password.',
             );
           }
           console.log(`Health check: http://${displayHost}:${activePort}/health`);

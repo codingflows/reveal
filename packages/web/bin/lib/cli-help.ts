@@ -2,7 +2,7 @@ import { DEFAULT_PORT } from './cli-args.js';
 
 export function showStartupHelp() {
   console.log(`
- OpenChamber Startup Commands
+ Reveal Startup Commands
 
 USAGE:
   openchamber startup <SUBCOMMAND> [OPTIONS]
@@ -31,9 +31,9 @@ EXAMPLES:
 
 export function showHostHelp() {
   console.log(`
- OpenChamber host
+ Reveal host
 
-Starts OpenChamber here (as the startup service when the system has one),
+Starts Reveal here (as the startup service when the system has one),
 signs it in to your account with a code you approve in any browser, adds it
 to your account storage, and syncs your settings, library and keys. Logins
 that are not copied between machines are listed at the end.
@@ -42,7 +42,7 @@ USAGE:
   openchamber host [OPTIONS]
 
 OPTIONS:
-  -p, --port <port>          Port for OpenChamber here (default: ${DEFAULT_PORT})
+  -p, --port <port>          Port for Reveal here (default: ${DEFAULT_PORT})
   --invite <code|link>       Join with an invitation from "Add a device to this account" on the Account page
   --first-sync <account|local>  Which copy wins where this machine already has data (default: account)
   --no-startup               Do not set up the startup service
@@ -53,14 +53,14 @@ OPTIONS:
 
 export function showConnectUrlHelp() {
   console.log(`
- OpenChamber Connect URL
+ Reveal Connect URL
 
 USAGE:
   openchamber connect-url [OPTIONS]
 
 DESCRIPTION:
   Generate an openchamber:// connection link for adding this server to another
-  OpenChamber app. If no server is running on the selected port, it starts one.
+  Reveal app. If no server is running on the selected port, it starts one.
 
 OPTIONS:
   -p, --port <port>       Server port to use or start (default: ${DEFAULT_PORT})
@@ -75,7 +75,7 @@ OPTIONS:
                           the instance brings the relay up on its own. Set
                           OPENCHAMBER_RELAY_URL to use a self-hosted relay.
   --name <label>          Label saved with the remote client token
-  --kind hub              A link for another OpenChamber that adds this
+  --kind hub              A link for another Reveal that adds this
                           computer as one of its machines. Never starts a server.
   --ui-password <value>   Protect browser access when UI routes are enabled
   --api-only              Start in headless/API-only mode when starting

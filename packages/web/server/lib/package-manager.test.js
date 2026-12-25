@@ -289,7 +289,7 @@ describe('checkForUpdates', () => {
     }
   });
 
-  it('offers a Canary Android app the newest APK of the canary pre-release', async () => {
+  it.each(['OpenChamber', 'Reveal'])('offers a Canary Android app the newest %s APK of the canary pre-release', async (product) => {
     fetchMock
       .when('api.openchamber.dev', {
         ok: true,
@@ -300,8 +300,8 @@ describe('checkForUpdates', () => {
         json: async () => ({
           assets: [
             { name: 'OpenChamber-2.5.4-canary.20261030.4-29857000-android.apk', browser_download_url: 'https://downloads.example/old.apk' },
-            { name: 'OpenChamber-2.5.4-canary.20261031.5-29858440-android.apk', browser_download_url: 'https://downloads.example/new.apk' },
-            { name: 'OpenChamber-2.5.4-canary.20261031.5-29858440-android.aab', browser_download_url: 'https://downloads.example/new.aab' },
+            { name: `${product}-2.5.4-canary.20261031.5-29858440-android.apk`, browser_download_url: 'https://downloads.example/new.apk' },
+            { name: `${product}-2.5.4-canary.20261031.5-29858440-android.aab`, browser_download_url: 'https://downloads.example/new.aab' },
           ],
         }),
       });

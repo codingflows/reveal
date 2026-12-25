@@ -75,7 +75,7 @@ for (const mode of ['copy', 'existing', 'keep', 'insecure'] as const) {
         expect(toggle?.getAttribute('aria-checked')).toBe('true');
       }
       if (mode === 'insecure') {
-        expect(document.body.textContent).toContain('Update OpenChamber on Workshop to send files to it over this connection');
+        expect(document.body.textContent).toContain('Update Reveal on Workshop to send files to it over this connection');
       }
       await act(async () => button('Use on Workshop')?.click());
       expect(writes).toEqual(mode === 'keep'

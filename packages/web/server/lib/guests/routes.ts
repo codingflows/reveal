@@ -628,7 +628,7 @@ export const registerGuestRoutes = (app: Application, {
         error: queryValue(req, 'error'),
         errorDescription: queryValue(req, 'error_description'),
       });
-      finish(200, 'Connected', 'You can close this tab and return to OpenChamber.');
+      finish(200, 'Connected', 'You can close this tab and return to Reveal.');
     } catch (error) {
       if (error instanceof GuestOAuthError) {
         return finish(400, 'Could not connect', error.message);

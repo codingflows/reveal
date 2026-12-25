@@ -30,7 +30,7 @@ env:
   CARGO_INCREMENTAL: 0
   RUST_BACKTRACE: short
   CONTAINER_IMAGE: ghcr.io/openchamber/openchamber
-  CONTAINER_DESCRIPTION: OpenChamber web app with OpenCode included
+  CONTAINER_DESCRIPTION: Reveal web app with OpenCode included
 
 permissions:
   contents: write
@@ -94,7 +94,7 @@ jobs:
           VERSION: ${{ steps.get_version.outputs.version }}
         run: |
           title=$(node scripts/changelog/release-notes.mjs "$VERSION" artifacts/release-notes.md)
-          echo "name=OpenChamber v$VERSION: $title" >> "$GITHUB_OUTPUT"
+          echo "name=Reveal v$VERSION: $title" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub Release
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -665,9 +665,9 @@ jobs:
             exit 0
           fi
           node ./scripts/verify-update-manifest.mjs "dist/${MANIFEST}" "$VERSION" \
-            "dist/OpenChamber-${VERSION}-linux-${ARTIFACT_ARCH}.AppImage" \
-            "dist/OpenChamber-${VERSION}-linux-${DEB_ARCH}.deb" \
-            "dist/OpenChamber-${VERSION}-linux-${RPM_ARCH}.rpm"
+            "dist/Reveal-${VERSION}-linux-${ARTIFACT_ARCH}.AppImage" \
+            "dist/Reveal-${VERSION}-linux-${DEB_ARCH}.deb" \
+            "dist/Reveal-${VERSION}-linux-${RPM_ARCH}.rpm"
 
       - name: Upload validated Linux release files
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -675,9 +675,9 @@ jobs:
         with:
           name: linux-release-${{ matrix.arch }}
           path: |
-            packages/electron/dist/OpenChamber-${{ needs.create-release.outputs.version }}-linux-${{ matrix.artifact_arch }}.AppImage
-            packages/electron/dist/OpenChamber-${{ needs.create-release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb
-            packages/electron/dist/OpenChamber-${{ needs.create-release.outputs.version }}-linux-${{ matrix.rpm_arch }}.rpm
+            packages/electron/dist/Reveal-${{ needs.create-release.outputs.version }}-linux-${{ matrix.artifact_arch }}.AppImage
+            packages/electron/dist/Reveal-${{ needs.create-release.outputs.version }}-linux-${{ matrix.deb_arch }}.deb
+            packages/electron/dist/Reveal-${{ needs.create-release.outputs.version }}-linux-${{ matrix.rpm_arch }}.rpm
             packages/electron/dist/${{ matrix.manifest }}
           if-no-files-found: error
           # Installers are compressed already; zipping them again only costs time.
@@ -727,14 +727,14 @@ jobs:
           set -euo pipefail
           node packages/electron/scripts/verify-update-manifest.mjs \
             artifacts/x64/latest-linux.yml "$VERSION" \
-            "artifacts/x64/OpenChamber-${VERSION}-linux-x86_64.AppImage" \
-            "artifacts/x64/OpenChamber-${VERSION}-linux-amd64.deb" \
-            "artifacts/x64/OpenChamber-${VERSION}-linux-x86_64.rpm"
+            "artifacts/x64/Reveal-${VERSION}-linux-x86_64.AppImage" \
+            "artifacts/x64/Reveal-${VERSION}-linux-amd64.deb" \
+            "artifacts/x64/Reveal-${VERSION}-linux-x86_64.rpm"
           node packages/electron/scripts/verify-update-manifest.mjs \
             artifacts/arm64/latest-linux-arm64.yml "$VERSION" \
-            "artifacts/arm64/OpenChamber-${VERSION}-linux-arm64.AppImage" \
-            "artifacts/arm64/OpenChamber-${VERSION}-linux-arm64.deb" \
-            "artifacts/arm64/OpenChamber-${VERSION}-linux-aarch64.rpm"
+            "artifacts/arm64/Reveal-${VERSION}-linux-arm64.AppImage" \
+            "artifacts/arm64/Reveal-${VERSION}-linux-arm64.deb" \
+            "artifacts/arm64/Reveal-${VERSION}-linux-aarch64.rpm"
 
       - name: Upload Linux packages and manifests to release
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -743,13 +743,13 @@ jobs:
           tag_name: v${{ needs.create-release.outputs.version }}
           draft: true
           files: |
-            artifacts/x64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-x86_64.AppImage
-            artifacts/x64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-amd64.deb
-            artifacts/x64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-x86_64.rpm
+            artifacts/x64/Reveal-${{ needs.create-release.outputs.version }}-linux-x86_64.AppImage
+            artifacts/x64/Reveal-${{ needs.create-release.outputs.version }}-linux-amd64.deb
+            artifacts/x64/Reveal-${{ needs.create-release.outputs.version }}-linux-x86_64.rpm
             artifacts/x64/latest-linux.yml
-            artifacts/arm64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-arm64.AppImage
-            artifacts/arm64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-arm64.deb
-            artifacts/arm64/OpenChamber-${{ needs.create-release.outputs.version }}-linux-aarch64.rpm
+            artifacts/arm64/Reveal-${{ needs.create-release.outputs.version }}-linux-arm64.AppImage
+            artifacts/arm64/Reveal-${{ needs.create-release.outputs.version }}-linux-arm64.deb
+            artifacts/arm64/Reveal-${{ needs.create-release.outputs.version }}-linux-aarch64.rpm
             artifacts/arm64/latest-linux-arm64.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -821,13 +821,13 @@ jobs:
           (async () => {
           const { REPOSITORY: repo, VERSION: version, RELEASE_ID: releaseId, GITHUB_TOKEN: token } = process.env;
           const expected = [
-            `OpenChamber-${version}-linux-x86_64.AppImage`,
-            `OpenChamber-${version}-linux-amd64.deb`,
-            `OpenChamber-${version}-linux-x86_64.rpm`,
+            `Reveal-${version}-linux-x86_64.AppImage`,
+            `Reveal-${version}-linux-amd64.deb`,
+            `Reveal-${version}-linux-x86_64.rpm`,
             'latest-linux.yml',
-            `OpenChamber-${version}-linux-arm64.AppImage`,
-            `OpenChamber-${version}-linux-arm64.deb`,
-            `OpenChamber-${version}-linux-aarch64.rpm`,
+            `Reveal-${version}-linux-arm64.AppImage`,
+            `Reveal-${version}-linux-arm64.deb`,
+            `Reveal-${version}-linux-aarch64.rpm`,
             'latest-linux-arm64.yml',
           ];
           // The release is still a draft here, and the by-tag endpoint
@@ -874,7 +874,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/release"
           gh api --paginate "repos/$REPOSITORY/releases/$RELEASE_ID/assets" \
-            -q ".[] | select(.name | startswith(\"OpenChamber-$VERSION-\") or test(\"^latest.*\\\\.yml$\")) | \"\\(.id) \\(.name)\"" |
+            -q ".[] | select(.name | startswith(\"Reveal-$VERSION-\") or test(\"^latest.*\\\\.yml$\")) | \"\\(.id) \\(.name)\"" |
             xargs -P 6 -L 1 bash -c 'gh api -H "Accept: application/octet-stream" "repos/$REPOSITORY/releases/assets/$1" > "$RUNNER_TEMP/release/$2"' _
           ls -la "$RUNNER_TEMP/release"
 
@@ -935,11 +935,11 @@ jobs:
             }
 
             const release = await releaseRes.json();
-            const description = (release.body || `OpenChamber ${tag} released.`).slice(0, 4096);
+            const description = (release.body || `Reveal ${tag} released.`).slice(0, 4096);
             const mention = updateRoleId ? `<@&${updateRoleId}>` : '';
 
             const payload = {
-              username: 'OpenChamber Releases',
+              username: 'Reveal Releases',
               ...(mention ? { content: mention } : {}),
               ...(updateRoleId
                 ? {
@@ -950,11 +950,11 @@ jobs:
                 : {}),
               embeds: [
                 {
-                  title: release.name || `OpenChamber ${tag}`,
+                  title: release.name || `Reveal ${tag}`,
                   url: release.html_url,
                   description,
                   color: 2105893,
-                  footer: { text: 'OpenChamber Changelog' },
+                  footer: { text: 'Reveal Changelog' },
                 },
               ],
             };
@@ -1051,7 +1051,7 @@ jobs:
           # labels (bun's) are inherited otherwise.
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-            org.opencontainers.image.title=OpenChamber
+            org.opencontainers.image.title=Reveal
             org.opencontainers.image.description=${{ env.CONTAINER_DESCRIPTION }}
             org.opencontainers.image.licenses=MIT
             org.opencontainers.image.url=${{ github.server_url }}/${{ github.repository }}

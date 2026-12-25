@@ -192,9 +192,9 @@ jobs:
           VERSION: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
-          APP_PATH=$(find packages/electron/dist/mac* -maxdepth 1 -name "OpenChamber.app" -print -quit)
+          APP_PATH=$(find packages/electron/dist/mac* -maxdepth 1 -name "Reveal.app" -print -quit)
           if [ -z "$APP_PATH" ]; then
-            echo "Error: OpenChamber.app not found"
+            echo "Error: Reveal.app not found"
             ls -la packages/electron/dist/
             exit 1
           fi
@@ -222,9 +222,9 @@ jobs:
         with:
           name: canary-files-macos-${{ matrix.arch }}
           path: |
-            packages/electron/dist/OpenChamber-*.dmg
-            packages/electron/dist/OpenChamber-*.zip
-            packages/electron/dist/OpenChamber-*.blockmap
+            packages/electron/dist/Reveal-*.dmg
+            packages/electron/dist/Reveal-*.zip
+            packages/electron/dist/Reveal-*.blockmap
           if-no-files-found: error
           # Installers are compressed already; zipping them again only costs time.
           compression-level: 0
@@ -345,8 +345,8 @@ jobs:
         with:
           name: canary-files-windows-${{ matrix.arch }}
           path: |
-            packages/electron/dist/OpenChamber-*.exe
-            packages/electron/dist/OpenChamber-*.blockmap
+            packages/electron/dist/Reveal-*.exe
+            packages/electron/dist/Reveal-*.blockmap
           if-no-files-found: error
           # Installers are compressed already; zipping them again only costs time.
           compression-level: 0
@@ -477,7 +477,7 @@ jobs:
           bun run bundle:main
           node ./scripts/package.mjs --linux --${{ matrix.arch }} --publish=never
           bun run verify:opencode-server:packaged
-          node ./scripts/verify-linux-appimage.mjs "dist/OpenChamber-${VERSION}-linux-${{ matrix.artifact_arch }}.AppImage"
+          node ./scripts/verify-linux-appimage.mjs "dist/Reveal-${VERSION}-linux-${{ matrix.artifact_arch }}.AppImage"
 
       - name: Validate Linux update manifest
         working-directory: packages/electron
@@ -490,18 +490,18 @@ jobs:
         run: |
           set -euo pipefail
           node ./scripts/verify-update-manifest.mjs "dist/${MANIFEST}" "$VERSION" \
-            "dist/OpenChamber-${VERSION}-linux-${ARTIFACT_ARCH}.AppImage" \
-            "dist/OpenChamber-${VERSION}-linux-${DEB_ARCH}.deb" \
-            "dist/OpenChamber-${VERSION}-linux-${RPM_ARCH}.rpm"
+            "dist/Reveal-${VERSION}-linux-${ARTIFACT_ARCH}.AppImage" \
+            "dist/Reveal-${VERSION}-linux-${DEB_ARCH}.deb" \
+            "dist/Reveal-${VERSION}-linux-${RPM_ARCH}.rpm"
 
       - name: Upload Linux files and manifest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: canary-files-linux-${{ matrix.arch }}
           path: |
-            packages/electron/dist/OpenChamber-*.AppImage
-            packages/electron/dist/OpenChamber-*.deb
-            packages/electron/dist/OpenChamber-*.rpm
+            packages/electron/dist/Reveal-*.AppImage
+            packages/electron/dist/Reveal-*.deb
+            packages/electron/dist/Reveal-*.rpm
             packages/electron/dist/${{ matrix.manifest }}
           if-no-files-found: error
           # Installers are compressed already; zipping them again only costs time.
@@ -675,9 +675,9 @@ jobs:
           set -euo pipefail
           apk=$(find android -name '*.apk' | head -1)
           test -n "$apk"
-          cp "$apk" "files/OpenChamber-${VERSION}-${BUILD_NUMBER}-android.apk"
+          cp "$apk" "files/Reveal-${VERSION}-${BUILD_NUMBER}-android.apk"
           # A name that never changes, for the website's download buttons.
-          cp "$apk" files/OpenChamber-canary-android.apk
+          cp "$apk" files/Reveal-canary-android.apk
 
       - name: Combine macOS and Windows manifests
         env:
@@ -726,7 +726,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/mirror"
-          cp files/OpenChamber-* files/latest-linux.yml files/latest-linux-arm64.yml \
+          cp files/Reveal-* files/latest-linux.yml files/latest-linux-arm64.yml \
             "$RUNNER_TEMP/latest-mac.yml" "$RUNNER_TEMP/latest.yml" "$RUNNER_TEMP/latest-arm64.yml" \
             "$RUNNER_TEMP/canary-notes.json" "$RUNNER_TEMP/mirror/"
           node scripts/release-mirror/mirror-to-r2.mjs --channel canary --dir "$RUNNER_TEMP/mirror" --version "$VERSION"
@@ -736,8 +736,8 @@ jobs:
           BUILD_NUMBER: ${{ needs.prepare.outputs.build_number }}
         run: |
           set -euo pipefail
-          BASE="https://github.com/openchamber/openchamber/releases/download/canary/OpenChamber-${VERSION}"
-          NOTES="OpenChamber Canary ${VERSION}, built from ${SHA}. The nightly build of main. In the desktop app, or in the browser page of a server installed from npm (@openchamber/web@canary), Settings → About → Updates: pick Canary to update into it, Stable to go back. Expect rough edges.
+          BASE="https://github.com/openchamber/openchamber/releases/download/canary/Reveal-${VERSION}"
+          NOTES="Reveal Canary ${VERSION}, built from ${SHA}. The nightly build of main. In the desktop app, or in the browser page of a server installed from npm (@openchamber/web@canary), Settings → About → Updates: pick Canary to update into it, Stable to go back. Expect rough edges.
 
           ## Downloads
 
@@ -753,7 +753,7 @@ jobs:
           # The notes name the published commit, which tells the next night
           # whether main moved, so they are written last, once every file is up.
           if ! gh release view canary >/dev/null 2>&1; then
-            gh release create canary --prerelease --latest=false --target "$SHA" --title "OpenChamber Canary" --notes "OpenChamber Canary: the first build is being published."
+            gh release create canary --prerelease --latest=false --target "$SHA" --title "Reveal Canary" --notes "Reveal Canary: the first build is being published."
           fi
           OLD_ASSETS=$(gh release view canary --json assets --jq '.assets[].name')
           # Only this build stays, so the release page lists one file per
@@ -761,13 +761,13 @@ jobs:
           # its download and finds this build on its next update check.
           # New files first, then the manifests that name them, then the old
           # files: an updater always reads a manifest whose files exist.
-          gh release upload canary files/OpenChamber-* "$RUNNER_TEMP/canary-notes.json" --clobber
+          gh release upload canary files/Reveal-* "$RUNNER_TEMP/canary-notes.json" --clobber
           gh release upload canary \
             "$RUNNER_TEMP/latest-mac.yml" "$RUNNER_TEMP/latest.yml" "$RUNNER_TEMP/latest-arm64.yml" \
             files/latest-linux.yml files/latest-linux-arm64.yml --clobber
           for asset in $OLD_ASSETS; do
             case "$asset" in
-              latest*.yml|canary-notes.json|OpenChamber-canary-android.apk|*"-${VERSION}-"*) ;;
+              latest*.yml|canary-notes.json|Reveal-canary-android.apk|*"-${VERSION}-"*) ;;
               *) gh release delete-asset canary "$asset" --yes ;;
             esac
           done

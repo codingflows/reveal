@@ -246,7 +246,7 @@ test('an app started again right after it quits is asked to quit too, then repla
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.deepEqual(app.running(), []);
   assert.equal(versionOf(paths), 'new');
-  assert.equal(result.stdout.match(/asking OpenChamber to quit/g).length, 2);
+  assert.equal(result.stdout.match(/asking Reveal to quit/g).length, 2);
 });
 
 test('an app started while the new build is copied is asked to quit before the swap', { skip: !hasCompiler, timeout: 60_000 }, (t) => {
@@ -257,7 +257,7 @@ test('an app started while the new build is copied is asked to quit before the s
   fs.writeFileSync(path.join(bin, 'ditto'), `#!/bin/sh\n/usr/bin/ditto "$@" || exit 1\n${app.start}\nsleep 0.5\n`, { mode: 0o755 });
   const result = install(paths, { quitSeconds: 5 }, { ...process.env, PATH: `${bin}:${process.env.PATH}` });
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  assert.match(result.stdout, /asking OpenChamber to quit/);
+  assert.match(result.stdout, /asking Reveal to quit/);
   assert.deepEqual(app.running(), []);
   assert.equal(versionOf(paths), 'new');
 });
@@ -269,8 +269,8 @@ test('an app that is always started again stops the install and says the old bui
   const result = install(paths, { quitSeconds: 5 });
   assert.notEqual(result.status, 0);
   assert.equal(versionOf(paths), 'old');
-  assert.match(notices(paths), /started OpenChamber again each time.*old build is still the one running/);
-  assert.equal(result.stdout.match(/asking OpenChamber to quit/g).length, 5);
+  assert.match(notices(paths), /started Reveal again each time.*old build is still the one running/);
+  assert.equal(result.stdout.match(/asking Reveal to quit/g).length, 5);
 });
 
 test('an app that never quits is asked once and stops the install with the old build running', { skip: !hasCompiler, timeout: 60_000 }, async (t) => {
@@ -284,5 +284,5 @@ test('an app that never quits is asked once and stops the install with the old b
   assert.equal(app.running().length, 1);
   assert.equal(fs.existsSync(`${paths.installed}.new`), false);
   assert.match(notices(paths), /did not quit within 2 seconds.*old build is still the one running/);
-  assert.equal(result.stdout.match(/asking OpenChamber to quit/g).length, 1);
+  assert.equal(result.stdout.match(/asking Reveal to quit/g).length, 1);
 });

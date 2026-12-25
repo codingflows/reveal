@@ -289,7 +289,7 @@ async function resolveTargetInstance({
 
   if (options.all && requireAll) {
     if (running.length === 0) {
-      throw new Error('No running OpenChamber instance found. Start one with `openchamber serve`.');
+      throw new Error('No running Reveal instance found. Start one with `openchamber serve`.');
     }
     return running;
   }
@@ -302,11 +302,11 @@ async function resolveTargetInstance({
         if (!attachability.attachable) {
           if (attachability.reason === 'desktop') {
             throw new Error(
-              `Port ${options.port} is used by OpenChamber Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`
+              `Port ${options.port} is used by Reveal Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`
             );
           }
           throw new Error(
-            `Port ${options.port} is not an attachable OpenChamber tunnel instance. Ensure it is healthy and running OpenChamber CLI runtime.`
+            `Port ${options.port} is not an attachable Reveal tunnel instance. Ensure it is healthy and running Reveal CLI runtime.`
           );
         }
       }
@@ -317,7 +317,7 @@ async function resolveTargetInstance({
       const systemInfo = await fetchSystemInfoFromPort(options.port, globalThis.fetch, options.host);
       if (isDesktopRuntimeForPort(systemInfo, options.port)) {
         throw new Error(
-          `Port ${options.port} is used by OpenChamber Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`
+          `Port ${options.port} is used by Reveal Desktop app. Tunnel attach requires a CLI instance from \`openchamber serve\`.`
         );
       }
     }
@@ -339,7 +339,7 @@ async function resolveTargetInstance({
       const started = running.find((entry) => entry.port === options.port);
       if (started) return { ...started, autoStarted: true };
     }
-    throw new Error(`No running OpenChamber instance found on port ${options.port}.`);
+    throw new Error(`No running Reveal instance found on port ${options.port}.`);
   }
 
   if (rejectDesktopRuntime) {
@@ -361,7 +361,7 @@ async function resolveTargetInstance({
 
     if (attachableEntries.length > 1) {
       const ports = attachableEntries.map((entry) => entry.port).join(', ');
-      throw new Error(`Multiple attachable OpenChamber instances found: ${ports}. Use --port <port> or --all.`);
+      throw new Error(`Multiple attachable Reveal instances found: ${ports}. Use --port <port> or --all.`);
     }
 
     if (allowAutoStart) {
@@ -376,10 +376,10 @@ async function resolveTargetInstance({
     }
 
     if (sawDesktop) {
-      throw new Error('Only OpenChamber Desktop instance(s) detected. Tunnel attach requires a CLI instance from `openchamber serve`.');
+      throw new Error('Only Reveal Desktop instance(s) detected. Tunnel attach requires a CLI instance from `openchamber serve`.');
     }
 
-    throw new Error('No attachable OpenChamber instance found. Start one with `openchamber serve`.');
+    throw new Error('No attachable Reveal instance found. Start one with `openchamber serve`.');
   }
 
   if (running.length === 1 && running[0]) {
@@ -387,11 +387,11 @@ async function resolveTargetInstance({
   }
 
   if (running.length === 0) {
-    throw new Error('No running OpenChamber instance found. Start one with `openchamber serve`.');
+    throw new Error('No running Reveal instance found. Start one with `openchamber serve`.');
   }
 
   const ports = running.map((entry) => entry.port).join(', ');
-  throw new Error(`Multiple OpenChamber instances found: ${ports}. Use --port <port> or --all.`);
+  throw new Error(`Multiple Reveal instances found: ${ports}. Use --port <port> or --all.`);
 }
 
 async function resolveTunnelReadEntries(options: TunnelCommandOptions) {
@@ -400,13 +400,13 @@ async function resolveTunnelReadEntries(options: TunnelCommandOptions) {
   if (options.explicitPort) {
     const found = running.find((entry) => entry.port === options.port);
     if (!found) {
-      throw new Error(`No running OpenChamber instance found on port ${options.port}.`);
+      throw new Error(`No running Reveal instance found on port ${options.port}.`);
     }
     return [found];
   }
 
   if (running.length === 0) {
-    throw new Error('No running OpenChamber instance found. Start one with `openchamber serve`.');
+    throw new Error('No running Reveal instance found. Start one with `openchamber serve`.');
   }
 
   return running;
@@ -1214,7 +1214,7 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
                 key: 'managed-remote-port',
                 code: '[PORT_MISMATCH]',
                 lines: [
-                  'Cloudflare target must match the active OpenChamber CLI port.',
+                  'Cloudflare target must match the active Reveal CLI port.',
                   'Example: `http://127.0.0.1:<port>`',
                   'If CLI picked a different port, update Cloudflare or run `openchamber serve --port <port>`.',
                 ],
@@ -1547,7 +1547,7 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
             const safeInstances = runningInstances.filter((entry) => !isUnsafeBrowserPort(entry.port));
             if (safeInstances.length === 0) {
               throw new TunnelCliError(
-                'All discovered OpenChamber instance ports are browser-unsafe. Start or target a safe port (3000, 5173, 8080, or high ephemeral).',
+                'All discovered Reveal instance ports are browser-unsafe. Start or target a safe port (3000, 5173, 8080, or high ephemeral).',
                 EXIT_CODE.USAGE_ERROR,
               );
             }
@@ -1564,13 +1564,13 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
 
             if (attachableSafeInstances.length === 0) {
               throw new TunnelCliError(
-                'No attachable OpenChamber CLI instances found on safe ports. Start one with `openchamber serve --port 3000`.',
+                'No attachable Reveal CLI instances found on safe ports. Start one with `openchamber serve --port 3000`.',
                 EXIT_CODE.USAGE_ERROR,
               );
             }
 
             const selectedPort = options.dryRun ? attachableSafeInstances[0]?.port : await clackSelect({
-              message: 'Select OpenChamber instance port',
+              message: 'Select Reveal instance port',
               options: attachableSafeInstances.map((entry) => ({
                 value: entry.port,
                 label: `port ${entry.port}`,
@@ -1625,7 +1625,7 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
 
         if (instance?.autoStarted) {
           const healthProgress = await createProgress(options, { max: 60 });
-          healthProgress?.start(`Waiting for OpenChamber on port ${instance.port} to become healthy (up to 60s)...`);
+          healthProgress?.start(`Waiting for Reveal on port ${instance.port} to become healthy (up to 60s)...`);
           let progressedSeconds = 0;
           const healthy = await waitForServerHealth(instance.port, {
             timeoutMs: 60000,
@@ -1637,7 +1637,7 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
               if (delta > 0) {
                 healthProgress.advance(delta);
                 progressedSeconds = elapsedSeconds;
-                healthProgress.message(`Waiting for OpenChamber health (${progressedSeconds}s / 60s)...`);
+                healthProgress.message(`Waiting for Reveal health (${progressedSeconds}s / 60s)...`);
               }
               if (complete && progressedSeconds < 60) {
                 const remaining = 60 - progressedSeconds;
@@ -1649,9 +1649,9 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
             },
           });
           if (!healthy) {
-            healthProgress?.stop('OpenChamber is still starting');
+            healthProgress?.stop('Reveal is still starting');
             throw new Error(
-              `OpenChamber on port ${instance.port} is still starting after 60s. Startup time can vary by machine performance. ` +
+              `Reveal on port ${instance.port} is still starting after 60s. Startup time can vary by machine performance. ` +
               `Wait another minute, then check health with \`curl -fsS ${buildLocalUrl(instance.port, '/health')}\`. ` +
               `If health is OK, retry tunnel start with \`openchamber tunnel start --port ${instance.port}\`. ` +
               `For diagnostics run \`openchamber logs -p ${instance.port}\`.`
@@ -1716,7 +1716,7 @@ async function tunnelCommand(options: TunnelCommandOptions, subcommand: string |
           spin?.error('Tunnel start failed');
           if (body?.code === 'ui_password_required') {
             throw new Error(
-              `OpenChamber on port ${instance.port} runs without a UI password, which a public tunnel requires. `
+              `Reveal on port ${instance.port} runs without a UI password, which a public tunnel requires. `
               + `Stop it with \`openchamber stop -p ${instance.port}\`, then run tunnel start again: `
               + 'the instance it starts gets a UI password.'
             );

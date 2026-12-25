@@ -746,7 +746,7 @@ export const createUiAuth = ({
     }
     await clearRateLimit(req);
     if (passkeyAccount) {
-      res.status(403).json({ error: 'This passkey was added through an OpenChamber account; sign in with the account instead' });
+      res.status(403).json({ error: 'This passkey was added through a Reveal account; sign in with the account instead' });
       return;
     }
 

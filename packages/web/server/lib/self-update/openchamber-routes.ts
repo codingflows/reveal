@@ -96,10 +96,10 @@ const escapeBatchEchoLine = (line: string) => {
 };
 
 const UPDATE_FAILED_MARK = 'update-install.failed';
-const REMOTE_UPDATE_ENTERPRISE_ERROR = 'Updates of this machine are managed by your organization. Update OpenChamber on the machine itself.';
+const REMOTE_UPDATE_ENTERPRISE_ERROR = 'Updates of this machine are managed by your organization. Update Reveal on the machine itself.';
 const UPDATE_SHUTDOWN_LIMIT_MS = 15_000;
 const MANAGER_QUERY_LIMIT_MS = 5_000;
-const CONTAINER_UPDATE_ERROR = 'OpenChamber can\'t confirm that this container\'s server would start again after an update, so nothing was installed. Update it from the computer that runs the container: pull or build an image with the new version and recreate the container. If OpenChamber was installed inside the container with a package manager, install the new version with that package manager through docker exec, then run docker restart.';
+const CONTAINER_UPDATE_ERROR = 'Reveal can\'t confirm that this container\'s server would start again after an update, so nothing was installed. Update it from the computer that runs the container: pull or build an image with the new version and recreate the container. If Reveal was installed inside the container with a package manager, install the new version with that package manager through docker exec, then run docker restart.';
 
 const quoteBatchPath = (value: string) => `"${value.replace(/%/g, '%%')}"`;
 
@@ -109,12 +109,12 @@ const buildWindowsUpdateScript = ({ logPreamble, updateCmd, restartCmd, failedMa
   'ping -n 3 127.0.0.1 >nul',
   `call ${updateCmd.replace(/%/g, '%%')}`,
   'if %ERRORLEVEL% EQU 0 (',
-  '  echo Update successful, restarting OpenChamber...',
+  '  echo Update successful, restarting Reveal...',
   ') else (',
   '  echo Update failed, starting the installed version again...',
   `  type nul > ${quoteBatchPath(failedMarkPath)}`,
   ')',
-  restartCmd ? restartCmd.replace(/%/g, '%%') : 'echo Service manager will restart OpenChamber.',
+  restartCmd ? restartCmd.replace(/%/g, '%%') : 'echo Service manager will restart Reveal.',
   'del "%~f0"',
   '',
 ].join('\r\n');
@@ -346,7 +346,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
     const version = String(req.query.version ?? '');
     const since = req.query.since === undefined ? undefined : String(req.query.since);
     if (!isVersion(version) || (since !== undefined && !isVersion(since))) {
-      return res.status(400).json({ error: 'version and since must be OpenChamber versions' });
+      return res.status(400).json({ error: 'version and since must be Reveal versions' });
     }
     const { compareVersions } = await import('../version-order.js');
     const releases = await fetchReleaseNotes(version, since, compareVersions);
@@ -376,7 +376,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
         if (updateInfo.installBlocked === 'desktop-host') {
           return res.status(409).json({
             code: 'DESKTOP_UPDATE_LOCAL_ONLY',
-            error: 'Update OpenChamber on the computer it runs on.',
+            error: 'Update Reveal on the computer it runs on.',
           });
         }
 
@@ -436,7 +436,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
       if (openCodeShortfall) {
         return res.status(409).json({
           code: 'OPENCODE_TOO_OLD',
-          error: `OpenChamber ${updateInfo.version} needs OpenCode ${openCodeShortfall.requiredOpenCodeVersion}. This server has ${openCodeShortfall.openCodeVersion}. Update OpenCode first.`,
+          error: `Reveal ${updateInfo.version} needs OpenCode ${openCodeShortfall.requiredOpenCodeVersion}. This server has ${openCodeShortfall.openCodeVersion}. Update OpenCode first.`,
           ...openCodeShortfall,
         });
       }
@@ -463,7 +463,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
       const updateLogPath = path.join(openchamberDataDir, 'update-install.log');
       const buildLogPreamble = (mode: string, restartCommandLabel: string) => [
         '',
-        `=== OpenChamber update ${new Date().toISOString()} ===`,
+        `=== Reveal update ${new Date().toISOString()} ===`,
         `currentVersion=${updateInfo.currentVersion || 'unknown'}`,
         `targetVersion=${updateInfo.version || 'unknown'}`,
         `packageManager=${pm}`,
@@ -490,7 +490,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
           if (!canQueueSystemdUpdate()) {
             return res.status(409).json({
               code: 'SYSTEM_UNIT_UPDATE_MANUAL',
-              error: `OpenChamber runs as a system service (${systemdServiceUnit}) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart ${systemdServiceUnit}.`,
+              error: `Reveal runs as a system service (${systemdServiceUnit}) under a non-root user, so it can't update itself. Update the copy this service runs with the package manager and account that installed it, then run systemctl restart ${systemdServiceUnit}.`,
             });
           }
           const blocked = shellUpdateError(await readUpdateShells());
@@ -518,7 +518,7 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
 
           return res.json({
             success: true,
-            message: 'Update queued; OpenChamber will restart after installation completes',
+            message: 'Update queued; Reveal will restart after installation completes',
             version: updateInfo.version,
             packageManager: pm,
             autoRestart: true,
@@ -654,12 +654,12 @@ export const registerOpenChamberRoutes = (app: Application, dependencies: OpenCh
             sleep 2
             ${updateCmd}
             if [ $? -eq 0 ]; then
-              echo "Update successful, restarting OpenChamber..."
+              echo "Update successful, restarting Reveal..."
             else
               echo "Update failed, starting the installed version again..."
               : > ${quotePosix(failedMarkPath)}
             fi
-            ${restartCmd || 'echo "Service manager will restart OpenChamber."'}
+            ${restartCmd || 'echo "Service manager will restart Reveal."'}
           `;
 
         let shutdownLimit: ReturnType<typeof setTimeout> | undefined;

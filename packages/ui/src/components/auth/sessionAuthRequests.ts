@@ -107,7 +107,7 @@ export const submitPassword = async (password: string, trustDevice: boolean): Pr
       password,
       trustDevice,
       issueClientToken,
-      clientLabel: 'OpenChamber Desktop',
+      clientLabel: 'Reveal Desktop',
       ...desktopClientAuthMetadata(),
     }),
   });
@@ -126,7 +126,7 @@ export const issueDesktopClientToken = async (): Promise<IssuedClientToken | nul
       'Content-Type': 'application/json',
       Accept: 'application/json',
     },
-    body: JSON.stringify({ label: 'OpenChamber Desktop', ...desktopClientAuthMetadata() }),
+    body: JSON.stringify({ label: 'Reveal Desktop', ...desktopClientAuthMetadata() }),
   }).catch(() => null);
   if (!response?.ok) {
     return null;

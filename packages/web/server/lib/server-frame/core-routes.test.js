@@ -996,7 +996,7 @@ describe('core-routes', () => {
     expect(response.headers['cache-control']).toBe('no-store');
     expect(response.body).toMatchObject({
       ok: true,
-      server: { label: 'OpenChamber', url: 'http://runtime.example', fingerprint: 'ABCD-1234' },
+      server: { label: 'Reveal', url: 'http://runtime.example', fingerprint: 'ABCD-1234' },
       client: { id: 'client-1', authMethod: 'pairing' },
       clientToken: 'oc_client_token',
     });
@@ -1128,7 +1128,7 @@ describe('core-routes', () => {
         expect(response.headers['cache-control']).toBe('no-store');
         expect(response.body).toMatchObject({
           ok: true,
-          server: { label: 'OpenChamber', url: 'http://runtime.example', fingerprint: null },
+          server: { label: 'Reveal', url: 'http://runtime.example', fingerprint: null },
           client: { label: 'Owner iPhone', authMethod: 'account-grant', accountId: 'acc_1', accountDeviceId: 'dev_1', proofDeviceId: 'dev_1', devicePlatform: 'ios' },
         });
         const authenticated = await remoteClientAuthRuntime.authenticateBearerToken(response.body.clientToken);
