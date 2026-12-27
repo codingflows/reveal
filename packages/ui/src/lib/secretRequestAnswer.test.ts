@@ -280,7 +280,7 @@ test('a typed value leaves only on the connection the server allowed it on, and 
   const refused = { canSendValues: false, route: () => true, judged: true };
   try {
     configureRuntimeUrlResolver({ apiBaseUrl: 'http://192.168.1.36:3631' });
-    await expect(answerSecretRequest({ ...call, value: 'fixture-not-a-secret' }, MACHINE_DIRECTORY, refused)).rejects.toThrow('plain HTTP');
+    await expect(answerSecretRequest({ ...call, value: 'fixture-not-a-secret' }, MACHINE_DIRECTORY, refused)).rejects.toThrow('This window reaches Reveal over plain HTTP');
     await expect(answerSecretRequest({ ...confirmed, values: { API_TOKEN: 'fixture-not-a-secret' }, saved: [] }, '/home/me/app', refused)).rejects.toThrow('plain HTTP');
     await expect(answerSecretRequest({ ...call, value: 'fixture-not-a-secret' }, '/home/me/app', null)).rejects.toThrow('plain HTTP');
     await expect(answerSecretRequest({ ...call, value: 'fixture-not-a-secret' }, MACHINE_DIRECTORY, { canSendValues: true, route: () => false, judged: true })).rejects.toThrow('server changed');

@@ -78,7 +78,7 @@ const NOTHING_SAVED_HERE_NOTE = "This session runs in an isolated space, which k
 
 const NOT_WAITING_MESSAGE = 'This request is no longer waiting for a secret';
 
-export const INSECURE_SECRET_ANSWER_ERROR = 'This window reaches OpenChamber over plain HTTP from another computer, so the secret was not sent. Open OpenChamber over HTTPS, through the relay, or on the computer it runs on.';
+export const INSECURE_SECRET_ANSWER_ERROR = 'This window reaches Reveal over plain HTTP from another computer, so the secret was not sent. Open Reveal over HTTPS, through the relay, or on the computer it runs on.';
 
 export const carriesSecretValue = (input: SecretAnswerInput) =>
   input.value !== undefined || (input.values !== undefined && !(isRecord(input.values) && Object.keys(input.values).length === 0));

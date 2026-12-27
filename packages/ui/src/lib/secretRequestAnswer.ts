@@ -85,7 +85,7 @@ export async function readSecretConnection(deadlineMs: number): Promise<SecretCo
     return { ...verdict, judged, route };
 }
 
-const INSECURE_ROUTE_ERROR = 'This window reaches OpenChamber over plain HTTP from another computer, so the secret was not sent.';
+const INSECURE_ROUTE_ERROR = 'This window reaches Reveal over plain HTTP from another computer, so the secret was not sent.';
 
 const WRITE_DEADLINE_MS = 64_000;
 

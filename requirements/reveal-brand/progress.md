@@ -16,6 +16,10 @@ Updated shared labels, host resources, packaging and the CLI. Added regression c
 - Ran the ten targeted CLI suites with Vitest. 280 tests passed, 4 skipped and 8 failed. The same 8 failures occurred before adding the alias on Windows, in PID handling and Linux service update tests. Three other baseline failures passed after making the test fixtures explicit about shell quoting, path escaping and directory links.
 - The fast changed-file check and the skill validator passed. No global CLI was installed. Zsh and Fish completions were checked as generated output only.
 
+## Upstream 2.12.1
+
+The pairing test now expects the localized Reveal name. Both the UI and the server name Reveal when refusing a secret over plain HTTP. The refusal still returns `403` and `insecure_connection`. All 67 tests passed across the remote instance page, client secret answers, control routes and secret requests on Windows.
+
 ## Remaining verification
 
 The Electron check exercised the window and HTML bootstrap in isolation. A full connected app session, signed releases, native mobile builds and the VS Code extension host were outside this local check. Recheck native packaging on the corresponding platforms before distribution.

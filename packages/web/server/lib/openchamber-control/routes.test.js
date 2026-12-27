@@ -204,6 +204,7 @@ describe('secret card answers over plain HTTP', () => {
       const refused = await request(stand.app).post('/api/openchamber/secret/answer').set(PLAIN).send({ ...call, value: FAKE_TOKEN });
       const fromLan = await request(stand.app).post('/api/openchamber/secret/answer').set('X-Forwarded-For', '192.168.1.20').send({ ...call, value: FAKE_TOKEN });
       expect([refused.status, refused.body.code, fromLan.status, fromLan.body.code]).toEqual([403, 'insecure_connection', 403, 'insecure_connection']);
+      expect(refused.body.error).toContain('This window reaches Reveal over plain HTTP');
       expect(stand.requests.isWaiting(call)).toBe(true);
       expect(await secretFiles(stand.directory)).toEqual([]);
 

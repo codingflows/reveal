@@ -498,7 +498,7 @@ test('a pairing link saves the server that issued the token, and refuses one the
   await act(async () => document.querySelector<HTMLButtonElement>('button[data-settings-item="machines.add"]')!.click());
 
   await pair('b'.repeat(43));
-  expect(document.querySelector('#direct-import-error')?.textContent).toContain('A different OpenChamber answered at this address.');
+  expect(document.querySelector('#direct-import-error')?.textContent).toContain('A different Reveal answered at this address.');
   expect(saved).toEqual([]);
 
   await pair();
