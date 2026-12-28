@@ -96,7 +96,7 @@ async function ask(ctx: Host, call: Call, signal: AbortSignal, title: string, de
 }
 
 export async function authorize(ctx: Host, call: Call, signal: AbortSignal, agent: Profile, operation: string) {
-  await permission(ctx, call, 'reveal_a2a', `${operation} ${agent.name} ${agent.card}`)
+  await permission(ctx, call, 'a2a', `${operation} ${agent.name} ${agent.card}`)
   if (agent.needsBinding) {
     await ask(ctx, call, signal, `Authorize A2A profile ${agent.name}`,
       `Use ${agent.token ? 'the stored bearer token' : 'no token'} for ${agent.card} and ${agent.url ?? 'its same-origin RPC endpoint'}? Auto-send: ${agent.auto}. Source access: ${agent.source}.`, 'bind')

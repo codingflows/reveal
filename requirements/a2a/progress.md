@@ -6,6 +6,12 @@
 - [x] Validate A2A messages, authorization, queries and cancellation.
 - [x] Check upstream isolation and record test results.
 
+## A2A rename
+
+- Separated `dist/a2a.zip` from `dist/unpacked/` and moved the previous loose build output into `unpacked/` in this checkout. Clean and repeat builds produced the same layout. The SDK and Reveal 2.12.1 accepted the unpacked directory. `npm run check`, all 18 tests including byte comparisons between the two outputs, and `bun run check:changed -- --base HEAD` passed.
+- Built `dist/a2a.zip`. `npm run check` and all 17 tests passed, including checks for the packaged name, plugin and tool IDs, permission action and notification source. The SDK package check and Reveal 2.12.1's `inspectGuestPackage` accepted the build. The installed extension was left unchanged.
+- `bun run check:changed` passed type checking, lint and dead code analysis. Windows rejected the branch-wide ratchet command with `ENAMETOOLONG` for 3,005 files. `bun run check:changed -- --base HEAD --ratchet-only` passed for the five changed source files.
+
 ## Validation on Windows
 
 - In `plugins/a2a`, `npm run check` passed. `npm test` built the package and passed all 17 tests with Node 24.22.2. Running the same suite with Electron 45.8.1 in Node mode passed all 17. A fresh external directory with just the plugin's source, manifests and tests passed `npm ci`, type checking and testing and produced a byte-identical ZIP.

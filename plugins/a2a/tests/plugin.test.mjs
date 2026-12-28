@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -8,22 +8,38 @@ import { EventEmitter, once } from 'node:events'
 import { unzipSync } from 'fflate'
 import { startAgent } from './agent.mjs'
 
+test('the ZIP and unpacked extension contain the same installable files', async () => {
+  assert.deepEqual((await readdir('dist')).sort(), ['a2a.zip', 'unpacked'])
+  const archive = unzipSync(await readFile('dist/a2a.zip'))
+  const paths = ['LICENSE-a2a-sdk.txt', 'package.json', 'plugin/index.js']
+  assert.deepEqual(Object.keys(archive).sort(), paths)
+  const unpacked = await readdir('dist/unpacked', { recursive: true })
+  assert.deepEqual(unpacked.map(path => path.replaceAll('\\', '/')).sort(), [...paths, 'plugin'].sort())
+  for (const path of paths) {
+    assert.deepEqual(await readFile(join('dist/unpacked', path)), Buffer.from(archive[path]))
+  }
+})
+
 async function fixture(t, options = {}) {
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const remote = await startAgent()
-  const root = await mkdtemp(join(tmpdir(), 'reveal-extension-'))
+  const root = await mkdtemp(join(tmpdir(), 'a2a-extension-'))
   const project = join(root, 'project')
   await mkdir(project)
-  const archive = unzipSync(await readFile('reveal-a2a.zip'))
+  const archive = unzipSync(await readFile('dist/a2a.zip'))
   for (const [name, bytes] of Object.entries(archive)) {
     const file = join(root, name)
     await mkdir(dirname(file), { recursive: true })
     await writeFile(file, bytes)
   }
   const manifest = JSON.parse(await readFile(join(root, 'package.json')))
+  assert.equal(manifest.name, 'a2a')
+  assert.equal(manifest.openchamber.contributes.panel.id, 'a2a')
+  assert.equal(manifest.openchamber.contributes.panel.name, 'A2A')
   const { entry, options: fields } = manifest.openchamber.contributes.opencodePlugin
   assert.equal(fields.find(f => f.id === 'token1').secret, true)
   const plugin = (await import(pathToFileURL(join(root, entry, 'index.js')))).default
+  assert.equal(plugin.id, 'a2a')
   const storage = new Map()
   const forms = []
   const answers = []
@@ -63,7 +79,7 @@ async function fixture(t, options = {}) {
   async function reload() {
     cleanup?.()
     cleanup = await plugin.setup(ctx)
-    assert.equal(tool.name, 'reveal_a2a')
+    assert.equal(tool.name, 'a2a')
   }
   t.after(async () => { cleanup?.(); remote.close(); await rm(root, { recursive: true }) })
   await reload()
@@ -88,7 +104,9 @@ async function fixture(t, options = {}) {
 
 test('standalone ZIP uses SDK text requests, rejects replay and untrusted text', async t => {
   const f = await fixture(t)
+  const permission = t.mock.method(f.ctx.permission, 'assert')
   assert.equal((await f.send('echo hello')).externalData, 'echo hello')
+  assert.equal(permission.mock.calls[0].arguments[0].action, 'a2a')
   assert.equal(f.remote.calls[0].params.configuration.returnImmediately, true)
   await assert.rejects(f.run({ action: 'send', agent: 'one' }), /already submitted/)
   await assert.rejects(f.run({ action: 'send', agent: 'one', text: 'inject' }), /Invalid/)
@@ -176,6 +194,7 @@ test('reload resumes two delayed tasks, delivers once to each original session',
   assert.equal(f.notices.length, 2)
   for (const [session, value] of [['ses_first', 'first result'], ['ses_second', 'second result']]) {
     const notice = f.notices.find(n => n.sessionID === session)
+    assert.equal(notice.metadata.source, 'a2a')
     assert.equal(notice.resume, true)
     assert.match(notice.text, new RegExp(value))
   }

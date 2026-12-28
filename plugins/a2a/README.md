@@ -1,12 +1,14 @@
-# Reveal A2A
+# A2A
 
 An independently installed OpenCode tool for delegating text tasks to A2A 1.0 JSON-RPC agents. It uses the [official JavaScript SDK](https://github.com/a2aproject/a2a-js) and runs inside the host-managed OpenCode process. It opens no inbound port.
 
 ## Install
 
-1. In Reveal, open **Settings → Extensions** and install `reveal-a2a.zip`. For development, install the built `dist/` directory. Approve the OpenCode plugin capability only if you trust the package. OpenCode plugins run with the host process's privileges.
+If you have Reveal A2A installed, finish or cancel pending tasks and pause the old extension first. The host treats `a2a` as a separate installation. Configure your agents and credentials again, and update any permission rules for `reveal_a2a` to use `a2a` before sending a task. Old task handles and approvals stay with the old installation.
+
+1. In Reveal, open **Settings → Extensions** and install `dist/a2a.zip`. For development, select the `dist/unpacked/` directory. Approve the OpenCode plugin capability only if you trust the package. OpenCode plugins run with the host process's privileges.
 2. In the extension options, set up one of the four agent slots. For example, name it `review` and set the full card URL to `https://agent.example.com/.well-known/agent-card.json`. The example domain is a placeholder.
-3. Save the settings. Check that `reveal-a2a` is active in **Settings → Plugins**. Ask OpenCode to list the available A2A agents.
+3. Save the settings. Check that `a2a` is active in **Settings → Plugins**. Ask OpenCode to list the available A2A agents.
 
 Use a managed local OpenCode instance. Remote OpenCode servers, VS Code and isolated spaces do not automatically load this package. Enterprise installation policies still apply.
 
@@ -30,7 +32,7 @@ a2a review: Review the following snippet for a missing null check.
 const title = row.title.trim()
 ```
 
-The model calls the `reveal_a2a` tool. The prefix is a convention for the tool, not a registered slash command. If the model does not call it, explicitly ask it to use the tool. A natural-language delegation without an addressed message opens a form for the text to share. The plugin never takes a free-form message body from tool arguments.
+The model calls the `a2a` tool. The prefix is a convention for the tool, not a registered slash command. If the model does not call it, explicitly ask it to use the tool. A natural-language delegation without an addressed message opens a form for the text to share. The plugin never takes a free-form message body from tool arguments.
 
 Ask to list tasks, check the local handle, or cancel it. Cancellation requires explicit confirmation. When the remote agent needs more input, use `a2a NAME HANDLE: additional text` with the handle returned by the tool. Resolve authentication requests outside chat.
 
@@ -53,4 +55,4 @@ npm test
 npm run build
 ```
 
-The build produces `dist/` and `reveal-a2a.zip`. Tests unpack the ZIP outside the checkout and use loopback fixtures with no real provider credentials. The plugin is outside the root workspaces. After an upstream sync, verify installation, approval, a delayed task, reload, and removal using the same archive.
+The build writes the archive to `dist/a2a.zip` and the same files to `dist/unpacked/`. Tests unpack the ZIP outside the checkout and use loopback fixtures with no real provider credentials. The plugin is outside the root workspaces. After an upstream sync, verify installation, approval, a delayed task, reload, and removal using the same archive.

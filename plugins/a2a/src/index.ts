@@ -29,7 +29,7 @@ const description = [
 ].join(' ')
 
 export default {
-  id: 'reveal-a2a',
+  id: 'a2a',
   async setup(ctx) {
     const { agents, errors, scope } = await profiles(ctx)
     const controller = new AbortController()
@@ -49,7 +49,7 @@ export default {
         }
       }
       if (handle !== undefined && (typeof handle !== 'string' || !/^a2a_[a-f0-9]{20}$/.test(handle))) {
-        throw new Error('Use a local task handle from reveal_a2a list.')
+        throw new Error('Use a local task handle from a2a list.')
       }
       if (action === 'get' || action === 'cancel') {
         if (!handle) throw new Error('A2A task handle required.')
@@ -91,7 +91,7 @@ export default {
 
     await ctx.tool.transform(tools => {
       tools.add({
-        name: 'reveal_a2a', description, input, options: { codemode: false },
+        name: 'a2a', description, input, options: { codemode: false },
         async execute(raw, call) {
           return { content: JSON.stringify(await execute(raw, call)) }
         },

@@ -19,7 +19,7 @@ const manifest = {
   openchamber: {
     apiVersion: 1,
     engines: { openchamber: '>=2.12.0' },
-    contributes: { panel: { id: name, name: 'Reveal A2A', icon: 'globe' }, opencodePlugin: { entry: 'plugin', options } },
+    contributes: { panel: { id: name, name: 'A2A', icon: 'globe' }, opencodePlugin: { entry: 'plugin', options } },
   },
 }
 const bundle = await build({
@@ -32,7 +32,7 @@ const entries = {
   'plugin/index.js': bundle.outputFiles[0].contents,
   'LICENSE-a2a-sdk.txt': await readFile('node_modules/@a2a-js/sdk/LICENSE'),
 }
-await mkdir('dist/plugin', { recursive: true })
-for (const [path, bytes] of Object.entries(entries)) await writeFile(`dist/${path}`, bytes)
+await mkdir('dist/unpacked/plugin', { recursive: true })
+for (const [path, bytes] of Object.entries(entries)) await writeFile(`dist/unpacked/${path}`, bytes)
 // Pin the ZIP timestamp so rebuilding for verification keeps the same archive.
-await writeFile('reveal-a2a.zip', zipSync(entries, { mtime: new Date(1980, 0, 1) }))
+await writeFile(`dist/${name}.zip`, zipSync(entries, { mtime: new Date(1980, 0, 1) }))
