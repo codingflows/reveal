@@ -348,9 +348,20 @@ export const createMermaidViewerController = (block: HTMLElement): MermaidViewer
     svg.removeAttribute('height');
   };
 
+  const sequence = viewport.closest('[data-oc-sequence]') !== null;
+  const fitBounds = (size: MermaidViewport) => {
+    if (!sequence || size.width <= contentBox.width || size.height <= contentBox.height) return contentBox;
+    return {
+      x: contentBox.x + (contentBox.width - size.width) / 2,
+      y: contentBox.y + (contentBox.height - size.height) / 2,
+      width: size.width,
+      height: size.height,
+    };
+  };
+
   const fitToViewport = (size: MermaidViewport): void => {
     if (!isPositiveFinite(size.width) || !isPositiveFinite(size.height)) return;
-    applyViewBox(fitMermaidViewBox(contentBox, size));
+    applyViewBox(fitMermaidViewBox(fitBounds(size), size));
     svg.setAttribute('data-oc-mermaid-fitted', '');
   };
 
@@ -366,10 +377,11 @@ export const createMermaidViewerController = (block: HTMLElement): MermaidViewer
 
   const zoomAt = (pointer: MermaidPoint, zoomFactor: number): void => {
     activate();
+    const size = getViewportSize(viewport);
     applyViewBox(zoomMermaidViewBoxAtPoint({
       currentBox,
-      contentBox,
-      viewport: getViewportSize(viewport),
+      contentBox: fitBounds(size),
+      viewport: size,
       pointer,
       zoomFactor,
       minScale: MIN_SCALE,

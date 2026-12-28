@@ -2801,6 +2801,20 @@ diffs-container {
   overflow: hidden;
 }
 
+[data-streamdown="mermaid-block"][data-mermaid-render="svg"] [data-streamdown="mermaid-scroll"][data-oc-sequence] {
+  container-type: inline-size;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.markdown-mermaid-fullscreen [data-streamdown="mermaid-block"] [data-streamdown="mermaid-scroll"][data-oc-sequence] {
+  max-height: none;
+}
+
+[data-oc-sequence] [data-streamdown="mermaid-viewport"] {
+  touch-action: pan-y;
+}
+
 .markdown-mermaid-fullscreen [data-streamdown="mermaid-block"] [data-streamdown="mermaid-ascii"] {
   min-height: 100%;
 }

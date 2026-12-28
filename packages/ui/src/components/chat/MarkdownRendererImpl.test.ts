@@ -378,6 +378,48 @@ const finishDiagram = async (source: string) => {
   });
 };
 
+test('a widened two-party sequence stays centered and fully visible after reset', async () => {
+  const code = 'sequenceDiagram\nReveal->>Cursor: initialize\nCursor->>Reveal: session/request_permission';
+  const original = globalThis.ResizeObserver;
+  let resize = () => {};
+  globalThis.ResizeObserver = class extends original {
+    constructor(private readonly notify: ResizeObserverCallback) {
+      super(notify);
+    }
+    observe(target: Element) {
+      if (target.matches('[data-streamdown="mermaid-block"]')) {
+        resize = () => this.notify([{
+          target, contentRect: new browser.DOMRect(0, 0, 1400, 800),
+          borderBoxSize: [], contentBoxSize: [], devicePixelContentBoxSize: [],
+        }], this);
+      }
+    }
+  };
+  try {
+    await render(`\`\`\`mermaid\n${code}\n\`\`\``);
+    await finishDiagram(code);
+    const selector = '[data-streamdown="mermaid"] > svg';
+    const initial = Number(host.querySelector(selector)?.firstElementChild?.getAttribute('width'));
+    const viewport = host.querySelector('[data-streamdown="mermaid-viewport"]');
+    Object.defineProperty(viewport, 'getBoundingClientRect', { value: () => ({ width: 1400, height: 800 }) });
+    await act(async () => { resize(); });
+    const buttons = host.querySelectorAll<HTMLButtonElement>('[data-streamdown="mermaid-toolbar"] button');
+    await act(async () => buttons[2].click());
+    const svg = host.querySelector(selector);
+    const width = Number(svg?.firstElementChild?.getAttribute('width'));
+    expect(width).toBeGreaterThan(initial);
+    const box = () => svg?.getAttribute('viewBox')?.split(' ').map(Number) ?? [];
+    const [x, , fitted] = box();
+    expect(x + fitted / 2).toBeCloseTo(width / 2);
+    expect(fitted).toBeGreaterThanOrEqual(1400);
+    await act(async () => buttons[0].click());
+    expect(box()[2]).toBeLessThan(fitted);
+  } finally {
+    globalThis.ResizeObserver = original;
+    await act(() => root.render(null));
+  }
+});
+
 test('Mermaid preserves the view across themes and restores controls and ASCII copy', async () => {
   const code = 'sequenceDiagram\n  Start->>Finish: Hello';
   const content = `\`\`\`mermaid\n${code}\n\`\`\``;

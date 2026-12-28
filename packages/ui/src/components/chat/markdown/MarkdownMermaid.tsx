@@ -18,6 +18,7 @@ const MermaidSvg = React.memo(function MermaidSvg({ drawing, viewer }: { drawing
   return (
     <div data-streamdown="mermaid" data-oc-mermaid-viewer="">
       <svg
+        key={`${width}:${height}`}
         viewBox={`0 0 ${width} ${height}`}
         ref={(viewport) => {
           const diagram = viewport?.firstElementChild;
@@ -39,7 +40,7 @@ export function MarkdownMermaid({ code, isIncomplete }: CustomRendererProps) {
   const [copied, setCopied] = React.useState(false);
   const copyTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const source = code.trimEnd();
-  const result = useMermaidDiagram(source, mode, Boolean(isIncomplete));
+  const result = useMermaidDiagram(source, mode, Boolean(isIncomplete), host);
   const drawing = result?.drawing;
   const rendering = mode === 'svg' && !isIncomplete && !purpose && !result;
   const text = result?.ascii ?? source;
@@ -145,9 +146,14 @@ export function MarkdownMermaid({ code, isIncomplete }: CustomRendererProps) {
         data-mermaid-render={drawing ? 'svg' : result?.ascii ? 'ascii' : 'source'}
         onClick={preview}
       >
-        <div data-streamdown="mermaid-scroll">
+        <div data-streamdown="mermaid-scroll" data-oc-sequence={drawing?.sequence && !purpose ? '' : undefined}>
           {drawing ? (
-            <div data-streamdown="mermaid-viewport">
+            <div
+              data-streamdown="mermaid-viewport"
+              style={drawing.sequence && !purpose ? {
+                minHeight: `min(${drawing.height + 32}px, ${(drawing.height + 32) / (drawing.width + 32) * 100}cqw)`,
+              } : undefined}
+            >
               <MermaidSvg drawing={drawing} viewer={!purpose} />
             </div>
           ) : rendering ? (
